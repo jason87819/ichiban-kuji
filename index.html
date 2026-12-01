@@ -14,7 +14,7 @@
       --primary: #e11d48;
       --primary-hover: #be123c;
       --border: #e2e8f0;
-      --badge-bg: rgba(15, 23, 42, 0.82);
+      --badge-bg: rgba(15, 23, 42, 0.84);
     }
     * { box-sizing: border-box; }
     body {
@@ -22,7 +22,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
     header {
       position: sticky;
@@ -337,7 +337,7 @@
 
   <main id="kujiList"></main>
 
-  <button id="btnScan" type="button" class="fab-scan">📷 拍照辨識 / AI 鑑定</button>
+  <button id="btnScan" type="button" class="fab-scan">拍照辨識 / AI 鑑定</button>
 
   <div id="detailModal" class="modal-backdrop">
     <div class="modal-panel">
@@ -407,7 +407,7 @@
         title_zh: "一番賞 鬼滅之刃 〜柱訓練〜（範例）",
         title_jp: "一番くじ 鬼滅の刃 〜柱稽古〜",
         description: "聚焦鬼殺隊柱級角色的一番賞系列，主打高細節角色模型與紀念收藏品。",
-        release_date: "2024年06月07日",
+        release_date: "已發售",
         price_jpy: 790,
         stores: "日本便利商店、一番賞官方店",
         url: "https://1kuji.com/",
@@ -455,9 +455,10 @@
 
     function cleanPrizeName(name, rank) {
       const raw = String(name || "").trim();
-      if (!raw) return `${rank || "賞品"} 賞品`;
-      if (/^img\d+$/i.test(raw) || /^image\d*$/i.test(raw) \vert{}\vert{} /^(a\vert{}b\vert{}c\vert{}d\vert{}e\vert{}f\vert{}g\vert{}last)[_\s-]?img\d*$/i.test(raw)) {
-        return `${rank || "賞品"} 賞品明細`;
+      if (!raw) return (rank || "賞品") + " 賞品";
+      const lower = raw.toLowerCase();
+      if (lower.indexOf("img") === 0 || lower.indexOf("image") === 0) {
+        return (rank || "賞品") + " 賞品明細";
       }
       return raw;
     }
@@ -468,28 +469,30 @@
       if (typeof direct === "string" && direct.trim()) return direct.trim();
       const title = String(item.title_zh || item.title_jp || item.title || item.name || "");
       const m = title.match(/(\d{4}\s*年\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?)/);
-      if (m) return m[1].replace(/\s+/g, "");
+      if (m && m[1]) return m[1].replace(/\s+/g, "");
       return "官網公告";
     }
 
     function parseDateValue(item) {
-      const text = `${getReleaseDateText(item)} ${item.title_zh || ""} ${item.title_jp || ""} ${item.title || ""}`;
+      const text = [
+        getReleaseDateText(item),
+        item && item.title_zh,
+        item && item.title_jp,
+        item && item.title
+      ].join(" ");
 
-      const ymd = text.match(/(\d{4})\s*[年\/\-]\s*(\d{1,2})\s*[月\/\-]\s*(\d{1,2})/);
-      if (ymd) {
-        const y = Number(ymd[1]);
-        const m = Number(ymd[2]) - 1;
-        const d = Number(ymd[3]);
-        const dt = new Date(y, m, d);
-        if (!isNaN(dt.getTime())) return { date: dt, hasDay: true };
+      // 統一把「年」「月」「/」「-」轉成空白再抓數字，避免斜線跳脫問題
+      const norm = text.replace(/[年月\/\-]/g, " ").replace(/日/g, " ");
+      const m3 = norm.match(/(\d{4})\s+(\d{1,2})\s+(\d{1,2})/);
+      if (m3) {
+        const dt = new Date(Number(m3[1]), Number(m3[2]) - 1, Number(m3[3]));
+        if (!isNaN(dt.getTime())) return dt;
       }
 
-      const ym = text.match(/(\d{4})\s*[年\/\-]\s*(\d{1,2})/);
-      if (ym) {
-        const y = Number(ym[1]);
-        const m = Number(ym[2]);
-        const dt = new Date(y, m, 0);
-        if (!isNaN(dt.getTime())) return { date: dt, hasDay: false };
+      const m2 = norm.match(/(\d{4})\s+(\d{1,2})/);
+      if (m2) {
+        const dt = new Date(Number(m2[1]), Number(m2[2]), 0);
+        if (!isNaN(dt.getTime())) return dt;
       }
 
       return null;
@@ -502,28 +505,34 @@
 
     function classifyByToday(item) {
       const dateText = getReleaseDateText(item);
-      const allText = `${dateText} ${item.title_zh || ""} ${item.title_jp || ""} ${item.title || ""} ${item.status || ""}`.toLowerCase();
+      const allText = [
+        dateText,
+        item && item.title_zh,
+        item && item.title_jp,
+        item && item.title,
+        item && item.status
+      ].join(" ").toLowerCase();
 
       if (
-        allText.includes("好評発売中") ||
-        allText.includes("発売中") ||
-        allText.includes("已發售") ||
-        allText.includes("已上市") ||
-        allText.includes("released") ||
-        allText.includes("on sale")
+        allText.indexOf("好評発売中") !== -1 ||
+        allText.indexOf("発売中") !== -1 ||
+        allText.indexOf("已發售") !== -1 ||
+        allText.indexOf("已上市") !== -1 ||
+        allText.indexOf("released") !== -1 ||
+        allText.indexOf("on sale") !== -1
       ) {
         return "released";
       }
 
-      const parsed = parseDateValue(item);
-      if (!parsed) {
+      const dt = parseDateValue(item);
+      if (!dt) {
         const st = String((item && item.status) || "").toLowerCase();
-        if (st.includes("released") || st.includes("已")) return "released";
+        if (st.indexOf("released") !== -1 || st.indexOf("已") !== -1) return "released";
         return "upcoming";
       }
 
       const today = getTodayMidnight();
-      return parsed.date.getTime() > today.getTime() ? "upcoming" : "released";
+      return dt.getTime() > today.getTime() ? "upcoming" : "released";
     }
 
     function getTitle(item) {
@@ -537,7 +546,8 @@
         item.kuji_name,
         item.series
       ];
-      for (const c of candidates) {
+      for (let i = 0; i < candidates.length; i++) {
+        const c = candidates[i];
         if (typeof c === "string" && c.trim()) return c.trim();
       }
       return "未命名一番賞";
@@ -553,22 +563,29 @@
         item.overview,
         item.detail
       ];
-      for (const d of directCandidates) {
+      for (let i = 0; i < directCandidates.length; i++) {
+        const d = directCandidates[i];
         if (typeof d === "string" && d.trim()) return d.trim();
       }
 
       const dateText = getReleaseDateText(item);
       const priceNum = Number(item.price_jpy || item.price);
-      const priceText = priceNum ? `${priceNum}円/抽` : "";
+      const priceText = priceNum ? priceNum + "円/抽" : "";
       const prizes = Array.isArray(item.prizes) ? item.prizes : [];
-      const prizeNames = prizes
-        .slice(0, 4)
-        .map(p => p && (p.name || p.title) ? cleanPrizeName(p.name || p.title, p.rank) : "")
-        .filter(n => n && !n.endsWith("賞品明細"));
+      const prizeNames = [];
+      for (let i = 0; i < Math.min(prizes.length, 4); i++) {
+        const p = prizes[i];
+        if (p && (p.name || p.title)) {
+          const cleaned = cleanPrizeName(p.name || p.title, p.rank);
+          if (cleaned && cleaned.indexOf("賞品明細") === -1) {
+            prizeNames.push(cleaned);
+          }
+        }
+      }
 
-      const parts = [`發售時程：${dateText}`];
-      if (priceText) parts.push(`單抽參考：${priceText}`);
-      if (prizeNames.length) parts.push(`賞品亮點：${prizeNames.join("／")}`);
+      const parts = ["發售時程：" + dateText];
+      if (priceText) parts.push("單抽參考：" + priceText);
+      if (prizeNames.length) parts.push("賞品亮點：" + prizeNames.join("／"));
       return parts.join(" · ");
     }
 
@@ -583,3 +600,101 @@
     }
 
     function syncTabUi() {
+      const upBtn = document.getElementById("tabUpcoming");
+      const relBtn = document.getElementById("tabReleased");
+      if (upBtn) upBtn.classList.toggle("active", currentTab === "upcoming");
+      if (relBtn) relBtn.classList.toggle("active", currentTab === "released");
+    }
+
+    function renderList() {
+      syncTabUi();
+      const searchEl = document.getElementById("searchInput");
+      const container = document.getElementById("kujiList");
+      if (!container) return;
+
+      const q = ((searchEl && searchEl.value) || "").trim().toLowerCase();
+      const source = Array.isArray(allItems) && allItems.length ? allItems : FALLBACK_DATA;
+
+      visibleItems = source.filter(function(item) {
+        if (!item || typeof item !== "object") return false;
+        const tabKey = item._dateTab || classifyByToday(item);
+        if (tabKey !== currentTab) return false;
+        const title = getTitle(item);
+        const desc = getDescription(item);
+        const text = [title, desc, item.title_jp || "", item.title_zh || ""].join(" ").toLowerCase();
+        return !q || text.indexOf(q) !== -1;
+      });
+
+      if (!visibleItems.length) {
+        const label = currentTab === "upcoming" ? "即將上市" : "已上市";
+        container.innerHTML = '<div class="kuji-card"><p class="meta">目前以今天日期與發售狀態判斷，「' + label + '」沒有符合的資料，可切換另一個分頁或清除搜尋字。</p></div>';
+        return;
+      }
+
+      const fallbackImg = makePlaceholder("1KUJI");
+      const defaultRanks = ["A賞", "B賞", "C賞", "Last One"];
+
+      container.innerHTML = visibleItems.map(function(item, idx) {
+        const heroSrc = item.hero_image || item.image || item.thumbnail || fallbackImg;
+        const prizes = Array.isArray(item.prizes) ? item.prizes.slice(0, 4) : [];
+        const slots = [0, 1, 2, 3].map(function(i) {
+          const p = prizes[i] || {};
+          const rankLabel = p.rank || defaultRanks[i];
+          const imgSrc = p.image || makePlaceholder(rankLabel);
+          return '<div class="sub-item"><span class="rank-badge">' + esc(rankLabel) + '</span><img src="' + esc(imgSrc) + '" alt="' + esc(rankLabel) + '" /></div>';
+        }).join("");
+
+        const jpy = Number(item.price_jpy || item.price) || 750;
+        const twdEstimate = Math.round(jpy * 0.21);
+        const displayTitle = esc(getTitle(item));
+        const displayDesc = esc(getDescription(item));
+        const releaseDate = esc(getReleaseDateText(item));
+
+        return [
+          '<article class="kuji-card" data-index="' + idx + '">',
+          '<div class="card-header-info">',
+          '<h2 class="title">' + displayTitle + '</h2>',
+          '<p class="desc">' + displayDesc + '</p>',
+          '</div>',
+          '<div class="collage">',
+          '<div class="hero-box"><img src="' + esc(heroSrc) + '" alt="' + displayTitle + '" /></div>',
+          '<div class="sub-grid">' + slots + '</div>',
+          '</div>',
+          '<div class="card-footer">',
+          '<div class="meta">日本發售：' + releaseDate + ' · 點擊查看完整賞項</div>',
+          '<div class="price-box">',
+          '<div class="price-jpy">' + jpy + '円/抽</div>',
+          '<div class="price-twd">約 NT$' + twdEstimate + '</div>',
+          '</div>',
+          '</div>',
+          '</article>'
+        ].join("");
+      }).join("");
+
+      container.querySelectorAll("img").forEach(function(img) {
+        img.addEventListener("error", function() {
+          if (img.src !== fallbackImg) img.src = fallbackImg;
+        }, { once: true });
+      });
+    }
+
+    function normalizeAndSetItems(rawList) {
+      const list = Array.isArray(rawList) ? rawList : [];
+      allItems = list.map(function(item) {
+        return Object.assign({}, item, {
+          _dateTab: classifyByToday(item)
+        });
+      });
+    }
+
+    async function loadKujiData() {
+      const statusEl = document.getElementById("dataStatus");
+      normalizeAndSetItems(FALLBACK_DATA);
+      renderList();
+
+      try {
+        const res = await fetch("./kuji_data.json?t=" + Date.now());
+        if (!res.ok) throw new Error("fetch failed");
+        const json = await res.json();
+        const list = Array.isArray(json)
+          ? json
