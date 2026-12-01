@@ -48,7 +48,6 @@ def classify_status(text: str, sort_date: str, fallback_status: str) -> str:
 
     today = date.today()
 
-    # 若是從上市/ONLINE來源抓到且無明確未來日期，優先歸類為 released
     if fallback_status == "released":
         if parsed_dt and parsed_dt > today and not any(k in text for k in ["好評発売中", "発売中", "販売中", "已發售", "已上市"]):
             return "upcoming"
@@ -179,4 +178,47 @@ def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, max_it
             time.sleep(0.6)
 
             slug = make_slug(full_url, len(items) + 1)
-            source_prefix = "online" if "
+            source_prefix = "online" if "on-line.1kuji.com" in full_url else "1kuji"
+            title_clean = text[:90]
+            desc_text = detail_desc[:140] if detail_desc else f"{title_clean}（{release_date}）"
+
+            items.append({
+                "id": f"{source_prefix}-{slug}",
+                "title_jp": title_clean,
+                "title_zh": title_clean,
+                "description": desc_text,
+                "ip": detect_ip(text),
+                "status": final_status,
+                "release_date": release_date,
+                "sort_date": sort_date,
+                "price_jpy": parse_price(text),
+                "stores": "一番賞 ONLINE / 日本合作通路",
+                "url": full_url,
+                "hero_image": hero_img or thumb,
+                "prizes": prizes,
+            })
+            if len(items) >= max_items:
+                break
+    except Exception as e:
+        print(f"列表抓取錯誤 ({list_url}): {e}")
+    return items
+
+
+if __name__ == "__main__":
+    seen = set()
+    upcoming = scrape_1kuji_list("https://1kuji.com/products?sale_status=upcoming", "upcoming", seen, max_items=24)
+    released_online = scrape_1kuji_list(ONLINE_RELEASED_URL, "released", seen, max_items=24)
+    released_main = scrape_1kuji_list("https://1kuji.com/products?sale_status=on_sale", "released", seen, max_items=24)
+
+    released = released_online + released_main
+    if not released:
+        extra_released = scrape_1kuji_list("https://1kuji.com/products", "released", seen, max_items=24)
+        released = [x for x in extra_released if x.get("status") == "released"]
+
+    combined = upcoming + released
+    if combined:
+        with open("kuji_data.json", "w", encoding="utf-8") as f:
+            json.dump(combined, f, ensure_ascii=False, indent=2)
+        up_cnt = sum(1 for x in combined if x.get("status") == "upcoming")
+        rel_cnt = sum(1 for x in combined if x.get("status") == "released")
+        print(f"已更新 {len(combined)} 套資料（即將上市 {up_cnt} / 已上市 {rel_cnt}）")
