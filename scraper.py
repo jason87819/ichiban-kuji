@@ -2,6 +2,7 @@ import json
 import re
 import time
 from datetime import datetime, date
+from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
 
@@ -9,6 +10,8 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
     "Accept-Language": "ja,zh-TW;q=0.9,en;q=0.8",
 }
+
+ONLINE_RELEASED_URL = "https://on-line.1kuji.com/Form/Product/ProductList.aspx"
 
 IP_RULES = [
     ("寶可夢", ["ポケモン", "pokémon", "pokemon", "ピカチュウ"]),
@@ -44,10 +47,17 @@ def classify_status(text: str, sort_date: str, fallback_status: str) -> str:
         parsed_dt = None
 
     today = date.today()
+
+    # 若是從上市/ONLINE來源抓到且無明確未來日期，優先歸類為 released
+    if fallback_status == "released":
+        if parsed_dt and parsed_dt > today and not any(k in text for k in ["好評発売中", "発売中", "販売中", "已發售", "已上市"]):
+            return "upcoming"
+        return "released"
+
     if parsed_dt and parsed_dt > today:
         return "upcoming"
 
-    if any(k in text for k in ["好評発売中", "発売中", "已發售", "已上市"]):
+    if any(k in text for k in ["好評発売中", "発売中", "販売中", "已發售", "已上市"]):
         return "released"
 
     if parsed_dt and parsed_dt <= today:
@@ -68,21 +78,23 @@ def fetch_product_detail(product_url: str):
 
         og_img = soup.select_one("meta[property='og:image']")
         if og_img and og_img.get("content"):
-            hero_image = og_img["content"]
+            hero_image = urljoin(product_url, og_img["content"].strip())
 
         og_desc = soup.select_one("meta[property='og:description']")
         if og_desc and og_desc.get("content"):
             description = " ".join(og_desc["content"].split())
 
-        img_tags = soup.select("img[src*='uploads'], img[src*='product']")
+        img_tags = soup.select("img[src*='uploads'], img[src*='product'], img[src*='Product']")
         ranks = ["A賞", "B賞", "C賞", "Last One"]
         idx = 0
         for img in img_tags:
-            src = img.get("src", "")
-            alt = img.get("alt", "").strip()
-            if not src or src == hero_image or "logo" in src.lower():
+            src = (img.get("src") or "").strip()
+            alt = (img.get("alt") or "").strip()
+            if not src or "logo" in src.lower() or "icon" in src.lower():
                 continue
-            full_src = src if src.startswith("http") else f"https://1kuji.com{src}"
+            full_src = urljoin(product_url, src)
+            if full_src == hero_image:
+                continue
             rank_label = ranks[idx] if idx < len(ranks) else f"{chr(65 + idx)}賞"
             clean_alt = alt if alt and not alt.lower().startswith(("img", "image")) else f"{rank_label} 賞品"
             prizes.append({
@@ -99,32 +111,51 @@ def fetch_product_detail(product_url: str):
     return hero_image, description, prizes
 
 
-def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set):
+def is_product_link(href: str) -> bool:
+    h = href.lower()
+    if not h or h.startswith(("javascript:", "mailto:", "#")):
+        return False
+    return any(key in h for key in ["/products/", "productdetail", "pid="])
+
+
+def make_slug(full_url: str, fallback_idx: int) -> str:
+    m_pid = re.search(r"[?&]pid=([^&#]+)", full_url, re.IGNORECASE)
+    if m_pid:
+        return re.sub(r"[^a-zA-Z0-9_-]", "", m_pid.group(1)) or f"item-{fallback_idx}"
+    tail = full_url.rstrip("/").split("/")[-1].split("?")[0]
+    cleaned = re.sub(r"[^a-zA-Z0-9_-]", "", tail)
+    return cleaned or f"item-{fallback_idx}"
+
+
+def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, max_items: int = 24):
     items = []
     try:
         res = requests.get(list_url, headers=HEADERS, timeout=20)
         res.raise_for_status()
         soup = BeautifulSoup(res.text, "html.parser")
 
-        for a in soup.select("a[href*='/products/']"):
-            href = a.get("href", "")
-            full_url = href if href.startswith("http") else f"https://1kuji.com{href}"
-            if full_url in seen_urls or "/products/" not in full_url:
+        for a in soup.find_all("a", href=True):
+            href = (a.get("href") or "").strip()
+            if not is_product_link(href):
                 continue
 
-            parent_text = " ".join(a.parent.get_text(" ", strip=True).split()) if a.parent else ""
+            full_url = urljoin(list_url, href)
+            if full_url in seen_urls:
+                continue
+
+            container = a.find_parent(["li", "article", "div"])
+            container_text = " ".join(container.get_text(" ", strip=True).split()) if container else ""
             link_text = " ".join(a.get_text(" ", strip=True).split())
-            text = parent_text if len(parent_text) > len(link_text) else link_text
-            if len(text) < 5:
+            text = link_text if len(link_text) >= 6 else container_text
+            if len(text) < 4:
                 continue
 
             seen_urls.add(full_url)
 
-            card_img = a.select_one("img")
+            card_img = a.select_one("img") or (container.select_one("img") if container else None)
             thumb = ""
             if card_img and card_img.get("src"):
-                s = card_img["src"]
-                thumb = s if s.startswith("http") else f"https://1kuji.com{s}"
+                thumb = urljoin(list_url, card_img["src"].strip())
 
             date_m = re.search(r"(202\d)年(\d{1,2})月(\d{1,2})日", text)
             if date_m:
@@ -136,7 +167,7 @@ def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set):
                 if ym:
                     release_date = f"{ym.group(1)}年{int(ym.group(2)):02d}月"
                     sort_date = f"{ym.group(1)}-{int(ym.group(2)):02d}-01"
-                elif any(k in text for k in ["好評発売中", "発売中", "已發售"]):
+                elif default_status == "released" or any(k in text for k in ["好評発売中", "発売中", "販売中", "已發售"]):
                     release_date = "発売中"
                     sort_date = datetime.now().strftime("%Y-%m-%d")
                 else:
@@ -145,47 +176,7 @@ def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set):
 
             final_status = classify_status(text, sort_date, default_status)
             hero_img, detail_desc, prizes = fetch_product_detail(full_url)
-            time.sleep(0.8)
+            time.sleep(0.6)
 
-            slug = full_url.rstrip("/").split("/")[-1]
-            title_clean = text[:90]
-            desc_text = detail_desc[:140] if detail_desc else f"{title_clean}（{release_date}）"
-
-            items.append({
-                "id": f"1kuji-{slug}",
-                "title_jp": title_clean,
-                "title_zh": title_clean,
-                "description": desc_text,
-                "ip": detect_ip(text),
-                "status": final_status,
-                "release_date": release_date,
-                "sort_date": sort_date,
-                "price_jpy": parse_price(text),
-                "stores": "日本便利商店、書店、一番賞官方店",
-                "url": full_url,
-                "hero_image": hero_img or thumb,
-                "prizes": prizes,
-            })
-            if len(items) >= 24:
-                break
-    except Exception as e:
-        print(f"列表抓取錯誤 ({list_url}): {e}")
-    return items
-
-
-if __name__ == "__main__":
-    seen = set()
-    upcoming = scrape_1kuji_list("https://1kuji.com/products?sale_status=upcoming", "upcoming", seen)
-    released = scrape_1kuji_list("https://1kuji.com/products?sale_status=on_sale", "released", seen)
-
-    if not released:
-        extra_released = scrape_1kuji_list("https://1kuji.com/products", "released", seen)
-        released = [x for x in extra_released if x.get("status") == "released"]
-
-    combined = upcoming + released
-    if combined:
-        with open("kuji_data.json", "w", encoding="utf-8") as f:
-            json.dump(combined, f, ensure_ascii=False, indent=2)
-        up_cnt = sum(1 for x in combined if x.get("status") == "upcoming")
-        rel_cnt = sum(1 for x in combined if x.get("status") == "released")
-        print(f"已更新 {len(combined)} 套資料（即將上市 {up_cnt} / 已上市 {rel_cnt}）")
+            slug = make_slug(full_url, len(items) + 1)
+            source_prefix = "online" if "
