@@ -37,15 +37,23 @@ def parse_price(text: str) -> int:
 
 
 def classify_status(text: str, sort_date: str, fallback_status: str) -> str:
+    parsed_dt = None
+    try:
+        parsed_dt = date.fromisoformat(sort_date)
+    except ValueError:
+        parsed_dt = None
+
+    today = date.today()
+    if parsed_dt and parsed_dt > today:
+        return "upcoming"
+
     if any(k in text for k in ["好評発売中", "発売中", "已發售", "已上市"]):
         return "released"
-    try:
-        d = date.fromisoformat(sort_date)
-        if d <= date.today():
-            return "released"
-        return "upcoming"
-    except ValueError:
-        return fallback_status
+
+    if parsed_dt and parsed_dt <= today:
+        return "released"
+
+    return fallback_status
 
 
 def fetch_product_detail(product_url: str):
@@ -170,7 +178,6 @@ if __name__ == "__main__":
     upcoming = scrape_1kuji_list("https://1kuji.com/products?sale_status=upcoming", "upcoming", seen)
     released = scrape_1kuji_list("https://1kuji.com/products?sale_status=on_sale", "released", seen)
 
-    # 若 on_sale 沒抓到資料，再補抓一般產品列表頁並依「発売中/已發售/日期」分流
     if not released:
         extra_released = scrape_1kuji_list("https://1kuji.com/products", "released", seen)
         released = [x for x in extra_released if x.get("status") == "released"]
