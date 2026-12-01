@@ -1,0 +1,35 @@
+name: Auto Scrape Ichiban Kuji
+
+on:
+  schedule:
+    # 每天台灣時間早上 09:00 與晚上 21:00 自動抓取一次 (UTC 01:00 & 13:00)
+    - cron: '0 1,13 * * *'
+  workflow_dispatch: # 允許在 GitHub 頁面手動一鍵觸發測試
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run 1kuji scraper
+        run: python scraper.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add kuji_data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update 1kuji data" && git push)
