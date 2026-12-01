@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一番賞日本情報雷達 (Ichiban Kuji Radar)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --border: #e2e8f0;
+      --badge-bg: rgba(15, 23, 42, 0.82);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-top {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .controls {
+      max-width: 960px;
+      margin: 10px auto 0;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    input[type="search"], input[type="password"] {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input[type="search"] { flex: 1; min-width: 160px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    main {
+      max-width: 960px;
+      margin: 16px auto;
+      padding: 0 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .kuji-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      padding: 12px;
+    }
+    .collage {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 8px;
+      height: 220px;
+    }
+    .hero-box, .sub-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+    }
+    .hero-box img, .sub-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+    }
+    .rank-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: var(--badge-bg);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .card-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title { font-size: 1rem; font-weight: 700; margin: 0 0 4px; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .price-box { text-align: right; }
+    .price-jpy { font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .price-twd { font-size: 0.8rem; color: var(--muted); }
+
+    .fab-scan {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 30;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+      cursor: pointer;
+    }
+
+    dialog {
+      border: none;
+      border-radius: 16px;
+      padding: 0;
+      max-width: 520px;
+      width: calc(100% - 24px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
+    .modal-body { padding: 18px; }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      background: #0f172a;
+      border-radius: 10px;
+      margin: 10px 0;
+      display: none;
+    }
+    .result-box {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    @media (max-width: 600px) {
+      .collage { height: 185px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-tag">1KUJI</span>
+        <span>一番賞日本情報雷達</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="dataStatus" class="meta">載入資料中...</span>
+        <button class="btn" onclick="openApiModal()">設定 Gemini Key</button>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="tabs">
+        <button id="tabUpcoming" class="tab-btn active" onclick="switchTab('upcoming')">即將上市</button>
+        <button id="tabReleased" class="tab-btn" onclick="switchTab('released')">已上市</button>
+      </div>
+      <input id="searchInput" type="search" placeholder="搜尋作品或一番賞名稱..." oninput="renderList()" />
+    </div>
+  </header>
+
+  <main id="kujiList"></main>
+
+  <button class="fab-scan" onclick="openScanModal()">📷 拍照辨識 / AI 鑑定</button>
+
+  <!-- 拍照辨識視窗 -->
+  <dialog id="scanModal">
+    <div class="modal-head">
+      <span>一番賞拍照 / 上傳辨識</span>
+      <button class="btn" onclick="closeModal('scanModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="meta" style="margin-top:0;">拍攝或上傳一番賞公仔、籤紙或包裝盒照片，AI 會辨識套組名稱與賞別。</p>
+      <input id="photoInput" type="file" accept="image/*" capture="environment" onchange="handlePhotoChange(event)" />
+      <img id="photoPreview" class="preview-img" alt="預覽圖片" />
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button id="analyzeBtn" class="btn btn-primary" onclick="analyzePhoto()">開始 AI 辨識</button>
+      </div>
+      <div id="scanResult" class="result-box" style="display:none;"></div>
+    </div>
+  </dialog>
+
+  <!-- API Key 設定視窗 -->
+  <dialog id="apiModal">
+    <div class="modal-head">
+      <span>設定 Gemini API Key（免費拍照辨識用）</span>
+      <button class="btn" onclick="closeModal('apiModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="meta" style="margin-top:0;">Key 只會保存在你的瀏覽器 localStorage 中。可在 Google AI Studio 免費取得。</p>
+      <input id="apiKeyInput" type="password" style="width:100%;" placeholder="貼上 AIza... 開頭的 Gemini API Key" />
+      <div style="margin-top:12px;text-align:right;">
+        <button class="btn btn-primary" onclick="saveApiKey()">儲存設定</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const FALLBACK_DATA = [
+      {
+        id: "demo-1",
+        title_jp: "一番くじ 宝鐘マリン コレクション",
+        title_zh: "一番賞 寶鐘瑪琳 收藏系列（範例）",
+        status: "upcoming",
+        release_date: "2026年12月",
+        price_jpy: 850,
+        url: "https://1kuji.com/",
+        hero_image: "",
+        prizes: [
+          { rank: "A賞", name: "寶鐘瑪琳 模型的模型", image: "" },
+          { rank: "B賞", name: "壓克力立牌", image: "" },
+          { rank: "C賞", name: "迷你毛巾", image: "" },
+          { rank: "Last One", name: "特別版模型", image: "" }
+        ]
+      }
+    ];
+
+    let allItems = [];
+    let currentTab = "upcoming";
+    let base64Image = "";
+    let mimeType = "image/jpeg";
+
+    function placeholderSvg(label) {
+      const safe = encodeURIComponent(label || "1KUJI");
+      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23e2e8f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23475569" font-size="22" font-family="sans-serif">${safe}</text></svg>`;
+    }
+
+    async function loadKujiData() {
+      const statusEl = document.getElementById("dataStatus");
+      try {
+        const res = await fetch("./kuji_data.json?t=" + Date.now());
+        if (!res.ok) throw new Error("no json");
+        const json = await res.json();
+        if (Array.isArray(json) && json.length > 0) {
+          allItems = json;
+          statusEl.textContent = `已同步 ${json.length} 套資料`;
+          renderList();
+          return;
+        }
+      } catch (_) {}
+      allItems = FALLBACK_DATA;
+      statusEl.textContent = "使用內建範例資料";
+      renderList();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tabUpcoming").classList.toggle("active", tab === "upcoming");
+      document.getElementById("tabReleased").classList.toggle("active", tab === "released");
+      renderList();
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const container = document.getElementById("kujiList");
+      const filtered = allItems.filter(item => {
+        const matchTab = (item.status || "upcoming") === currentTab;
+        const text = `${item.title_zh || ""} ${item.title_jp || ""}`.toLowerCase();
+        return matchTab && (!q || text.includes(q));
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="kuji-card"><p class="meta">目前這個分類沒有符合的資料，可切換「即將上市 / 已上市」或清除搜尋字。</p></div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const heroSrc = item.hero_image || placeholderSvg("A賞 / 主圖");
+        const prizes = Array.isArray(item.prizes) ? item.prizes.slice(0, 4) : [];
+        const slots = [0, 1, 2, 3].map(idx => {
+          const p = prizes[idx] || { rank: ["A賞","B賞","C賞","Last One"][idx], image: "" };
+          const imgSrc = p.image || placeholderSvg(p.rank);
+          return `<div class="sub-item"><span class="rank-badge">${p.rank || ""}</span><img src="${imgSrc}" alt="${p.rank || ""}" onerror="this.src='${placeholderSvg(p.rank || "賞品")}'" /></div>`;
+        }).join("");
+
+        const jpy = Number(item.price_jpy) || 750;
+        const twdEstimate = Math.round(jpy * 0.21);
+
+        return `
+          <article class="kuji-card">
+            <div class="collage">
+              <div class="hero-box">
+                <img src="${heroSrc}" alt="${item.title_zh || item.title_jp}" onerror="this.src='${placeholderSvg("1KUJI")}'" />
+              </div>
+              <div class="sub-grid">${slots}</div>
+            </div>
+            <div class="card-footer">
+              <div>
+                <h2 class="title">${item.title_zh || item.title_jp}</h2>
+                <div class="meta">日本發售：${item.release_date || "官網公告"}${item.url ? ` · <a href="${item.url}" target="_blank" rel="noopener">1kuji 官網</a>` : ""}</div>
+              </div>
+              <div class="price-box">
+                <div class="price-jpy">${jpy}円/抽</div>
+                <div class="price-twd">約 NT$${twdEstimate}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openScanModal() { document.getElementById("scanModal").showModal(); }
+    function openApiModal() {
+      document.getElementById("apiKeyInput").value = localStorage.getItem("GEMINI_API_KEY") || "";
+      document.getElementById("apiModal").showModal();
+    }
+    function closeModal(id) { document.getElementById(id).close(); }
+
+    function saveApiKey() {
+      const val = document.getElementById("apiKeyInput").value.trim();
+      if (val) localStorage.setItem("GEMINI_API_KEY", val);
+      else localStorage.removeItem("GEMINI_API_KEY");
+      closeModal("apiModal");
+    }
+
+    function handlePhotoChange(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      mimeType = file.type || "image/jpeg";
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const preview = document.getElementById("photoPreview");
+        preview.src = dataUrl;
+        preview.style.display = "block";
+        base64Image = String(dataUrl).split(",")[1] || "";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function analyzePhoto() {
+      const apiKey = localStorage.getItem("GEMINI_API_KEY");
+      const out = document.getElementById("scanResult");
+      out.style.display = "block";
+      if (!apiKey) {
+        out.textContent = "請先點選右上角「設定 Gemini Key」填入免費的 Gemini API Key。";
+        return;
+      }
+      if (!base64Image) {
+        out.textContent = "請先拍照或選擇一張圖片。";
+        return;
+      }
+      out.textContent = "AI 辨識中，請稍候...";
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: "請辨識這張圖片是否與日本一番賞有關。若能辨識，請以繁體中文列出：1. 可能是哪一套一番賞（日文與中文名稱）2. 圖片中的角色或賞別 3. 日本常見單抽參考價格與發售時間資訊。" },
+                { inlineData: { mimeType, data: base64Image } }
+              ]
+            }]
+          })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        out.textContent = text || "未取得辨識結果，請確認 API Key 是否有效。";
+      } catch (err) {
+        out.textContent = "辨識失敗：" + err.message;
+      }
+    }
+
+    loadKujiData();
+  </script>
+</body>
+</html>
