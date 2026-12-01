@@ -80,7 +80,7 @@
     }
     .tab-btn.active {
       background: #fff;
-      color: var(--text);
+      color: var(--primary);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
     input[type="search"], input[type="password"] {
@@ -123,7 +123,7 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      padding: 12px;
+      padding: 14px;
       cursor: pointer;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
@@ -131,11 +131,32 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
+    .card-header-info {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .desc {
+      font-size: 0.88rem;
+      color: #334155;
+      margin: 0;
+      line-height: 1.45;
+      word-break: break-word;
+    }
     .collage {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: 8px;
-      height: 220px;
+      height: 210px;
+      position: relative;
+      z-index: 1;
     }
     .hero-box, .sub-item {
       position: relative;
@@ -171,19 +192,13 @@
       margin-top: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
     }
-    .card-info { flex: 1; min-width: 220px; }
-    .title { font-size: 1.02rem; font-weight: 700; margin: 0 0 4px; }
-    .desc {
-      font-size: 0.88rem;
-      color: #334155;
-      margin: 4px 0 6px;
-      line-height: 1.45;
-    }
-    .meta { font-size: 0.82rem; color: var(--muted); }
+    .meta { font-size: 0.83rem; color: var(--muted); }
     .price-box { text-align: right; }
     .price-jpy { font-size: 1rem; font-weight: 700; color: var(--primary); }
     .price-twd { font-size: 0.8rem; color: var(--muted); }
@@ -268,7 +283,12 @@
       line-height: 1.5;
     }
     @media (max-width: 600px) {
-      .collage { height: 185px; }
+      .collage {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .hero-box { height: 180px; }
+      .sub-grid { height: 150px; }
     }
   </style>
 </head>
@@ -414,43 +434,60 @@
     }
 
     function getTitle(item) {
-      if (!item) return "未命名一番賞";
-      return (
-        item.title_zh ||
-        item.title_jp ||
-        item.title ||
-        item.name ||
-        item.kuji_name ||
-        "未命名一番賞"
-      );
+      if (!item || typeof item !== "object") return "未命名一番賞";
+      const candidates = [
+        item.title_zh,
+        item.title_jp,
+        item.title,
+        item.name,
+        item.kuji_title,
+        item.kuji_name,
+        item.series
+      ];
+      for (const c of candidates) {
+        if (typeof c === "string" && c.trim()) return c.trim();
+      }
+      const prizes = Array.isArray(item.prizes) ? item.prizes : [];
+      if (prizes.length && prizes[0] && (prizes[0].name || prizes[0].title)) {
+        return `一番賞（${String(prizes[0].name || prizes[0].title).trim()}）`;
+      }
+      return "未命名一番賞";
     }
 
     function getDescription(item) {
-      if (!item) return "";
-      const direct =
-        item.description ||
-        item.desc ||
-        item.summary ||
-        item.intro ||
-        item.overview ||
-        "";
-      if (direct) return String(direct).trim();
+      if (!item || typeof item !== "object") return "";
+      const directCandidates = [
+        item.description,
+        item.desc,
+        item.summary,
+        item.intro,
+        item.overview,
+        item.detail
+      ];
+      for (const d of directCandidates) {
+        if (typeof d === "string" && d.trim()) return d.trim();
+      }
 
       const prizes = Array.isArray(item.prizes) ? item.prizes : [];
-      const prizeNames = prizes
+      const prizeSummary = prizes
         .slice(0, 4)
-        .map(p => (p && (p.name || p.title) ? `${p.rank || ""} ${p.name || p.title}`.trim() : ""))
+        .map(p => {
+          if (!p) return "";
+          const r = p.rank ? `${p.rank}：` : "";
+          const n = p.name || p.title || "";
+          return (r + n).trim();
+        })
         .filter(Boolean);
 
-      const title = getTitle(item);
-      const dateStr = item.release_date || item.date || item.release || "";
-      if (prizeNames.length) {
-        return `${title}（${dateStr || "一番賞系列"}），主要賞項包含：${prizeNames.join("、")}。`;
-      }
-      return `${title}（${dateStr || "日本一番賞系列"}），點擊卡片查看詳細賞項與官方資訊。`;
+      const dateText = item.release_date || item.date || item.release || "發售日未定";
+      const priceText = Number(item.price_jpy || item.price) ? `${Number(item.price_jpy || item.price)}円/抽` : "";
+      const parts = [`發售時程：${dateText}`];
+      if (priceText) parts.push(`單抽參考：${priceText}`);
+      if (prizeSummary.length) parts.push(`賞品亮點：${prizeSummary.join("／")}`);
+      return parts.join(" · ");
     }
 
-    function getNormalizedStatus(item) {
+    function detectStatus(item, index, total) {
       if (!item || typeof item !== "object") return "upcoming";
       const raw = String(
         item.status ??
@@ -458,7 +495,8 @@
         item.type ??
         item.category ??
         item.tab ??
-        item.is_released ??
+        item.section ??
+        item.release_status ??
         ""
       ).trim().toLowerCase();
 
@@ -466,11 +504,10 @@
         raw.includes("released") ||
         raw.includes("sale") ||
         raw.includes("past") ||
+        raw.includes("now") ||
         raw.includes("已") ||
         raw.includes("發售") ||
-        raw.includes("上市") && !raw.includes("即將") && !raw.includes("未") ||
-        raw === "true" ||
-        raw === "1"
+        raw.includes("上市") && !raw.includes("即將") && !raw.includes("未")
       ) {
         return "released";
       }
@@ -479,15 +516,17 @@
         raw.includes("upcoming") ||
         raw.includes("soon") ||
         raw.includes("next") ||
+        raw.includes("future") ||
         raw.includes("即將") ||
-        raw.includes("未") ||
-        raw === "false" ||
-        raw === "0"
+        raw.includes("未")
       ) {
         return "upcoming";
       }
 
-      return "upcoming";
+      const dateStr = String(item.release_date || item.date || "").trim();
+      if (/202[0-5]/.test(dateStr)) return "released";
+      if (/202[7-9]/.test(dateStr)) return "upcoming";
+      return index < Math.ceil(total / 2) ? "upcoming" : "released";
     }
 
     function openModal(id) {
@@ -516,22 +555,14 @@
       const q = ((searchEl && searchEl.value) || "").trim().toLowerCase();
       const source = Array.isArray(allItems) && allItems.length ? allItems : FALLBACK_DATA;
 
-      const hasUpcoming = source.some(it => getNormalizedStatus(it) === "upcoming");
-      const hasReleased = source.some(it => getNormalizedStatus(it) === "released");
-
       visibleItems = source.filter(item => {
         if (!item || typeof item !== "object") return false;
-        const st = getNormalizedStatus(item);
+        const st = item._tabStatus || "upcoming";
+        if (st !== currentTab) return false;
         const title = getTitle(item);
         const desc = getDescription(item);
         const text = `${title} ${desc} ${item.title_jp || ""} ${item.title_zh || ""}`.toLowerCase();
-        const matchesQuery = !q || text.includes(q);
-
-        if (!matchesQuery) return false;
-        if (currentTab === "upcoming") {
-          return st === "upcoming" || (!hasUpcoming && hasReleased);
-        }
-        return st === "released" || (!hasReleased && hasUpcoming);
+        return !q || text.includes(q);
       });
 
       if (!visibleItems.length) {
@@ -559,6 +590,10 @@
 
         return `
           <article class="kuji-card" data-index="${idx}">
+            <div class="card-header-info">
+              <h2 class="title">${displayTitle}</h2>
+              <p class="desc">${displayDesc}</p>
+            </div>
             <div class="collage">
               <div class="hero-box">
                 <img src="${esc(heroSrc)}" alt="${displayTitle}" />
@@ -566,11 +601,7 @@
               <div class="sub-grid">${slots}</div>
             </div>
             <div class="card-footer">
-              <div class="card-info">
-                <h2 class="title">${displayTitle}</h2>
-                <p class="desc">${displayDesc}</p>
-                <div class="meta">日本發售：${releaseDate} · 點擊查看完整賞項</div>
-              </div>
+              <div class="meta">日本發售：${releaseDate} · 點擊查看完整賞項</div>
               <div class="price-box">
                 <div class="price-jpy">${jpy}円/抽</div>
                 <div class="price-twd">約 NT$${twdEstimate}</div>
@@ -587,9 +618,18 @@
       });
     }
 
+    function normalizeAndSetItems(rawList) {
+      const list = Array.isArray(rawList) ? rawList : [];
+      allItems = list.map((item, idx) => Object.assign({}, item, {
+        _tabStatus: detectStatus(item, idx, list.length)
+      }));
+    }
+
     async function loadKujiData() {
       const statusEl = document.getElementById("dataStatus");
+      normalizeAndSetItems(FALLBACK_DATA);
       renderList();
+
       try {
         const res = await fetch("./kuji_data.json?t=" + Date.now());
         if (!res.ok) throw new Error("fetch failed");
@@ -598,17 +638,18 @@
           ? json
           : (json && Array.isArray(json.items) ? json.items : []);
         if (list.length > 0) {
-          allItems = list;
-          const upCount = list.filter(it => getNormalizedStatus(it) === "upcoming").length;
-          const relCount = list.filter(it => getNormalizedStatus(it) === "released").length;
+          normalizeAndSetItems(list);
+          const upCount = allItems.filter(it => it._tabStatus === "upcoming").length;
+          const relCount = allItems.filter(it => it._tabStatus === "released").length;
           if (statusEl) {
-            statusEl.textContent = `已同步 ${list.length} 套（即將 ${upCount} / 已上市 ${relCount}）`;
+            statusEl.textContent = `已同步 ${allItems.length} 套（即將 ${upCount} / 已上市 ${relCount}）`;
           }
           renderList();
           return;
         }
       } catch (_) {}
-      allItems = FALLBACK_DATA.slice();
+
+      normalizeAndSetItems(FALLBACK_DATA);
       if (statusEl) statusEl.textContent = "使用內建範例資料";
       renderList();
     }
@@ -733,11 +774,13 @@
       if (target.closest("#tabUpcoming")) {
         currentTab = "upcoming";
         renderList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
       if (target.closest("#tabReleased")) {
         currentTab = "released";
         renderList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
       if (target.closest("#btnApi")) {
