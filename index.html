@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>一番賞日本情報雷達 (Ichiban Kuji Radar)</title>
   <style>
     :root {
@@ -99,6 +100,8 @@
       cursor: pointer;
       font-size: 0.85rem;
       font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn-primary {
       background: var(--primary);
@@ -121,6 +124,12 @@
       overflow: hidden;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       padding: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .kuji-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
     .collage {
       display: grid;
@@ -188,16 +197,26 @@
       cursor: pointer;
     }
 
-    dialog {
-      border: none;
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #fff;
       border-radius: 16px;
-      padding: 0;
-      max-width: 520px;
-      width: calc(100% - 24px);
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
       box-shadow: 0 20px 50px rgba(0,0,0,0.25);
     }
-    dialog::backdrop { background: rgba(15, 23, 42, 0.55); }
-    .modal-body { padding: 18px; }
+    .modal-body { padding: 18px; max-height: 75vh; overflow-y: auto; }
     .modal-head {
       display: flex;
       justify-content: space-between;
@@ -205,6 +224,22 @@
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       font-weight: 700;
+      gap: 10px;
+    }
+    .prize-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .prize-row img {
+      width: 56px;
+      height: 56px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f8fafc;
+      flex-shrink: 0;
     }
     .preview-img {
       width: 100%;
@@ -238,53 +273,65 @@
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <span id="dataStatus" class="meta">載入資料中...</span>
-        <button class="btn" onclick="openApiModal()">設定 Gemini Key</button>
+        <button id="btnApi" type="button" class="btn">設定 Gemini Key</button>
       </div>
     </div>
     <div class="controls">
       <div class="tabs">
-        <button id="tabUpcoming" class="tab-btn active" onclick="switchTab('upcoming')">即將上市</button>
-        <button id="tabReleased" class="tab-btn" onclick="switchTab('released')">已上市</button>
+        <button id="tabUpcoming" type="button" class="tab-btn active">即將上市</button>
+        <button id="tabReleased" type="button" class="tab-btn">已上市</button>
       </div>
-      <input id="searchInput" type="search" placeholder="搜尋作品或一番賞名稱..." oninput="renderList()" />
+      <input id="searchInput" type="search" placeholder="搜尋作品或一番賞名稱..." />
     </div>
   </header>
 
   <main id="kujiList"></main>
 
-  <button class="fab-scan" onclick="openScanModal()">📷 拍照辨識 / AI 鑑定</button>
+  <button id="btnScan" type="button" class="fab-scan">📷 拍照辨識 / AI 鑑定</button>
 
-  <!-- 拍照辨識視窗 -->
-  <dialog id="scanModal">
-    <div class="modal-head">
-      <span>一番賞拍照 / 上傳辨識</span>
-      <button class="btn" onclick="closeModal('scanModal')">✕</button>
-    </div>
-    <div class="modal-body">
-      <p class="meta" style="margin-top:0;">拍攝或上傳一番賞公仔、籤紙或包裝盒照片，AI 會辨識套組名稱與賞別。</p>
-      <input id="photoInput" type="file" accept="image/*" capture="environment" onchange="handlePhotoChange(event)" />
-      <img id="photoPreview" class="preview-img" alt="預覽圖片" />
-      <div style="margin-top:10px;display:flex;gap:8px;">
-        <button id="analyzeBtn" class="btn btn-primary" onclick="analyzePhoto()">開始 AI 辨識</button>
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('detailModal')">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span id="detailTitle">一番賞詳情</span>
+        <button type="button" class="btn" onclick="closeModal('detailModal')">✕</button>
       </div>
-      <div id="scanResult" class="result-box" style="display:none;"></div>
+      <div class="modal-body" id="detailBody"></div>
     </div>
-  </dialog>
+  </div>
 
-  <!-- API Key 設定視窗 -->
-  <dialog id="apiModal">
-    <div class="modal-head">
-      <span>設定 Gemini API Key（免費拍照辨識用）</span>
-      <button class="btn" onclick="closeModal('apiModal')">✕</button>
-    </div>
-    <div class="modal-body">
-      <p class="meta" style="margin-top:0;">Key 只會保存在你的瀏覽器 localStorage 中。可在 Google AI Studio 免費取得。</p>
-      <input id="apiKeyInput" type="password" style="width:100%;" placeholder="貼上 AIza... 開頭的 Gemini API Key" />
-      <div style="margin-top:12px;text-align:right;">
-        <button class="btn btn-primary" onclick="saveApiKey()">儲存設定</button>
+  <div id="scanModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('scanModal')">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span>一番賞拍照 / 上傳辨識</span>
+        <button type="button" class="btn" onclick="closeModal('scanModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="meta" style="margin-top:0;">拍攝或上傳一番賞公仔、籤紙或包裝盒照片，AI 會辨識套組名稱與賞別。</p>
+        <input id="photoInput" type="file" accept="image/*" capture="environment" />
+        <img id="photoPreview" class="preview-img" alt="預覽圖片" />
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button id="analyzeBtn" type="button" class="btn btn-primary">開始 AI 辨識</button>
+        </div>
+        <div id="scanResult" class="result-box" style="display:none;"></div>
       </div>
     </div>
-  </dialog>
+  </div>
+
+  <div id="apiModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('apiModal')">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span>設定 Gemini API Key（免費拍照辨識用）</span>
+        <button type="button" class="btn" onclick="closeModal('apiModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="meta" style="margin-top:0;">Key 只會保存在你的瀏覽器 localStorage 中。可在 Google AI Studio 免費取得。</p>
+        <input id="apiKeyInput" type="password" style="width:100%;" placeholder="貼上 AIza... 開頭的 Gemini API Key" />
+        <div style="margin-top:12px;text-align:right;">
+          <button id="saveApiBtn" type="button" class="btn btn-primary">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const FALLBACK_DATA = [
@@ -295,10 +342,11 @@
         status: "upcoming",
         release_date: "2026年12月",
         price_jpy: 850,
+        stores: "日本便利商店、書店、一番賞官方店",
         url: "https://1kuji.com/",
         hero_image: "",
         prizes: [
-          { rank: "A賞", name: "寶鐘瑪琳 模型的模型", image: "" },
+          { rank: "A賞", name: "寶鐘瑪琳 模型", image: "" },
           { rank: "B賞", name: "壓克力立牌", image: "" },
           { rank: "C賞", name: "迷你毛巾", image: "" },
           { rank: "Last One", name: "特別版模型", image: "" }
@@ -307,13 +355,32 @@
     ];
 
     let allItems = [];
+    let visibleItems = [];
     let currentTab = "upcoming";
     let base64Image = "";
     let mimeType = "image/jpeg";
 
     function placeholderSvg(label) {
       const safe = encodeURIComponent(label || "1KUJI");
-      return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23e2e8f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23475569" font-size="22" font-family="sans-serif">${safe}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#e2e8f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#475569" font-size="22" font-family="sans-serif">${label || "1KUJI"}</text></svg>`
+      );
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
     async function loadKujiData() {
@@ -344,41 +411,44 @@
     function renderList() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const container = document.getElementById("kujiList");
-      const filtered = allItems.filter(item => {
+      visibleItems = allItems.filter(item => {
         const matchTab = (item.status || "upcoming") === currentTab;
         const text = `${item.title_zh || ""} ${item.title_jp || ""}`.toLowerCase();
         return matchTab && (!q || text.includes(q));
       });
 
-      if (!filtered.length) {
+      if (!visibleItems.length) {
         container.innerHTML = `<div class="kuji-card"><p class="meta">目前這個分類沒有符合的資料，可切換「即將上市 / 已上市」或清除搜尋字。</p></div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(item => {
-        const heroSrc = item.hero_image || placeholderSvg("A賞 / 主圖");
+      const fallbackImg = placeholderSvg("1KUJI");
+      container.innerHTML = visibleItems.map((item, idx) => {
+        const heroSrc = item.hero_image || fallbackImg;
         const prizes = Array.isArray(item.prizes) ? item.prizes.slice(0, 4) : [];
-        const slots = [0, 1, 2, 3].map(idx => {
-          const p = prizes[idx] || { rank: ["A賞","B賞","C賞","Last One"][idx], image: "" };
-          const imgSrc = p.image || placeholderSvg(p.rank);
-          return `<div class="sub-item"><span class="rank-badge">${p.rank || ""}</span><img src="${imgSrc}" alt="${p.rank || ""}" onerror="this.src='${placeholderSvg(p.rank || "賞品")}'" /></div>`;
+        const slots = [0, 1, 2, 3].map(i => {
+          const p = prizes[i] || { rank: ["A賞","B賞","C賞","Last One"][i], image: "" };
+          const rankLabel = p.rank || ["A賞","B賞","C賞","Last One"][i];
+          const imgSrc = p.image || placeholderSvg(rankLabel);
+          return `<div class="sub-item"><span class="rank-badge">${escapeHtml(rankLabel)}</span><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(rankLabel)}" /></div>`;
         }).join("");
 
         const jpy = Number(item.price_jpy) || 750;
         const twdEstimate = Math.round(jpy * 0.21);
+        const displayTitle = escapeHtml(item.title_zh || item.title_jp);
 
         return `
-          <article class="kuji-card">
+          <article class="kuji-card" data-index="${idx}">
             <div class="collage">
               <div class="hero-box">
-                <img src="${heroSrc}" alt="${item.title_zh || item.title_jp}" onerror="this.src='${placeholderSvg("1KUJI")}'" />
+                <img src="${escapeHtml(heroSrc)}" alt="${displayTitle}" />
               </div>
               <div class="sub-grid">${slots}</div>
             </div>
             <div class="card-footer">
               <div>
-                <h2 class="title">${item.title_zh || item.title_jp}</h2>
-                <div class="meta">日本發售：${item.release_date || "官網公告"}${item.url ? ` · <a href="${item.url}" target="_blank" rel="noopener">1kuji 官網</a>` : ""}</div>
+                <h2 class="title">${displayTitle}</h2>
+                <div class="meta">日本發售：${escapeHtml(item.release_date || "官網公告")} · 點擊查看賞項詳情</div>
               </div>
               <div class="price-box">
                 <div class="price-jpy">${jpy}円/抽</div>
@@ -388,20 +458,57 @@
           </article>
         `;
       }).join("");
+
+      container.querySelectorAll("img").forEach(img => {
+        img.addEventListener("error", () => {
+          if (img.src !== fallbackImg) img.src = fallbackImg;
+        }, { once: true });
+      });
     }
 
-    function openScanModal() { document.getElementById("scanModal").showModal(); }
-    function openApiModal() {
-      document.getElementById("apiKeyInput").value = localStorage.getItem("GEMINI_API_KEY") || "";
-      document.getElementById("apiModal").showModal();
-    }
-    function closeModal(id) { document.getElementById(id).close(); }
+    function openDetailModal(index) {
+      const item = visibleItems[index];
+      if (!item) return;
+      const jpy = Number(item.price_jpy) || 750;
+      const twdEstimate = Math.round(jpy * 0.21);
+      const prizes = Array.isArray(item.prizes) ? item.prizes : [];
+      const fallbackImg = placeholderSvg("賞品");
 
-    function saveApiKey() {
-      const val = document.getElementById("apiKeyInput").value.trim();
-      if (val) localStorage.setItem("GEMINI_API_KEY", val);
-      else localStorage.removeItem("GEMINI_API_KEY");
-      closeModal("apiModal");
+      document.getElementById("detailTitle").textContent = item.title_zh || item.title_jp || "一番賞詳情";
+      const prizeHtml = prizes.length
+        ? prizes.map(p => {
+            const pImg = p.image || placeholderSvg(p.rank || "賞品");
+            return `
+              <div class="prize-row">
+                <img src="${escapeHtml(pImg)}" alt="${escapeHtml(p.rank || "")}" />
+                <div>
+                  <div style="font-weight:700;">${escapeHtml(p.rank || "賞項")}</div>
+                  <div class="meta">${escapeHtml(p.name || "賞品明細")}</div>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p class="meta">此套目前尚未抓到各賞明細，可點下方按鈕前往 1kuji 官網查看。</p>`;
+
+      const body = document.getElementById("detailBody");
+      body.innerHTML = `
+        <p class="meta" style="margin-top:0;">
+          發售時間：${escapeHtml(item.release_date || "官網公告")}<br/>
+          參考價格：${jpy}円/抽（約 NT$${twdEstimate}）<br/>
+          販售通路：${escapeHtml(item.stores || "日本便利商店、書店、一番賞官方店")}
+        </p>
+        <div style="margin-bottom:12px;">
+          ${item.url ? `<a class="btn btn-primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">前往 1kuji 官網查看完整資訊 ↗</a>` : ""}
+        </div>
+        <div style="font-weight:700;margin-bottom:6px;">賞項列表</div>
+        ${prizeHtml}
+      `;
+      body.querySelectorAll("img").forEach(img => {
+        img.addEventListener("error", () => {
+          if (img.src !== fallbackImg) img.src = fallbackImg;
+        }, { once: true });
+      });
+      openModal("detailModal");
     }
 
     function handlePhotoChange(e) {
@@ -452,6 +559,29 @@
         out.textContent = "辨識失敗：" + err.message;
       }
     }
+
+    document.getElementById("tabUpcoming").addEventListener("click", () => switchTab("upcoming"));
+    document.getElementById("tabReleased").addEventListener("click", () => switchTab("released"));
+    document.getElementById("searchInput").addEventListener("input", renderList);
+    document.getElementById("kujiList").addEventListener("click", e => {
+      const card = e.target.closest(".kuji-card");
+      if (card && card.dataset.index !== undefined) {
+        openDetailModal(Number(card.dataset.index));
+      }
+    });
+    document.getElementById("btnApi").addEventListener("click", () => {
+      document.getElementById("apiKeyInput").value = localStorage.getItem("GEMINI_API_KEY") || "";
+      openModal("apiModal");
+    });
+    document.getElementById("saveApiBtn").addEventListener("click", () => {
+      const val = document.getElementById("apiKeyInput").value.trim();
+      if (val) localStorage.setItem("GEMINI_API_KEY", val);
+      else localStorage.removeItem("GEMINI_API_KEY");
+      closeModal("apiModal");
+    });
+    document.getElementById("btnScan").addEventListener("click", () => openModal("scanModal"));
+    document.getElementById("photoInput").addEventListener("change", handlePhotoChange);
+    document.getElementById("analyzeBtn").addEventListener("click", analyzePhoto);
 
     loadKujiData();
   </script>
