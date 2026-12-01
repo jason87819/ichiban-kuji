@@ -2,7 +2,7 @@ import json
 import re
 import time
 from datetime import datetime, date
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 import requests
 from bs4 import BeautifulSoup
 
@@ -65,58 +65,115 @@ def classify_status(text: str, sort_date: str, fallback_status: str) -> str:
     return fallback_status
 
 
-def fetch_product_detail(product_url: str):
-    """進入單套一番賞頁面抓取主圖、簡介與各賞縮圖（鎖區或無資料時安全略過）"""
-    hero_image = ""
+def build_fallback_description(title_jp: str, release_date: str, price_jpy: int, is_online: bool) -> str:
+    source_note = "一番賞 ONLINE 線上販售品項（因地區限制無法直接讀取明細賞表，可點選下方連結查看官方頁面）"
+    if not is_online:
+        source_note = "日本一番賞官方品項，可前往商品頁查看完整賞項與最新公告"
+    return f"{title_jp}｜發售：{release_date}｜參考價格：{price_jpy}円／抽。{source_note}"
+
+
+def extract_detail_from_soup(soup: BeautifulSoup, page_url: str, fallback_hero: str = ""):
+    hero_image = fallback_hero
     description = ""
     prizes = []
 
+    og_img = soup.select_one("meta[property='og:image']")
+    if og_img and og_img.get("content"):
+        candidate_hero = urljoin(page_url, og_img["content"].strip())
+        if candidate_hero and not candidate_hero.startswith("data:"):
+            hero_image = candidate_hero
+
+    for sel in ["meta[property='og:description']", "meta[name='description']"]:
+        tag = soup.select_one(sel)
+        if tag and tag.get("content"):
+            txt = " ".join(tag["content"].split())
+            if len(txt) >= 12:
+                description = txt
+                break
+
+    ranks = ["A賞", "B賞", "C賞", "Last One"]
+    seen_img = {hero_image} if hero_image else set()
+
+    for img in soup.select("img"):
+        raw_src = (
+            img.get("data-src")
+            or img.get("data-lazy-src")
+            or img.get("data-original")
+            or img.get("src")
+            or ""
+        ).strip()
+        if not raw_src or raw_src.startswith("data:"):
+            continue
+
+        lower_src = raw_src.lower()
+        if any(k in lower_src for k in ["logo", "icon", "sprite", "svg", "avatar", "sns", "share", "banner", "header", "footer"]):
+            continue
+
+        full_src = urljoin(page_url, raw_src)
+        if full_src in seen_img:
+            continue
+        seen_img.add(full_src)
+
+        alt = " ".join((img.get("alt") or "").split())
+        idx = len(prizes)
+        rank_label = ranks[idx] if idx < len(ranks) else f"{chr(65 + idx)}賞"
+        clean_alt = alt if alt and not alt.lower().startswith(("img", "image", "賞品")) else f"{rank_label} 賞品"
+
+        prizes.append({
+            "rank": rank_label,
+            "short": rank_label,
+            "name": clean_alt,
+            "image": full_src,
+        })
+        if len(prizes) >= 8:
+            break
+
+    return hero_image, description, prizes
+
+
+def search_main_site_fallback(title_jp: str, fallback_hero: str):
+    """當商品在 ONLINE 或抓不到明細時，嘗試從 1kuji.com 主站搜尋補抓簡介與圖片"""
+    clean_query = re.sub(r"[（(].*?[）)]", "", title_jp).strip()
+    if len(clean_query) < 4:
+        return fallback_hero, "", []
+
+    search_url = f"https://1kuji.com/products?keyword={quote(clean_query)}"
+    try:
+        r = requests.get(search_url, headers=HEADERS, timeout=15)
+        r.raise_for_status()
+        soup = BeautifulSoup(r.text, "html.parser")
+        for a in soup.find_all("a", href=True):
+            href = (a.get("href") or "").strip()
+            if "/products/" in href:
+                detail_url = urljoin(search_url, href)
+                dr = requests.get(detail_url, headers=HEADERS, timeout=15)
+                dr.raise_for_status()
+                dsoup = BeautifulSoup(dr.text, "html.parser")
+                return extract_detail_from_soup(dsoup, detail_url, fallback_hero=fallback_hero)
+    except Exception:
+        pass
+    return fallback_hero, "", []
+
+
+def fetch_product_detail(product_url: str, title_jp: str, fallback_hero: str):
+    """進入單套一番賞頁面抓取主圖、簡介與各賞縮圖；若鎖區則改由主站搜尋補資料"""
     if "on-line.1kuji.com" in product_url:
-        return hero_image, description, prizes
+        return search_main_site_fallback(title_jp, fallback_hero)
 
     try:
         r = requests.get(product_url, headers=HEADERS, timeout=15)
         r.raise_for_status()
         if "僅限日本地區" in r.text or ("日本国内" in r.text and "アクセス" in r.text and len(r.text) < 3000):
-            return hero_image, description, prizes
+            return search_main_site_fallback(title_jp, fallback_hero)
 
         soup = BeautifulSoup(r.text, "html.parser")
-
-        og_img = soup.select_one("meta[property='og:image']")
-        if og_img and og_img.get("content"):
-            hero_image = urljoin(product_url, og_img["content"].strip())
-
-        og_desc = soup.select_one("meta[property='og:description']")
-        if og_desc and og_desc.get("content"):
-            description = " ".join(og_desc["content"].split())
-
-        img_tags = soup.select("img[src*='uploads'], img[src*='product'], img[src*='prize'], img[src*='lineup']")
-        ranks = ["A賞", "B賞", "C賞", "Last One"]
-        seen_img = {hero_image} if hero_image else set()
-        for img in img_tags:
-            src = (img.get("src") or "").strip()
-            alt = (img.get("alt") or "").strip()
-            if not src or any(k in src.lower() for k in ["logo", "icon", "banner", "header", "footer"]):
-                continue
-            full_src = urljoin(product_url, src)
-            if full_src in seen_img:
-                continue
-            seen_img.add(full_src)
-
-            idx = len(prizes)
-            rank_label = ranks[idx] if idx < len(ranks) else f"{chr(65 + idx)}賞"
-            clean_alt = alt if alt and not alt.lower().startswith(("img", "image", "賞品")) else f"{rank_label} 賞品"
-            prizes.append({
-                "rank": rank_label,
-                "short": rank_label,
-                "name": clean_alt,
-                "image": full_src,
-            })
-            if len(prizes) >= 8:
-                break
+        hero_img, desc, prizes = extract_detail_from_soup(soup, product_url, fallback_hero=fallback_hero)
+        if not desc and not prizes:
+            return search_main_site_fallback(title_jp, hero_img or fallback_hero)
+        return hero_img, desc, prizes
     except Exception as e:
         print(f"明細抓取略過 ({product_url}): {e}")
-    return hero_image, description, prizes
+        return search_main_site_fallback(title_jp, fallback_hero)
 
 
 def is_product_link(href: str) -> bool:
@@ -162,8 +219,16 @@ def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, max_it
 
             card_img = a.select_one("img") or (container.select_one("img") if container else None)
             thumb = ""
-            if card_img and card_img.get("src"):
-                thumb = urljoin(list_url, card_img["src"].strip())
+            if card_img:
+                raw_thumb = (
+                    card_img.get("data-src")
+                    or card_img.get("data-lazy-src")
+                    or card_img.get("data-original")
+                    or card_img.get("src")
+                    or ""
+                ).strip()
+                if raw_thumb and not raw_thumb.startswith("data:"):
+                    thumb = urljoin(list_url, raw_thumb)
 
             date_m = re.search(r"(202\d)年(\d{1,2})月(\d{1,2})日", text)
             if date_m:
@@ -183,13 +248,17 @@ def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, max_it
                     sort_date = datetime.now().strftime("%Y-%m-%d")
 
             final_status = classify_status(text, sort_date, default_status)
-            hero_img, detail_desc, prizes = fetch_product_detail(full_url)
+            price_jpy = parse_price(text)
+            title_clean = text[:90]
+            is_online = "on-line.1kuji.com" in full_url
+
+            hero_img, detail_desc, prizes = fetch_product_detail(full_url, title_clean, thumb)
             time.sleep(0.6)
 
             slug = make_slug(full_url, len(items) + 1)
-            source_prefix = "online" if "on-line.1kuji.com" in full_url else "1kuji"
-            title_clean = text[:90]
-            desc_text = detail_desc[:140] if detail_desc else f"{title_clean}（{release_date}）"
+            source_prefix = "online" if is_online else "1kuji"
+            fallback_desc = build_fallback_description(title_clean, release_date, price_jpy, is_online)
+            desc_text = detail_desc[:160] if detail_desc else fallback_desc
 
             items.append({
                 "id": f"{source_prefix}-{slug}",
@@ -200,7 +269,7 @@ def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, max_it
                 "status": final_status,
                 "release_date": release_date,
                 "sort_date": sort_date,
-                "price_jpy": parse_price(text),
+                "price_jpy": price_jpy,
                 "stores": "一番賞 ONLINE / 日本合作通路",
                 "url": full_url,
                 "hero_image": hero_img or thumb,
