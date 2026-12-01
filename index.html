@@ -171,12 +171,19 @@
       margin-top: 10px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .title { font-size: 1rem; font-weight: 700; margin: 0 0 4px; }
-    .meta { font-size: 0.85rem; color: var(--muted); }
+    .card-info { flex: 1; min-width: 220px; }
+    .title { font-size: 1.02rem; font-weight: 700; margin: 0 0 4px; }
+    .desc {
+      font-size: 0.88rem;
+      color: #334155;
+      margin: 4px 0 6px;
+      line-height: 1.45;
+    }
+    .meta { font-size: 0.82rem; color: var(--muted); }
     .price-box { text-align: right; }
     .price-jpy { font-size: 1rem; font-weight: 700; color: var(--primary); }
     .price-twd { font-size: 0.8rem; color: var(--muted); }
@@ -258,6 +265,7 @@
       padding: 12px;
       font-size: 0.9rem;
       white-space: pre-wrap;
+      line-height: 1.5;
     }
     @media (max-width: 600px) {
       .collage { height: 185px; }
@@ -281,7 +289,7 @@
         <button id="tabUpcoming" type="button" class="tab-btn active">即將上市</button>
         <button id="tabReleased" type="button" class="tab-btn">已上市</button>
       </div>
-      <input id="searchInput" type="search" placeholder="搜尋作品或一番賞名稱..." />
+      <input id="searchInput" type="search" placeholder="搜尋作品、一番賞名稱或介紹..." />
     </div>
   </header>
 
@@ -302,11 +310,11 @@
   <div id="scanModal" class="modal-backdrop">
     <div class="modal-panel">
       <div class="modal-head">
-        <span>一番賞拍照 / 上傳辨識</span>
+        <span>一番賞拍照 / 上傳辨識（支援歷史/過往套組）</span>
         <button type="button" class="btn" data-close="scanModal">✕</button>
       </div>
       <div class="modal-body">
-        <p class="meta" style="margin-top:0;">拍攝或上傳一番賞公仔、籤紙或包裝盒照片，AI 會辨識套組名稱與賞別。</p>
+        <p class="meta" style="margin-top:0;">不論是近期新賞或以前抽過、老款一番賞的公仔、籤紙、吊飾或盒裝，AI 都會比對記憶與視覺特徵進行鑑定。</p>
         <input id="photoInput" type="file" accept="image/*" capture="environment" />
         <img id="photoPreview" class="preview-img" alt="預覽圖片" />
         <div style="margin-top:10px;display:flex;gap:8px;">
@@ -337,8 +345,9 @@
     const FALLBACK_DATA = [
       {
         id: "demo-upcoming",
-        title_jp: "一番くじ 宝鐘マリン コレクション",
         title_zh: "一番賞 寶鐘瑪琳 收藏系列（範例）",
+        title_jp: "一番くじ 宝鐘マリン コレクション",
+        description: "以 Hololive 三期生寶鐘瑪琳為主題的收藏一番賞，包含立體模型、壓克力立牌與造型小物。",
         status: "upcoming",
         release_date: "2026年12月",
         price_jpy: 850,
@@ -354,8 +363,9 @@
       },
       {
         id: "demo-released",
-        title_jp: "一番くじ 鬼滅の刃 〜柱稽古〜",
         title_zh: "一番賞 鬼滅之刃 〜柱訓練〜（範例）",
+        title_jp: "一番くじ 鬼滅の刃 〜柱稽古〜",
+        description: "聚焦鬼殺隊柱級角色的一番賞系列，主打高細節角色模型與紀念收藏品。",
         status: "released",
         release_date: "已發售",
         price_jpy: 790,
@@ -403,6 +413,83 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getTitle(item) {
+      if (!item) return "未命名一番賞";
+      return (
+        item.title_zh ||
+        item.title_jp ||
+        item.title ||
+        item.name ||
+        item.kuji_name ||
+        "未命名一番賞"
+      );
+    }
+
+    function getDescription(item) {
+      if (!item) return "";
+      const direct =
+        item.description ||
+        item.desc ||
+        item.summary ||
+        item.intro ||
+        item.overview ||
+        "";
+      if (direct) return String(direct).trim();
+
+      const prizes = Array.isArray(item.prizes) ? item.prizes : [];
+      const prizeNames = prizes
+        .slice(0, 4)
+        .map(p => (p && (p.name || p.title) ? `${p.rank || ""} ${p.name || p.title}`.trim() : ""))
+        .filter(Boolean);
+
+      const title = getTitle(item);
+      const dateStr = item.release_date || item.date || item.release || "";
+      if (prizeNames.length) {
+        return `${title}（${dateStr || "一番賞系列"}），主要賞項包含：${prizeNames.join("、")}。`;
+      }
+      return `${title}（${dateStr || "日本一番賞系列"}），點擊卡片查看詳細賞項與官方資訊。`;
+    }
+
+    function getNormalizedStatus(item) {
+      if (!item || typeof item !== "object") return "upcoming";
+      const raw = String(
+        item.status ??
+        item.state ??
+        item.type ??
+        item.category ??
+        item.tab ??
+        item.is_released ??
+        ""
+      ).trim().toLowerCase();
+
+      if (
+        raw.includes("released") ||
+        raw.includes("sale") ||
+        raw.includes("past") ||
+        raw.includes("已") ||
+        raw.includes("發售") ||
+        raw.includes("上市") && !raw.includes("即將") && !raw.includes("未") ||
+        raw === "true" ||
+        raw === "1"
+      ) {
+        return "released";
+      }
+
+      if (
+        raw.includes("upcoming") ||
+        raw.includes("soon") ||
+        raw.includes("next") ||
+        raw.includes("即將") ||
+        raw.includes("未") ||
+        raw === "false" ||
+        raw === "0"
+      ) {
+        return "upcoming";
+      }
+
+      return "upcoming";
+    }
+
     function openModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add("open");
@@ -420,14 +507,6 @@
       if (relBtn) relBtn.classList.toggle("active", currentTab === "released");
     }
 
-    function matchCurrentTab(item) {
-      const raw = String((item && item.status) || "").trim().toLowerCase();
-      if (currentTab === "upcoming") {
-        return !raw || raw.includes("upcoming") || raw.includes("soon") || raw.includes("未") || raw.includes("即將");
-      }
-      return raw.includes("released") || raw.includes("sale") || raw.includes("past") || raw.includes("已") || raw.includes("發售");
-    }
-
     function renderList() {
       syncTabUi();
       const searchEl = document.getElementById("searchInput");
@@ -437,10 +516,22 @@
       const q = ((searchEl && searchEl.value) || "").trim().toLowerCase();
       const source = Array.isArray(allItems) && allItems.length ? allItems : FALLBACK_DATA;
 
+      const hasUpcoming = source.some(it => getNormalizedStatus(it) === "upcoming");
+      const hasReleased = source.some(it => getNormalizedStatus(it) === "released");
+
       visibleItems = source.filter(item => {
         if (!item || typeof item !== "object") return false;
-        const text = `${item.title_zh || ""} ${item.title_jp || ""} ${item.title || ""}`.toLowerCase();
-        return matchCurrentTab(item) && (!q || text.includes(q));
+        const st = getNormalizedStatus(item);
+        const title = getTitle(item);
+        const desc = getDescription(item);
+        const text = `${title} ${desc} ${item.title_jp || ""} ${item.title_zh || ""}`.toLowerCase();
+        const matchesQuery = !q || text.includes(q);
+
+        if (!matchesQuery) return false;
+        if (currentTab === "upcoming") {
+          return st === "upcoming" || (!hasUpcoming && hasReleased);
+        }
+        return st === "released" || (!hasReleased && hasUpcoming);
       });
 
       if (!visibleItems.length) {
@@ -451,7 +542,7 @@
 
       const fallbackImg = makePlaceholder("1KUJI");
       container.innerHTML = visibleItems.map((item, idx) => {
-        const heroSrc = item.hero_image || item.image || fallbackImg;
+        const heroSrc = item.hero_image || item.image || item.thumbnail || fallbackImg;
         const prizes = Array.isArray(item.prizes) ? item.prizes.slice(0, 4) : [];
         const slots = [0, 1, 2, 3].map(i => {
           const p = prizes[i] || {};
@@ -462,7 +553,9 @@
 
         const jpy = Number(item.price_jpy || item.price) || 750;
         const twdEstimate = Math.round(jpy * 0.21);
-        const displayTitle = esc(item.title_zh || item.title_jp || item.title || "一番賞");
+        const displayTitle = esc(getTitle(item));
+        const displayDesc = esc(getDescription(item));
+        const releaseDate = esc(item.release_date || item.date || "官網公告");
 
         return `
           <article class="kuji-card" data-index="${idx}">
@@ -473,9 +566,10 @@
               <div class="sub-grid">${slots}</div>
             </div>
             <div class="card-footer">
-              <div>
+              <div class="card-info">
                 <h2 class="title">${displayTitle}</h2>
-                <div class="meta">日本發售：${esc(item.release_date || "官網公告")} · 點擊查看賞項詳情</div>
+                <p class="desc">${displayDesc}</p>
+                <div class="meta">日本發售：${releaseDate} · 點擊查看完整賞項</div>
               </div>
               <div class="price-box">
                 <div class="price-jpy">${jpy}円/抽</div>
@@ -505,7 +599,11 @@
           : (json && Array.isArray(json.items) ? json.items : []);
         if (list.length > 0) {
           allItems = list;
-          if (statusEl) statusEl.textContent = `已同步 ${list.length} 套資料`;
+          const upCount = list.filter(it => getNormalizedStatus(it) === "upcoming").length;
+          const relCount = list.filter(it => getNormalizedStatus(it) === "released").length;
+          if (statusEl) {
+            statusEl.textContent = `已同步 ${list.length} 套（即將 ${upCount} / 已上市 ${relCount}）`;
+          }
           renderList();
           return;
         }
@@ -524,12 +622,12 @@
       const fallbackImg = makePlaceholder("賞品");
 
       const titleEl = document.getElementById("detailTitle");
-      if (titleEl) titleEl.textContent = item.title_zh || item.title_jp || item.title || "一番賞詳情";
+      if (titleEl) titleEl.textContent = getTitle(item);
 
       const prizeHtml = prizes.length
         ? prizes.map(p => {
             const rankName = (p && p.rank) || "賞項";
-            const itemName = (p && p.name) || "賞品明細";
+            const itemName = (p && (p.name || p.title)) || "賞品明細";
             const pImg = (p && p.image) || makePlaceholder(rankName);
             return `
               <div class="prize-row">
@@ -546,8 +644,9 @@
       const body = document.getElementById("detailBody");
       if (body) {
         body.innerHTML = `
-          <p class="meta" style="margin-top:0;">
-            發售時間：${esc(item.release_date || "官網公告")}<br/>
+          <p class="desc" style="margin-top:0;">${esc(getDescription(item))}</p>
+          <p class="meta">
+            發售時間：${esc(item.release_date || item.date || "官網公告")}<br/>
             參考價格：${jpy}円/抽（約 NT$${twdEstimate}）<br/>
             販售通路：${esc(item.stores || "日本便利商店、書店、一番賞官方店")}
           </p>
@@ -596,15 +695,24 @@
         out.textContent = "請先拍照或選擇一張圖片。";
         return;
       }
-      out.textContent = "AI 辨識中，請稍候...";
+      out.textContent = "AI 辨識中（含過往/歷史一番賞比對），請稍候...";
       try {
+        const promptText = [
+          "你是熟悉日本 BANDAI SPIRITS 一番賞（Ichiban Kuji）歷史與現有套組的鑑定專家。",
+          "請辨識這張圖片中的一番賞商品。即使它不是目前正在販售或最新官網上的套組，也請運用你對過往／已絕版一番賞的知識與視覺特徵進行推論與鑑定。",
+          "請以繁體中文清楚列出：",
+          "1. 作品名稱與一番賞套組名稱（附上日文原名與中文譯名，若為過往套組請註明大概年份或系列）",
+          "2. 圖片中的角色、物品與可能的賞別（例如 A賞、B賞、Last One 賞、吊飾、毛巾、模型等）",
+          "3. 套組特色、當時常見單抽參考價格（日圓）與收藏辨識重點；若無法 100% 確定，請列出最可能的候選套組與判斷依據。"
+        ].join("\n");
+
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{
               parts: [
-                { text: "請辨識這張圖片是否與日本一番賞有關。若能辨識，請以繁體中文列出：1. 可能是哪一套一番賞（日文與中文名稱）2. 圖片中的角色或賞別 3. 日本常見單抽參考價格與發售時間資訊。" },
+                { text: promptText },
                 { inlineData: { mimeType, data: base64Image } }
               ]
             }]
