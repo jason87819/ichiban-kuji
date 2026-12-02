@@ -1,65 +1,193 @@
 [
   {
-    "id": "1kuji-choigosim",
-    "title_jp": "一番くじ チェゴシム",
-    "title_zh": "一番くじ チェゴシム",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
-    "ip": "其他",
-    "status": "upcoming",
-    "release_date": "2026年12月05日",
-    "sort_date": "2026-12-05",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://1kuji.com/products/choigosim",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "id": "1kuji-db_fa3",
+    "title_jp": "一番くじ ドラゴンボール Fantastic Adventure 3",
+    "title_zh": "一番くじ ドラゴンボール Fantastic Adventure 3",
+    "description": "一番くじ ドラゴンボール Fantastic Adventure 3（發售：2026年11月28日｜800円／抽）",
+    "ip": "七龍珠",
+    "status": "released",
+    "release_date": "2026年11月28日",
+    "sort_date": "2026-11-28",
+    "price_jpy": 800,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/db_fa3",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3816/508b204c-2266-4da6-b851-330d64e757a1.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3827/e909326a-6271-43c7-99b6-6dcbdf9a5f22.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3817/3c049a90-bda1-426c-acfb-7754168cacd9.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3826/8d8b6cae-82b5-4560-bfb4-9aa4087b4363.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3818/cfe414e0-4c00-42bd-9e5a-a264df94da02.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3828/ee379f59-e44a-4b47-af76-00d44f742ccc.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3819/18fb3bcb-1df9-4983-b11b-91c9fb4d8641.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3829/b274dc5e-5886-4722-8517-0a3c42802bf0.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3820/9fadee79-0f11-409f-be12-ca3f1f2982ef.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3830/ea361f75-f7a3-4c19-9d5e-5079f8fd5045.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3821/b65ec5d0-91f2-48e4-b97c-71b208fb961c.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3832/03e9d34c-ea85-4cc7-94d7-12542321c33c.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3822/622bc06c-a4bf-4ed5-9146-9bcce96cc1fe.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3831/327a7575-ab61-4ba1-98b1-42314ed52ff7.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3823/151c4d4a-fc9e-4f72-a4bc-0de56c118a07.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3824/0ec3d9dc-4efd-4f24-8096-d4c71b155910.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-myhero46",
+    "title_jp": "一番くじ 僕のヒーローアカデミア -いつまでも手を差し伸べ続ける物語-",
+    "title_zh": "一番くじ 僕のヒーローアカデミア -いつまでも手を差し伸べ続ける物語-",
+    "description": "一番くじ 僕のヒーローアカデミア -いつまでも手を差し伸べ続ける物語-（發售：2026年06月20日｜790円／抽）",
+    "ip": "我的英雄學院",
+    "status": "released",
+    "release_date": "2026年06月20日",
+    "sort_date": "2026-06-20",
+    "price_jpy": 790,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/myhero46",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/2574/1fba3081-1f94-4ed2-8bee-81bb8d7f857f.webp",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2575/638b3558-2472-4eb3-8c8b-61c7e786024d.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2576/f4d97d1f-fff4-49ee-9359-73c12d0640f0.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2577/0638b5b7-141e-4d03-a572-28023092ab8b.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "Last One 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2578/e64872d6-03f3-43ab-af0d-79a5d6f82cff.webp"
+      },
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2579/037ed1fd-bf5f-4301-904f-a931f2f40e58.webp"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2580/e83a30e9-306b-44a8-ba6a-eed45bb473c6.webp"
+      },
+      {
+        "rank": "G賞",
+        "short": "G賞",
+        "name": "G賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2581/bfa45edc-4718-469b-9d21-6c973b8ce0e3.webp"
+      },
+      {
+        "rank": "H賞",
+        "short": "H賞",
+        "name": "H賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/105758/28a0decb-19b9-4c36-9599-21c161736e2d.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-choigosim",
+    "title_jp": "一番くじ チェゴシム",
+    "title_zh": "一番くじ チェゴシム",
+    "description": "一番くじ チェゴシム（發售：2026年12月05日｜750円／抽）",
+    "ip": "其他",
+    "status": "upcoming",
+    "release_date": "2026年12月05日",
+    "sort_date": "2026-12-05",
+    "price_jpy": 750,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/choigosim",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3827/e909326a-6271-43c7-99b6-6dcbdf9a5f22.webp",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3826/8d8b6cae-82b5-4560-bfb4-9aa4087b4363.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3828/ee379f59-e44a-4b47-af76-00d44f742ccc.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3829/b274dc5e-5886-4722-8517-0a3c42802bf0.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "Last One 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3830/ea361f75-f7a3-4c19-9d5e-5079f8fd5045.webp"
+      },
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3832/03e9d34c-ea85-4cc7-94d7-12542321c33c.gif"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3831/327a7575-ab61-4ba1-98b1-42314ed52ff7.webp"
+      },
+      {
+        "rank": "G賞",
+        "short": "G賞",
+        "name": "G賞 賞品",
         "image": "https://assets.1kuji.com/uploads/product_gallery/image/3833/5def0915-069e-41d4-984d-fb5f239ef15c.webp"
+      },
+      {
+        "rank": "H賞",
+        "short": "H賞",
+        "name": "H賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3834/e2564d39-07c4-4846-8374-59751b358008.webp"
       }
     ]
   },
@@ -67,63 +195,63 @@
     "id": "1kuji-kusuriya2",
     "title_jp": "一番くじ 『劇場版 薬屋のひとりごと 亡妃の秘宝』",
     "title_zh": "一番くじ 『劇場版 薬屋のひとりごと 亡妃の秘宝』",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ 『劇場版 薬屋のひとりごと 亡妃の秘宝』（發售：2026年12月05日｜800円／抽）",
     "ip": "藥師少女",
     "status": "upcoming",
     "release_date": "2026年12月05日",
     "sort_date": "2026-12-05",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 800,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/kusuriya2",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3857/d6c83fb0-c73e-4e1d-ab26-802150365e25.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3857/d6c83fb0-c73e-4e1d-ab26-802150365e25.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3858/3634197c-efa7-4070-8401-42114db83566.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3858/3634197c-efa7-4070-8401-42114db83566.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3859/5e9b1607-244a-481b-8f21-758888d223c1.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3859/5e9b1607-244a-481b-8f21-758888d223c1.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3860/6f505cc3-f14d-47e3-a43e-8aa286217644.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3860/6f505cc3-f14d-47e3-a43e-8aa286217644.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3861/9c83f3a5-de0e-43bb-aec9-1b13876a5d67.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3861/9c83f3a5-de0e-43bb-aec9-1b13876a5d67.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3862/b396a3a9-f092-43cd-9974-059bd38dff28.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3862/b396a3a9-f092-43cd-9974-059bd38dff28.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3863/fb1d3c4b-86cb-4f3f-84f2-3adaeb6a4d76.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3863/fb1d3c4b-86cb-4f3f-84f2-3adaeb6a4d76.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3864/c3afb00a-15a4-461d-b497-e9d0f0c5a5fe.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3864/c3afb00a-15a4-461d-b497-e9d0f0c5a5fe.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3865/d5b2ef00-447a-49a4-aed7-3f1ca097b549.webp"
       }
     ]
   },
@@ -131,63 +259,63 @@
     "id": "1kuji-eva20",
     "title_jp": "一番くじ ヱヴァンゲリヲン新劇場版：破",
     "title_zh": "一番くじ ヱヴァンゲリヲン新劇場版：破",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ ヱヴァンゲリヲン新劇場版：破（發售：2026年12月05日｜790円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月05日",
     "sort_date": "2026-12-05",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 790,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/eva20",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3723/6a588244-cfee-459b-a6ee-d1803f31e289.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3723/6a588244-cfee-459b-a6ee-d1803f31e289.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3724/21a18217-9729-4c11-8781-d11a8b590466.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3724/21a18217-9729-4c11-8781-d11a8b590466.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3725/4932313d-9653-4c33-8116-0b7815c6ad58.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3725/4932313d-9653-4c33-8116-0b7815c6ad58.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3726/69ece46e-647f-4d4a-af76-e7d1dcea25bf.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3726/69ece46e-647f-4d4a-af76-e7d1dcea25bf.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3727/41cfc392-81a1-4b63-8ce8-059b91262f64.gif"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3727/41cfc392-81a1-4b63-8ce8-059b91262f64.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3728/2dd65c7f-76b2-4ad5-8332-ac756cfcf505.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3728/2dd65c7f-76b2-4ad5-8332-ac756cfcf505.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3729/cf7eb812-00db-4f38-9411-ab6124ea35ab.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3729/cf7eb812-00db-4f38-9411-ab6124ea35ab.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3730/8c1a96ba-d4dd-4104-8243-4e8450266ceb.gif"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3730/8c1a96ba-d4dd-4104-8243-4e8450266ceb.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3731/3ac54981-977e-4028-be75-8d0adc233e61.webp"
       }
     ]
   },
@@ -195,63 +323,63 @@
     "id": "1kuji-zelda5",
     "title_jp": "一番くじ ゼルダの伝説 ハイラルコレクション",
     "title_zh": "一番くじ ゼルダの伝説 ハイラルコレクション",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ ゼルダの伝説 ハイラルコレクション（發售：2026年12月05日｜790円／抽）",
     "ip": "薩爾達傳說",
     "status": "upcoming",
     "release_date": "2026年12月05日",
     "sort_date": "2026-12-05",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 790,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/zelda5",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3846/ce79097c-6857-4724-b083-9d4865e39f9b.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3846/ce79097c-6857-4724-b083-9d4865e39f9b.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3649/d2211b39-f151-49ac-b557-b3400afdd533.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3649/d2211b39-f151-49ac-b557-b3400afdd533.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3650/9350a665-5c36-4145-b598-bc815ad4add1.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3650/9350a665-5c36-4145-b598-bc815ad4add1.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3651/812decf3-468d-44b2-9a05-fb2dc8af35b3.gif"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3651/812decf3-468d-44b2-9a05-fb2dc8af35b3.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3847/80d584e2-4168-4baf-9b7c-5c10b9c318ea.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3847/80d584e2-4168-4baf-9b7c-5c10b9c318ea.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3848/a360231c-181f-4480-8822-7abcfd5e3c5b.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3848/a360231c-181f-4480-8822-7abcfd5e3c5b.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3849/f886b072-1aca-4046-b55c-46831d9e8feb.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3849/f886b072-1aca-4046-b55c-46831d9e8feb.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3850/11a044ab-5764-477f-b4cf-d5af5807320c.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3850/11a044ab-5764-477f-b4cf-d5af5807320c.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3851/b0cd9f9c-db50-4db8-9435-2e0680fe83ab.webp"
       }
     ]
   },
@@ -259,63 +387,63 @@
     "id": "1kuji-aikatsu8",
     "title_jp": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
     "title_zh": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～（發售：2026年12月10日｜550円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月10日",
     "sort_date": "2026-12-10",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/aikatsu8",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3836/b4e4aeca-da02-4cd9-b463-2d088f0f8c0f.gif",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3836/b4e4aeca-da02-4cd9-b463-2d088f0f8c0f.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3837/4de7d643-e921-43a6-8f69-e2a01b5a17bb.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3837/4de7d643-e921-43a6-8f69-e2a01b5a17bb.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3682/9a4b3f2f-ec02-40dd-ba73-071e478e3d5a.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3682/9a4b3f2f-ec02-40dd-ba73-071e478e3d5a.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3681/c3d18d3a-e6b6-44ce-b6dc-81c39b8972f4.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3681/c3d18d3a-e6b6-44ce-b6dc-81c39b8972f4.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3683/cb35bd66-f572-4461-9559-a4979e616679.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3683/cb35bd66-f572-4461-9559-a4979e616679.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107397/705c9b61-da78-494e-8b95-d8b7897d9da9.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107397/705c9b61-da78-494e-8b95-d8b7897d9da9.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/11210/6328026a-1359-427f-849d-03d81f8b65e6.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/11210/6328026a-1359-427f-849d-03d81f8b65e6.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107545/e277af53-3219-47d2-b974-d1883eca6522.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107545/e277af53-3219-47d2-b974-d1883eca6522.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/11891/c798f686-8a6d-46ae-8540-d08ca6b6dd77.webp"
       }
     ]
   },
@@ -323,63 +451,63 @@
     "id": "1kuji-gkmas07",
     "title_jp": "一番くじ 学園アイドルマスター Part7",
     "title_zh": "一番くじ 学園アイドルマスター Part7",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ 学園アイドルマスター Part7（發售：2026年12月12日｜850円／抽）",
     "ip": "學園偶像大師",
     "status": "upcoming",
     "release_date": "2026年12月12日",
     "sort_date": "2026-12-12",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 850,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/gkmas07",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3870/ce3f7451-1eab-493b-ba36-d07a33f8ecaa.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3870/ce3f7451-1eab-493b-ba36-d07a33f8ecaa.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3871/c6fdf567-d39a-472b-acdc-0ba6b0451d77.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3871/c6fdf567-d39a-472b-acdc-0ba6b0451d77.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3872/336a6742-d643-40bb-b743-ccdcab9cdfcf.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3872/336a6742-d643-40bb-b743-ccdcab9cdfcf.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3873/0577ad1f-6300-4c4a-9a9e-63c6288b2979.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3873/0577ad1f-6300-4c4a-9a9e-63c6288b2979.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3874/bc82755d-2544-4188-8670-7d1d2d053e63.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3874/bc82755d-2544-4188-8670-7d1d2d053e63.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3875/d84edbfb-1d4c-43d8-a5f9-20530b51858c.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3875/d84edbfb-1d4c-43d8-a5f9-20530b51858c.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3876/22dd002a-ffa0-45d6-84c4-334bd2041ee9.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3876/22dd002a-ffa0-45d6-84c4-334bd2041ee9.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3877/31591fa2-753d-4f63-b651-de86f386fdd8.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3877/31591fa2-753d-4f63-b651-de86f386fdd8.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3878/e9eb2d58-10ce-4cc1-9399-ffa33afa7aed.webp"
       }
     ]
   },
@@ -387,63 +515,63 @@
     "id": "1kuji-konjiki-no-gash",
     "title_jp": "一番くじ 金色のガッシュ！！",
     "title_zh": "一番くじ 金色のガッシュ！！",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ 金色のガッシュ！！（發售：2026年12月12日｜900円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月12日",
     "sort_date": "2026-12-12",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 900,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/konjiki-no-gash",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://sf.1kuji.com/page/konjiki-no-gash/konjiki-no-gash/images/cursor.png",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://sf.1kuji.com/page/konjiki-no-gash/konjiki-no-gash/images/cursor.png"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3779/57e12640-a6fd-4ed3-bebb-13ab11865300.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3779/57e12640-a6fd-4ed3-bebb-13ab11865300.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3780/e57b19f8-e77e-4fd6-a3fb-57559b653ad7.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3780/e57b19f8-e77e-4fd6-a3fb-57559b653ad7.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3781/981d8dfc-bffe-47ce-80cf-22df4d3d158e.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3781/981d8dfc-bffe-47ce-80cf-22df4d3d158e.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3782/4988c77f-b569-4bf1-b824-cfebcf46150b.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3782/4988c77f-b569-4bf1-b824-cfebcf46150b.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3783/027840e9-45ca-4140-aa89-88cb887a1b57.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3783/027840e9-45ca-4140-aa89-88cb887a1b57.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3784/1495db10-2ef4-4a7a-9ee0-c4a7a6fe17b7.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3784/1495db10-2ef4-4a7a-9ee0-c4a7a6fe17b7.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3785/28263800-c60a-4a46-aba7-d0cecc3176f1.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3785/28263800-c60a-4a46-aba7-d0cecc3176f1.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3786/f926b335-0fb3-4aea-88d1-ba4c695385f1.webp"
       }
     ]
   },
@@ -451,63 +579,63 @@
     "id": "1kuji-pk30th_1-2",
     "title_jp": "一番くじ Pokémon 30th ANNIVERSARY vol.1（再販売）",
     "title_zh": "一番くじ Pokémon 30th ANNIVERSARY vol.1（再販売）",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ Pokémon 30th ANNIVERSARY vol.1（再販売）（發售：2026年12月14日｜750円／抽）",
     "ip": "寶可夢",
     "status": "upcoming",
     "release_date": "2026年12月14日",
     "sort_date": "2026-12-14",
     "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/pk30th_1-2",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/2964/4cee3baf-9929-4e5e-af2c-9f04122db428.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2964/4cee3baf-9929-4e5e-af2c-9f04122db428.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2963/dedd1129-487a-48a2-b48f-fb402c1684c1.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2963/dedd1129-487a-48a2-b48f-fb402c1684c1.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2965/9b83634b-8429-4e9a-8e44-43b31ec64fe6.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2965/9b83634b-8429-4e9a-8e44-43b31ec64fe6.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2966/01f11b4e-9f19-4520-a04b-a0e046317ecc.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2966/01f11b4e-9f19-4520-a04b-a0e046317ecc.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2970/00c6c572-7f80-48e8-a29f-20ca0a162a49.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2970/00c6c572-7f80-48e8-a29f-20ca0a162a49.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2971/06e4edf3-a36c-4795-8e31-2817af22533c.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2971/06e4edf3-a36c-4795-8e31-2817af22533c.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2972/8346e281-ecab-4b37-97a0-267ada734d96.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2972/8346e281-ecab-4b37-97a0-267ada734d96.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2973/43ac66dd-ebab-46ed-96f4-92f7a13a64d6.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2973/43ac66dd-ebab-46ed-96f4-92f7a13a64d6.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2967/1c7fd9dd-8556-40ab-9cbe-380a140af9e2.webp"
       }
     ]
   },
@@ -515,63 +643,63 @@
     "id": "1kuji-seitokainoana",
     "title_jp": "一番くじ 生徒会にも穴はある!",
     "title_zh": "一番くじ 生徒会にも穴はある!",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ 生徒会にも穴はある!（發售：2026年12月14日｜700円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月14日",
     "sort_date": "2026-12-14",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 700,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/seitokainoana",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "http://sf.1kuji.com/page/seitokainoana/seitokainoana/1116/img_story_2.jpg",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "http://sf.1kuji.com/page/seitokainoana/seitokainoana/1116/img_story_2.jpg"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107343/bcc0ae31-6c6e-415a-a65f-d137ac0730b0.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107343/bcc0ae31-6c6e-415a-a65f-d137ac0730b0.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107642/b8cb7002-e976-41a9-9d9f-ad165f4f49e4.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107642/b8cb7002-e976-41a9-9d9f-ad165f4f49e4.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107643/e690a653-d34a-408a-a5b4-d2a4159f6efb.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107643/e690a653-d34a-408a-a5b4-d2a4159f6efb.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107644/3dc6b4d5-3d89-4d84-8ec7-8db5c1d775bf.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107644/3dc6b4d5-3d89-4d84-8ec7-8db5c1d775bf.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107645/f35af8c3-0d1e-4040-9e68-629af37a30a8.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107645/f35af8c3-0d1e-4040-9e68-629af37a30a8.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107646/e3d39893-2fdb-42e7-88e8-bb7c11a58802.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107646/e3d39893-2fdb-42e7-88e8-bb7c11a58802.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107647/25940a7c-9095-416b-beb9-f8863cd23f6e.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107647/25940a7c-9095-416b-beb9-f8863cd23f6e.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107648/1bcbf88b-4c44-40b9-a660-54aa599acf04.webp"
       }
     ]
   },
@@ -579,63 +707,63 @@
     "id": "1kuji-5Hanayome22",
     "title_jp": "一番くじ 五等分の花嫁＊ 〜beachside memories〜",
     "title_zh": "一番くじ 五等分の花嫁＊ 〜beachside memories〜",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ 五等分の花嫁＊ 〜beachside memories〜（發售：2026年12月16日｜3000円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月16日",
     "sort_date": "2026-12-16",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 3000,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/5Hanayome22",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3595/83594834-1067-45d0-9a71-a0b372b95522.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3595/83594834-1067-45d0-9a71-a0b372b95522.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3596/a8c9d6cc-2f99-4ff5-b0c2-03ee8d70002e.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3596/a8c9d6cc-2f99-4ff5-b0c2-03ee8d70002e.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3597/e9758e8a-ecf8-42a0-8fc7-3d2b919f7065.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3597/e9758e8a-ecf8-42a0-8fc7-3d2b919f7065.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3598/e705b570-a0dd-495a-a9d4-af9a986a82e3.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3598/e705b570-a0dd-495a-a9d4-af9a986a82e3.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3599/9a6d0ca2-30b2-4f3b-b23c-7d458ce310ce.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3599/9a6d0ca2-30b2-4f3b-b23c-7d458ce310ce.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3600/3a1ca8db-cf9c-41cb-b9ad-4699fec7d1ae.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3600/3a1ca8db-cf9c-41cb-b9ad-4699fec7d1ae.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3601/c7397524-7190-4913-bf88-4d3f108c5381.gif"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3601/c7397524-7190-4913-bf88-4d3f108c5381.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3791/568dd26d-0a17-4603-b606-5406d12bba78.gif"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3791/568dd26d-0a17-4603-b606-5406d12bba78.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3792/1c46a490-77a2-4329-8c3f-254dce52948e.webp"
       }
     ]
   },
@@ -643,63 +771,63 @@
     "id": "1kuji-ranma3",
     "title_jp": "一番くじ TVアニメ「らんま1/2」 ～中華コレクション～",
     "title_zh": "一番くじ TVアニメ「らんま1/2」 ～中華コレクション～",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ TVアニメ「らんま1/2」 ～中華コレクション～（發售：2026年12月18日｜790円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月18日",
     "sort_date": "2026-12-18",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 790,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/ranma3",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3920/26cdb8c6-a7ee-4ff8-a4a8-f12d61eb5db7.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3920/26cdb8c6-a7ee-4ff8-a4a8-f12d61eb5db7.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3921/f8fc118b-c160-4eec-8ce2-153ad460c4f7.gif"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3921/f8fc118b-c160-4eec-8ce2-153ad460c4f7.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3922/c7a64d53-1e24-4393-8f5a-3350ad8334bd.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3922/c7a64d53-1e24-4393-8f5a-3350ad8334bd.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3923/cc54ef5b-8b12-48be-ad2e-b06094475a5f.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3923/cc54ef5b-8b12-48be-ad2e-b06094475a5f.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3924/1e8743d1-2ed8-4c87-a675-6afd9bc8cc9c.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3924/1e8743d1-2ed8-4c87-a675-6afd9bc8cc9c.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3925/6927a3ae-5f8e-4c90-bfbe-2c0bf3632546.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3925/6927a3ae-5f8e-4c90-bfbe-2c0bf3632546.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3926/23a4e217-742d-432e-8c62-577acc74fb7f.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3926/23a4e217-742d-432e-8c62-577acc74fb7f.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3927/e591362e-d006-4a0d-99a1-b6903188939d.gif"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3927/e591362e-d006-4a0d-99a1-b6903188939d.gif"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3928/d1841fca-bd77-42ed-bfdf-3f2ee8ec86ee.gif"
       }
     ]
   },
@@ -707,85 +835,78 @@
     "id": "1kuji-jra",
     "title_jp": "一番くじ サラブレッド 第1R",
     "title_zh": "一番くじ サラブレッド 第1R",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ サラブレッド 第1R（發售：2026年12月18日｜850円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月18日",
     "sort_date": "2026-12-18",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 850,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/jra",
-    "hero_image": "https://1kuji.com/ogp.jpg",
-    "prizes": [
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107677/62355635-2b81-4097-9464-04d40f664726.webp"
-      }
-    ]
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107677/62355635-2b81-4097-9464-04d40f664726.webp",
+    "prizes": []
   },
   {
     "id": "1kuji-disney_toy9",
     "title_jp": "一番くじ 〈トイ・ストーリー〉Toys' Glorious Memories",
     "title_zh": "一番くじ 〈トイ・ストーリー〉Toys' Glorious Memories",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ 〈トイ・ストーリー〉Toys' Glorious Memories（發售：2026年12月19日｜781円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月19日",
     "sort_date": "2026-12-19",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 781,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/disney_toy9",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3680/630ad92b-0e3d-4ca3-80bf-a53a1e1d95f5.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3680/630ad92b-0e3d-4ca3-80bf-a53a1e1d95f5.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107041/7dbc59f5-8854-46ab-a822-1a318801c1e8.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107041/7dbc59f5-8854-46ab-a822-1a318801c1e8.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9772/07cb2dd4-452f-496d-a071-6ac34083b9f7.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9772/07cb2dd4-452f-496d-a071-6ac34083b9f7.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107535/72ea2112-8405-43b2-8f69-b5580102d62e.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107535/72ea2112-8405-43b2-8f69-b5580102d62e.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107536/4c052e7f-552a-4fd6-9169-108383e3e7c4.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107536/4c052e7f-552a-4fd6-9169-108383e3e7c4.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/11861/8ec3b454-af55-431d-99bc-33404c0b70ed.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/11861/8ec3b454-af55-431d-99bc-33404c0b70ed.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/11862/38f91626-3105-4e7b-9e83-3e376f7e0f29.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/11862/38f91626-3105-4e7b-9e83-3e376f7e0f29.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107537/620762f8-cc8c-4bc5-84cf-f1b9843495be.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107537/620762f8-cc8c-4bc5-84cf-f1b9843495be.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107538/69a90abd-4993-4016-82ee-64bbb174c3c8.webp"
       }
     ]
   },
@@ -793,63 +914,63 @@
     "id": "1kuji-mrsgreenapple4",
     "title_jp": "一番くじ Mrs. GREEN APPLE ～SCENT OF WINTER～",
     "title_zh": "一番くじ Mrs. GREEN APPLE ～SCENT OF WINTER～",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ Mrs. GREEN APPLE ～SCENT OF WINTER～（發售：2026年12月19日｜750円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月19日",
     "sort_date": "2026-12-19",
     "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/mrsgreenapple4",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3900/28499e2c-8b35-4f14-a644-cbf703d1f6ad.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3900/28499e2c-8b35-4f14-a644-cbf703d1f6ad.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3901/31ccfb39-537b-4896-8a43-30115a66b9e6.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3901/31ccfb39-537b-4896-8a43-30115a66b9e6.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3902/d47513e7-818a-42c5-bde1-4446171bf3e4.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3902/d47513e7-818a-42c5-bde1-4446171bf3e4.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3903/7561d2fd-3d05-4154-9012-811b74ddb76b.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3903/7561d2fd-3d05-4154-9012-811b74ddb76b.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3904/05f06e81-6bae-45d2-b277-aee0f42b1682.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3904/05f06e81-6bae-45d2-b277-aee0f42b1682.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3905/de8bb26c-f2d7-4652-8e5c-cc513b09f7ce.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3905/de8bb26c-f2d7-4652-8e5c-cc513b09f7ce.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3906/39c3f2f9-bd35-4f3d-b4bf-f42045193e0b.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3906/39c3f2f9-bd35-4f3d-b4bf-f42045193e0b.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3907/91edd6b1-6989-43ea-8f8a-f2dd0fdb602e.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3907/91edd6b1-6989-43ea-8f8a-f2dd0fdb602e.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3908/1862ab7c-18ee-49f1-8618-65c20bc724ec.webp"
       }
     ]
   },
@@ -857,63 +978,127 @@
     "id": "1kuji-kimetsu31",
     "title_jp": "一番くじ 鬼滅の刃 ～兄妹の鬼～",
     "title_zh": "一番くじ 鬼滅の刃 ～兄妹の鬼～",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ 鬼滅の刃 ～兄妹の鬼～（發售：2026年12月21日｜850円／抽）",
     "ip": "鬼滅之刃",
     "status": "upcoming",
     "release_date": "2026年12月21日",
     "sort_date": "2026-12-21",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 850,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/kimetsu31",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3912/6f605aa1-e91a-4dc5-9443-5e334390983f.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3912/6f605aa1-e91a-4dc5-9443-5e334390983f.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3913/f337992e-fcb0-43fd-a600-38d74fc4509f.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3913/f337992e-fcb0-43fd-a600-38d74fc4509f.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3914/9c3541c8-5f42-40b0-b046-491409da01d9.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3914/9c3541c8-5f42-40b0-b046-491409da01d9.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3915/d7ec14c3-3cce-4037-9ccc-ac34ae61f7b0.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3915/d7ec14c3-3cce-4037-9ccc-ac34ae61f7b0.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3916/5fd99de9-384c-4102-973b-ecb2b72e8327.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3916/5fd99de9-384c-4102-973b-ecb2b72e8327.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3917/a37935ff-cd33-4e7d-ad20-94ade9b986fd.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3917/a37935ff-cd33-4e7d-ad20-94ade9b986fd.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3918/0f9efbc9-977a-4de7-8413-a406a873a90a.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3918/0f9efbc9-977a-4de7-8413-a406a873a90a.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3919/6c6f7e57-a694-4437-b171-61cd4f0960ed.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3919/6c6f7e57-a694-4437-b171-61cd4f0960ed.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107547/48bdcc2e-b324-4a8f-af37-b449354ecba2.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-ultra24",
+    "title_jp": "一番くじ ウルトラマンシリーズ 怪獣超大全 vol.3",
+    "title_zh": "一番くじ ウルトラマンシリーズ 怪獣超大全 vol.3",
+    "description": "一番くじ ウルトラマンシリーズ 怪獣超大全 vol.3（發售：2027年01月22日｜900円／抽）",
+    "ip": "其他",
+    "status": "upcoming",
+    "release_date": "2027年01月22日",
+    "sort_date": "2027-01-22",
+    "price_jpy": 900,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/ultra24",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107469/c4b283f0-e118-465f-9499-2de37610e15e.webp",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12666/6cd10353-0a1c-437d-b797-acd38fe8aeea.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12667/68b10145-3ba2-4f9a-9ec6-1ec921d76147.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12668/f23c26fe-e5ae-4626-a5f4-0072eb5854c3.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "Last One 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12669/3fa13f1c-ea59-45d5-a1b5-e9438bbd0cee.webp"
+      },
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107726/7596acd1-e3cf-4a69-b2d6-92fbaf48bb5e.webp"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12633/5436f3e7-be05-4c38-a723-d241cf199380.webp"
+      },
+      {
+        "rank": "G賞",
+        "short": "G賞",
+        "name": "G賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12634/ba0e5f52-1d31-44d8-91a4-10f3a335e1e5.webp"
+      },
+      {
+        "rank": "H賞",
+        "short": "H賞",
+        "name": "H賞 賞品",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12635/431b3047-dbf5-44d0-8f0c-e9267cec40fa.webp"
       }
     ]
   },
@@ -921,63 +1106,63 @@
     "id": "1kuji-tenipuri4",
     "title_jp": "一番くじ 新テニスの王子様 -オレは上に行くよ-",
     "title_zh": "一番くじ 新テニスの王子様 -オレは上に行くよ-",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ 新テニスの王子様 -オレは上に行くよ-（發售：2026年12月24日｜800円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月24日",
     "sort_date": "2026-12-24",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 800,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/tenipuri4",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107035/aef35f7e-edbd-4a2a-a5d0-bccaaa56428f.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107035/aef35f7e-edbd-4a2a-a5d0-bccaaa56428f.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9718/618ecbeb-90c9-42f0-b324-286f5d5764f5.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9718/618ecbeb-90c9-42f0-b324-286f5d5764f5.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9719/bec1d50c-7d60-442c-9e27-09733f0a2dc9.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9719/bec1d50c-7d60-442c-9e27-09733f0a2dc9.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9720/8ea017e4-4e83-4814-b8ea-46a204f9aad5.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9720/8ea017e4-4e83-4814-b8ea-46a204f9aad5.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107036/d471a382-f102-4b86-ae02-2177ba070a44.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107036/d471a382-f102-4b86-ae02-2177ba070a44.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9721/5b810ae8-f90e-4aad-9251-7c67e9b7f6dc.webp"
       },
       {
         "rank": "F賞",
         "short": "F賞",
         "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9721/5b810ae8-f90e-4aad-9251-7c67e9b7f6dc.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9722/ef884c8a-7b2c-4c1e-bab9-6a084b7bda24.webp"
       },
       {
         "rank": "G賞",
         "short": "G賞",
         "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9722/ef884c8a-7b2c-4c1e-bab9-6a084b7bda24.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9723/a52e3bb1-7555-4367-a13c-ea2d81770d90.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9723/a52e3bb1-7555-4367-a13c-ea2d81770d90.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107622/75c5fa5f-d99e-46f0-9ebe-f58d3794d2cf.webp"
       }
     ]
   },
@@ -985,50 +1170,44 @@
     "id": "1kuji-bluearchive4",
     "title_jp": "一番くじ ブルーアーカイブ vol.4",
     "title_zh": "一番くじ ブルーアーカイブ vol.4",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ ブルーアーカイブ vol.4（發售：2026年12月26日｜850円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月26日",
     "sort_date": "2026-12-26",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 850,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/bluearchive4",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107112/c43be07e-1104-444a-944d-965873439ecf.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107112/c43be07e-1104-444a-944d-965873439ecf.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107113/3e67c104-14f1-42ba-baba-efbd2c11bd10.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107113/3e67c104-14f1-42ba-baba-efbd2c11bd10.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107114/e6ec9f09-907e-4b66-8b3c-dffcfb5aa0a9.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107114/e6ec9f09-907e-4b66-8b3c-dffcfb5aa0a9.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107115/568688f2-db8a-4529-b4c9-d58c14de797b.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107115/568688f2-db8a-4529-b4c9-d58c14de797b.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107116/49b4b9e6-53ad-4287-9b9a-24679f156f37.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
         "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107116/49b4b9e6-53ad-4287-9b9a-24679f156f37.webp"
-      },
-      {
-        "rank": "F賞",
-        "short": "F賞",
-        "name": "F賞 賞品",
         "image": "http://sf.1kuji.com/page/bluearchive/bluearchive4/1028/img_brand.jpg"
       }
     ]
@@ -1037,462 +1216,64 @@
     "id": "1kuji-harrypotter6",
     "title_jp": "一番くじ Harry Potter ～Welcome to Hogwarts～",
     "title_zh": "一番くじ Harry Potter ～Welcome to Hogwarts～",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
+    "description": "一番くじ Harry Potter ～Welcome to Hogwarts～（發售：2026年12月26日｜790円／抽）",
     "ip": "其他",
     "status": "upcoming",
     "release_date": "2026年12月26日",
     "sort_date": "2026-12-26",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
+    "price_jpy": 790,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/harrypotter6",
-    "hero_image": "https://1kuji.com/ogp.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3929/489089e2-c4af-4032-b70b-3888fccac02e.webp",
     "prizes": [
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3929/489089e2-c4af-4032-b70b-3888fccac02e.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 賞品",
         "image": "https://assets.1kuji.com/uploads/product_gallery/image/3930/eb0bb01e-dd13-4189-8f2b-41ece9dde19b.webp"
       },
       {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 賞品",
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 賞品",
         "image": "https://assets.1kuji.com/uploads/product_gallery/image/3931/80dd54e4-a1a6-4d62-a175-e0e0aaaeee4c.webp"
       },
       {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "Last One 賞品",
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 賞品",
         "image": "https://assets.1kuji.com/uploads/product_gallery/image/3932/b2e043ef-2a1f-494c-9238-f93b25982618.webp"
       },
       {
-        "rank": "E賞",
-        "short": "E賞",
-        "name": "E賞 賞品",
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "Last One 賞品",
         "image": "https://assets.1kuji.com/uploads/product_gallery/image/3933/1df8355e-fd7f-4390-bb16-dc8fd3cb7af3.webp"
       },
       {
-        "rank": "F賞",
-        "short": "F賞",
-        "name": "F賞 賞品",
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 賞品",
         "image": "https://assets.1kuji.com/uploads/product_gallery/image/3934/19bfb99f-3ed0-43ce-8f19-166b9d6887f1.webp"
       },
       {
-        "rank": "G賞",
-        "short": "G賞",
-        "name": "G賞 賞品",
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 賞品",
         "image": "https://assets.1kuji.com/uploads/product_gallery/image/3935/5058fbb3-f6b1-40f3-9aa2-bb0ae3a93875.webp"
       },
       {
-        "rank": "H賞",
-        "short": "H賞",
-        "name": "H賞 賞品",
+        "rank": "G賞",
+        "short": "G賞",
+        "name": "G賞 賞品",
         "image": "https://assets.1kuji.com/uploads/product_gallery/image/3936/a8c00d0f-16cd-4aca-a5d6-78485d0461e5.webp"
-      }
-    ]
-  },
-  {
-    "id": "1kuji-db_fa3",
-    "title_jp": "一番くじ倶楽部｜BANDAI SPIRITS公式 一番くじ情報サイト",
-    "title_zh": "一番くじ倶楽部｜BANDAI SPIRITS公式 一番くじ情報サイト",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年11月28日",
-    "sort_date": "2026-11-28",
-    "price_jpy": 800,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://1kuji.com/products/db_fa3",
-    "hero_image": "https://1kuji.com/ogp.jpg",
-    "prizes": [
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3816/508b204c-2266-4da6-b851-330d64e757a1.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3817/3c049a90-bda1-426c-acfb-7754168cacd9.webp"
-      },
-      {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3818/cfe414e0-4c00-42bd-9e5a-a264df94da02.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3819/18fb3bcb-1df9-4983-b11b-91c9fb4d8641.webp"
-      },
-      {
-        "rank": "E賞",
-        "short": "E賞",
-        "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3820/9fadee79-0f11-409f-be12-ca3f1f2982ef.webp"
-      },
-      {
-        "rank": "F賞",
-        "short": "F賞",
-        "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3821/b65ec5d0-91f2-48e4-b97c-71b208fb961c.webp"
-      },
-      {
-        "rank": "G賞",
-        "short": "G賞",
-        "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3822/622bc06c-a4bf-4ed5-9146-9bcce96cc1fe.webp"
       },
       {
         "rank": "H賞",
         "short": "H賞",
         "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3823/151c4d4a-fc9e-4f72-a4bc-0de56c118a07.webp"
+        "image": "https://assets.1kuji.com/uploads/product_gallery/image/3937/d0108569-2e26-4cb3-bd5d-e977edb48414.webp"
       }
     ]
-  },
-  {
-    "id": "1kuji-myhero46",
-    "title_jp": "一番くじ倶楽部｜BANDAI SPIRITS公式 一番くじ情報サイト",
-    "title_zh": "一番くじ倶楽部｜BANDAI SPIRITS公式 一番くじ情報サイト",
-    "description": "日本全国のコンビニエンスストアや書店、ホビーショップなどで販売している オリジナルグッズが当たるハズレなしのキャラクターくじ！必ずいずれかの商品が手に入ります！さらにお店で最後のくじを引くと特別なラストワン賞が手に入ります！",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年06月20日",
-    "sort_date": "2026-06-20",
-    "price_jpy": 790,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://1kuji.com/products/myhero46",
-    "hero_image": "https://1kuji.com/ogp.jpg",
-    "prizes": [
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2574/1fba3081-1f94-4ed2-8bee-81bb8d7f857f.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2575/638b3558-2472-4eb3-8c8b-61c7e786024d.webp"
-      },
-      {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2576/f4d97d1f-fff4-49ee-9359-73c12d0640f0.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "Last One 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2577/0638b5b7-141e-4d03-a572-28023092ab8b.webp"
-      },
-      {
-        "rank": "E賞",
-        "short": "E賞",
-        "name": "E賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2578/e64872d6-03f3-43ab-af0d-79a5d6f82cff.webp"
-      },
-      {
-        "rank": "F賞",
-        "short": "F賞",
-        "name": "F賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2579/037ed1fd-bf5f-4301-904f-a931f2f40e58.webp"
-      },
-      {
-        "rank": "G賞",
-        "short": "G賞",
-        "name": "G賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2580/e83a30e9-306b-44a8-ba6a-eed45bb473c6.webp"
-      },
-      {
-        "rank": "H賞",
-        "short": "H賞",
-        "name": "H賞 賞品",
-        "image": "https://assets.1kuji.com/uploads/product_gallery/image/2581/bfa45edc-4718-469b-9d21-6c973b8ce0e3.webp"
-      }
-    ]
-  },
-  {
-    "id": "online-9060503",
-    "title_jp": "一番くじ ドラゴンボール Fantastic Adventure 3",
-    "title_zh": "一番くじ ドラゴンボール Fantastic Adventure 3",
-    "description": "一番くじ ドラゴンボール Fantastic Adventure 3（發售：発売中｜750円／抽）",
-    "ip": "七龍珠",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=9060503&bid=IP00002048",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-9060282",
-    "title_jp": "一番くじ 僕のヒーローアカデミア -彼女たちの物語-",
-    "title_zh": "一番くじ 僕のヒーローアカデミア -彼女たちの物語-",
-    "description": "一番くじ 僕のヒーローアカデミア -彼女たちの物語-（發售：発売中｜750円／抽）",
-    "ip": "我的英雄學院",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=9060282&bid=IP00002053",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008689",
-    "title_jp": "一番くじ お文具といっしょ ～ちっちゃくなっちゃった!?～",
-    "title_zh": "一番くじ お文具といっしょ ～ちっちゃくなっちゃった!?～",
-    "description": "一番くじ お文具といっしょ ～ちっちゃくなっちゃった!?～（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008689&bid=IP00002462",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008292_s1",
-    "title_jp": "一番くじ にゃんこ大戦争 ～みんなでペリペリするにゃ～（再販売）",
-    "title_zh": "一番くじ にゃんこ大戦争 ～みんなでペリペリするにゃ～（再販売）",
-    "description": "一番くじ にゃんこ大戦争 ～みんなでペリペリするにゃ～（再販売）（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008292_s1&bid=IP00002619",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008700",
-    "title_jp": "一番くじちょこっと ホイッピ＆ラッピ",
-    "title_zh": "一番くじちょこっと ホイッピ＆ラッピ",
-    "description": "一番くじちょこっと ホイッピ＆ラッピ（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008700&bid=IP00007707",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008313",
-    "title_jp": "一番くじ ストリートファイター ～俺より強い奴に会いに行く～",
-    "title_zh": "一番くじ ストリートファイター ～俺より強い奴に会いに行く～",
-    "description": "一番くじ ストリートファイター ～俺より強い奴に会いに行く～（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008313&bid=IP00003181",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-9058914",
-    "title_jp": "一番くじ 〈モンスターズ・インク〉",
-    "title_zh": "一番くじ 〈モンスターズ・インク〉",
-    "description": "一番くじ 〈モンスターズ・インク〉（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=9058914&bid=IP00002108",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008726",
-    "title_jp": "一番くじ エスターバニー -ROMANCE ANGEL-",
-    "title_zh": "一番くじ エスターバニー -ROMANCE ANGEL-",
-    "description": "一番くじ エスターバニー -ROMANCE ANGEL-（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008726&bid=IP00007575",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-9059332",
-    "title_jp": "一番くじ 機動戦士ガンダム UNIVERSAL CENTURY SAGA INTERLUDE",
-    "title_zh": "一番くじ 機動戦士ガンダム UNIVERSAL CENTURY SAGA INTERLUDE",
-    "description": "一番くじ 機動戦士ガンダム UNIVERSAL CENTURY SAGA INTERLUDE（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=9059332&bid=IP00002109",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008552",
-    "title_jp": "一番くじ Fate/Grand Order 〜カルデアピックアップメモリー〜",
-    "title_zh": "一番くじ Fate/Grand Order 〜カルデアピックアップメモリー〜",
-    "description": "一番くじ Fate/Grand Order 〜カルデアピックアップメモリー〜（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008552&bid=IP00002264",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008666",
-    "title_jp": "一番くじ ONE PIECE -空に奏でる\"島の歌声\"（ラブ・ソング）-",
-    "title_zh": "一番くじ ONE PIECE -空に奏でる\"島の歌声\"（ラブ・ソング）-",
-    "description": "一番くじ ONE PIECE -空に奏でる\"島の歌声\"（ラブ・ソング）-（發售：発売中｜750円／抽）",
-    "ip": "航海王",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008666&bid=IP00002025",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008595",
-    "title_jp": "一番くじ ムーミン ～A day like this～",
-    "title_zh": "一番くじ ムーミン ～A day like this～",
-    "description": "一番くじ ムーミン ～A day like this～（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008595&bid=IP00002102",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-9058395",
-    "title_jp": "一番くじ プリキュア ～Endless Grace～",
-    "title_zh": "一番くじ プリキュア ～Endless Grace～",
-    "description": "一番くじ プリキュア ～Endless Grace～（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=9058395&bid=IP00003620",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008553",
-    "title_jp": "一番くじ IVE FROM STARSHIP ENTERTAINMENT WITH AMUSE Vol.2",
-    "title_zh": "一番くじ IVE FROM STARSHIP ENTERTAINMENT WITH AMUSE Vol.2",
-    "description": "一番くじ IVE FROM STARSHIP ENTERTAINMENT WITH AMUSE Vol.2（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008553&bid=IP00006600",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-9058911",
-    "title_jp": "一番くじ ベルセルク 宿命の双極",
-    "title_zh": "一番くじ ベルセルク 宿命の双極",
-    "description": "一番くじ ベルセルク 宿命の双極（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=9058911&bid=IP00006042",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008696",
-    "title_jp": "一番くじちょこっと 転生したらスライムだった件",
-    "title_zh": "一番くじちょこっと 転生したらスライムだった件",
-    "description": "一番くじちょこっと 転生したらスライムだった件（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008696&bid=IP00002047",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008634",
-    "title_jp": "一番くじちょこっと じょせまる ～ふりふり ぷりてぃ ぉいぬ～",
-    "title_zh": "一番くじちょこっと じょせまる ～ふりふり ぷりてぃ ぉいぬ～",
-    "description": "一番くじちょこっと じょせまる ～ふりふり ぷりてぃ ぉいぬ～（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008634&bid=IP00007729",
-    "hero_image": "",
-    "prizes": []
-  },
-  {
-    "id": "online-sap_0000008584",
-    "title_jp": "一番くじ 崩壊：スターレイル Vol.3",
-    "title_zh": "一番くじ 崩壊：スターレイル Vol.3",
-    "description": "一番くじ 崩壊：スターレイル Vol.3（發售：発売中｜750円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "発売中",
-    "sort_date": "2026-12-02",
-    "price_jpy": 750,
-    "stores": "一番賞 ONLINE / 日本合作通路",
-    "url": "https://on-line.1kuji.com/Form/Product/ProductDetail.aspx?shop=0&pid=sap_0000008584&bid=IP00006915",
-    "hero_image": "",
-    "prizes": []
   }
 ]
