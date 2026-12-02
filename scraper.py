@@ -151,7 +151,7 @@ def build_month_targets():
 
 
 def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default_status: str = "released", fallback_ym=None):
-    r = requests.get(product_url, headers=HEADERS, timeout=18)
+    r = requests.get(product_url, headers=HEADERS, timeout=15)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
 
@@ -246,10 +246,10 @@ def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default
     }
 
 
-def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, seen_titles: list, fallback_ym=None, max_items: int = 40):
+def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, seen_titles: list, fallback_ym=None, max_items: int = 20):
     items = []
     try:
-        res = requests.get(list_url, headers=HEADERS, timeout=20)
+        res = requests.get(list_url, headers=HEADERS, timeout=15)
         res.raise_for_status()
         soup = BeautifulSoup(res.text, "html.parser")
 
@@ -276,7 +276,7 @@ def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, seen_t
                     continue
                 seen_titles.append(item["title_jp"])
                 items.append(item)
-                time.sleep(0.5)
+                time.sleep(0.2)
             except Exception as e:
                 print(f"單品抓取略過 ({full_url}): {e}")
 
@@ -291,6 +291,7 @@ if __name__ == "__main__":
     seen_urls = set()
     seen_titles = []
     all_items = []
+    max_total_items = 120
 
     for url in MANUAL_RELEASED_URLS:
         clean_u = url.split("?")[0].rstrip("/")
@@ -301,21 +302,25 @@ if __name__ == "__main__":
             item = fetch_1kuji_product_page(clean_u, default_status="released")
             seen_titles.append(item["title_jp"])
             all_items.append(item)
-            time.sleep(0.5)
+            time.sleep(0.2)
         except Exception as e:
             print(f"指定網址略過 ({clean_u}): {e}")
 
     for y, m, default_status in build_month_targets():
+        if len(all_items) >= max_total_items:
+            break
         month_url = f"https://1kuji.com/products?sale_month={m}&sale_year={y}"
+        remain = max_total_items - len(all_items)
         fetched = scrape_1kuji_list(
             month_url,
             default_status=default_status,
             seen_urls=seen_urls,
             seen_titles=seen_titles,
             fallback_ym=(y, m),
-            max_items=40,
+            max_items=min(20, remain),
         )
         all_items.extend(fetched)
+        time.sleep(0.25)
 
     if all_items:
         with open("kuji_data.json", "w", encoding="utf-8") as f:
