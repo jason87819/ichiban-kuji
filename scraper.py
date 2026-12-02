@@ -12,7 +12,6 @@ HEADERS = {
     "Accept-Language": "ja,zh-TW;q=0.9,en;q=0.8",
 }
 
-# 指定現正販售主站商品頁（確保必抓，日後有新套組可直接補在這裡）
 MANUAL_RELEASED_URLS = [
     "https://1kuji.com/products/db_fa3",
     "https://1kuji.com/products/myhero46",
@@ -53,7 +52,6 @@ def is_junk_image(url_or_src: str, alt_text: str = "") -> bool:
 
 def clean_title(raw_text: str) -> str:
     t = " ".join((raw_text or "").split())
-    # 切掉全站標題後綴（例如「｜一番くじ倶楽部｜BANDAI SPIRITS公式...」）
     t = re.split(r"\s*[|｜]\s*一番くじ倶楽部", t)[0].strip()
     t = re.sub(r"^(店頭販売|オンライン販売)\s*\d{4}年\d{1,2}月\d{1,2}日\([一-日]\).*?(一番くじ)", r"\2", t)
     m = re.search(r"(一番くじ.+)", t)
@@ -92,7 +90,7 @@ def parse_price(text: str) -> int:
     return int(m.group(1)) if m else 750
 
 
-def parse_release_info(text: str, default_status: str):
+def parse_release_info(text: str, default_status: str, fallback_ym=None):
     date_m = re.search(r"(202\d)年(\d{1,2})月(\d{1,2})日", text)
     today = date.today()
     if date_m:
@@ -110,11 +108,23 @@ def parse_release_info(text: str, default_status: str):
 
     ym = re.search(r"(202\d)年(\d{1,2})月", text)
     if ym:
-        y, m = ym.groups()
-        release_date = f"{y}年{int(m):02d}月"
-        sort_date = f"{y}-{int(m):02d}-01"
-        parsed_dt = date(int(y), int(m), 1)
-        status = "upcoming" if parsed_dt > today else "released"
+        y, m = int(ym.group(1)), int(ym.group(2))
+    elif fallback_ym:
+        y, m = fallback_ym
+    else:
+        y, m = 0, 0
+
+    if y and m:
+        release_date = f"{y}年{m:02d}月"
+        sort_date = f"{y}-{m:02d}-01"
+        if any(k in text for k in ["好評発売中", "発売中", "販売中"]):
+            status = "released"
+        elif (y, m) > (today.year, today.month):
+            status = "upcoming"
+        elif (y, m) < (today.year, today.month):
+            status = "released"
+        else:
+            status = default_status
         return release_date, sort_date, status
 
     if default_status == "released" or any(k in text for k in ["好評発売中", "発売中", "販売中"]):
@@ -123,13 +133,24 @@ def parse_release_info(text: str, default_status: str):
     return "官網公告", today.strftime("%Y-%m-%d"), default_status
 
 
-def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default_status: str = "released"):
-    """完整解析 1kuji.com 單品頁：精準抓商品標題、主視覺海報、發售日、價格與各賞縮圖"""
+def build_month_targets():
+    """產生要抓取的 (year, month, default_status) 清單：往前 2 個月、往後 3 個月"""
+    today = date.today()
+    targets = []
+    for offset in range(-2, 4):
+        total_months = (today.year * 12 + (today.month - 1)) + offset
+        y = total_months // 12
+        m = (total_months % 12) + 1
+        default_status = "released" if offset <= 0 else "upcoming"
+        targets.append((y, m, default_status))
+    return targets
+
+
+def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default_status: str = "released", fallback_ym=None):
     r = requests.get(product_url, headers=HEADERS, timeout=18)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
 
-    # 1. 標題優先從 <title> 切掉全站後綴，其次才是 <h1> 或 fallback_title
     raw_candidates = []
     if soup.title and soup.title.string:
         raw_candidates.append(soup.title.string)
@@ -147,12 +168,10 @@ def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default
     if not title_clean:
         title_clean = product_url.rstrip("/").split("/")[-1]
 
-    # 2. 頁面全文解析日期與價格
     page_text = " ".join(soup.get_text(" ", strip=True).split())
-    release_date, sort_date, status = parse_release_info(page_text, default_status)
+    release_date, sort_date, status = parse_release_info(page_text, default_status, fallback_ym=fallback_ym)
     price_jpy = parse_price(page_text)
 
-    # 3. 收集所有有效商品圖片（先抓主視覺，再分配給各賞）
     valid_imgs = []
     seen_img = set()
 
@@ -222,7 +241,7 @@ def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default
     }
 
 
-def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, seen_titles: list, max_items: int = 30):
+def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, seen_titles: list, fallback_ym=None, max_items: int = 40):
     items = []
     try:
         res = requests.get(list_url, headers=HEADERS, timeout=20)
@@ -242,7 +261,12 @@ def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, seen_t
             link_text = " ".join(a.get_text(" ", strip=True).split())
 
             try:
-                item = fetch_1kuji_product_page(full_url, fallback_title=link_text, default_status=default_status)
+                item = fetch_1kuji_product_page(
+                    full_url,
+                    fallback_title=link_text,
+                    default_status=default_status,
+                    fallback_ym=fallback_ym,
+                )
                 if any(is_same_set(item["title_jp"], t) for t in seen_titles):
                     continue
                 seen_titles.append(item["title_jp"])
@@ -263,7 +287,6 @@ if __name__ == "__main__":
     seen_titles = []
     all_items = []
 
-    # 1. 先抓手動指定的現正販售主站網址（如 db_fa3、myhero46）
     for url in MANUAL_RELEASED_URLS:
         clean_u = url.split("?")[0].rstrip("/")
         if clean_u in seen_urls:
@@ -277,14 +300,16 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"指定網址略過 ({clean_u}): {e}")
 
-    # 2. 從非鎖區的 1kuji.com/products 主站各列表抓取全部資料
-    sources = [
-        ("https://1kuji.com/products?sale_status=upcoming", "upcoming"),
-        ("https://1kuji.com/products?sale_status=on_sale", "released"),
-        ("https://1kuji.com/products", "released"),
-    ]
-    for list_url, default_status in sources:
-        fetched = scrape_1kuji_list(list_url, default_status, seen_urls, seen_titles, max_items=30)
+    for y, m, default_status in build_month_targets():
+        month_url = f"https://1kuji.com/products?sale_month={m}&sale_year={y}"
+        fetched = scrape_1kuji_list(
+            month_url,
+            default_status=default_status,
+            seen_urls=seen_urls,
+            seen_titles=seen_titles,
+            fallback_ym=(y, m),
+            max_items=40,
+        )
         all_items.extend(fetched)
 
     if all_items:
