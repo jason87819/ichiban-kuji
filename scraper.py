@@ -97,6 +97,7 @@ def parse_release_info(text: str, default_status: str, fallback_ym=None):
         y, m, d = date_m.groups()
         release_date = f"{y}年{int(m):02d}月{int(d):02d}日"
         sort_date = f"{y}-{int(m):02d}-{int(d):02d}"
+        year_month = f"{y}-{int(m):02d}"
         parsed_dt = date(int(y), int(m), int(d))
         if any(k in text for k in ["好評発売中", "発売中", "販売中"]):
             status = "released"
@@ -104,7 +105,7 @@ def parse_release_info(text: str, default_status: str, fallback_ym=None):
             status = "upcoming"
         else:
             status = "released"
-        return release_date, sort_date, status
+        return release_date, sort_date, year_month, status
 
     ym = re.search(r"(202\d)年(\d{1,2})月", text)
     if ym:
@@ -117,6 +118,7 @@ def parse_release_info(text: str, default_status: str, fallback_ym=None):
     if y and m:
         release_date = f"{y}年{m:02d}月"
         sort_date = f"{y}-{m:02d}-01"
+        year_month = f"{y}-{m:02d}"
         if any(k in text for k in ["好評発売中", "発売中", "販売中"]):
             status = "released"
         elif (y, m) > (today.year, today.month):
@@ -125,19 +127,21 @@ def parse_release_info(text: str, default_status: str, fallback_ym=None):
             status = "released"
         else:
             status = default_status
-        return release_date, sort_date, status
+        return release_date, sort_date, year_month, status
 
+    today_str = today.strftime("%Y-%m-%d")
+    current_ym = today.strftime("%Y-%m")
     if default_status == "released" or any(k in text for k in ["好評発売中", "発売中", "販売中"]):
-        return "発売中", today.strftime("%Y-%m-%d"), "released"
+        return "発売中", today_str, current_ym, "released"
 
-    return "官網公告", today.strftime("%Y-%m-%d"), default_status
+    return "官網公告", today_str, current_ym, default_status
 
 
 def build_month_targets():
-    """產生要抓取的 (year, month, default_status) 清單：往前 2 個月、往後 3 個月"""
+    """往前抓 6 個月（-6 ~ -1）、當月（0）、往後抓 3 個月（+1 ~ +3）"""
     today = date.today()
     targets = []
-    for offset in range(-2, 4):
+    for offset in range(-6, 4):
         total_months = (today.year * 12 + (today.month - 1)) + offset
         y = total_months // 12
         m = (total_months % 12) + 1
@@ -169,7 +173,7 @@ def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default
         title_clean = product_url.rstrip("/").split("/")[-1]
 
     page_text = " ".join(soup.get_text(" ", strip=True).split())
-    release_date, sort_date, status = parse_release_info(page_text, default_status, fallback_ym=fallback_ym)
+    release_date, sort_date, year_month, status = parse_release_info(page_text, default_status, fallback_ym=fallback_ym)
     price_jpy = parse_price(page_text)
 
     valid_imgs = []
@@ -233,6 +237,7 @@ def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default
         "status": status,
         "release_date": release_date,
         "sort_date": sort_date,
+        "year_month": year_month,
         "price_jpy": price_jpy,
         "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
         "url": product_url,
