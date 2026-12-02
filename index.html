@@ -3,633 +3,618 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:," />
-  <title>一番賞日本情報雷達</title>
+  <title>1KUJI 一番賞日本情報雷達</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f5f7fb;
       --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
       --primary: #e11d48;
-      --border: #e2e8f0;
+      --primary-soft: #ffe4e6;
+      --chip-bg: #eef2ff;
+      --chip-text: #3730a3;
+      --slot-bg: #eef2f6;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 96px;
+      line-height: 1.5;
     }
+
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
     }
-    .header-top, .controls {
-      max-width: 960px;
+
+    .header-inner {
+      max-width: 1120px;
       margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
-      gap: 8px;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .header-top { justify-content: space-between; }
-    .controls { margin-top: 10px; }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-    .brand-tag {
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-badge {
       background: var(--primary);
       color: #fff;
-      font-size: 0.72rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .tabs {
-      display: flex;
-      background: #f1f5f9;
-      padding: 3px;
-      border-radius: 8px;
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stats-text {
+      font-size: 0.88rem;
       color: var(--muted);
     }
-    .tab-btn.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-    input[type="search"], input[type="password"] {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.9rem;
-    }
-    input[type="search"] { flex: 1; min-width: 160px; }
+
     .btn {
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 8px;
+      font-size: 0.88rem;
       cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-block;
+      transition: all 0.15s ease;
     }
+
+    .btn:hover {
+      background: #f9fafb;
+    }
+
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
+      font-weight: 600;
     }
+
+    .btn-primary:hover {
+      background: #be123c;
+    }
+
     main {
-      max-width: 960px;
-      margin: 16px auto;
-      padding: 0 16px;
-      display: grid;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: #e5e7eb;
+      padding: 3px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #4b5563;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .select-input,
+    .search-input {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .select-input {
+      min-width: 145px;
+      cursor: pointer;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .select-input:focus,
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
+
     .kuji-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .title { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
-    .desc { margin: 0; font-size: 0.88rem; color: #475569; line-height: 1.45; }
-    .meta { font-size: 0.82rem; color: var(--muted); }
-    .collage {
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .card-desc {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
+
+    .media-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
-      gap: 8px;
-      height: 210px;
-      overflow: hidden;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 14px;
     }
-    .hero-box, .sub-item {
-      position: relative;
-      height: 100%;
-      min-height: 0;
+
+    .media-grid.no-prizes {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-box {
+      background: var(--slot-bg);
       border-radius: 10px;
       overflow: hidden;
-      background: #f8fafc;
-      border: 1px solid #edf2f7;
+      min-height: 220px;
+      max-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
     }
-    .sub-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-      gap: 8px;
+
+    .hero-box img {
+      width: 100%;
       height: 100%;
-      overflow: hidden;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
     }
-    .hero-box img, .sub-item img {
+
+    .placeholder-box {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .prize-tile {
+      position: relative;
+      background: var(--slot-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 112px;
+      max-height: 155px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prize-tile img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .rank-badge {
+
+    .prize-badge {
       position: absolute;
-      top: 6px;
-      left: 6px;
-      z-index: 2;
-      background: rgba(15,23,42,0.82);
+      top: 8px;
+      left: 8px;
+      background: rgba(31, 41, 55, 0.86);
       color: #fff;
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
+      z-index: 2;
     }
+
     .card-footer {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
-    }
-    .price-jpy { font-weight: 700; color: var(--primary); }
-    .fab-scan {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 30;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 18px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(225,29,72,0.35);
-    }
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(15,23,42,0.55);
       align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-panel {
-      background: #fff;
-      border-radius: 16px;
-      max-width: 560px;
-      width: 100%;
-      overflow: hidden;
-    }
-    .modal-head {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 700;
-    }
-    .modal-body { padding: 18px; max-height: 75vh; overflow-y: auto; }
-    .prize-row {
-      display: flex;
       gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.88rem;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid #f1f5f9;
+      gap: 8px;
+      color: var(--muted);
     }
-    .prize-row img {
-      width: 52px;
-      height: 52px;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #f8fafc;
+
+    .ip-tag {
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
     }
-    .preview-img {
-      width: 100%;
-      max-height: 220px;
-      object-fit: contain;
-      background: #0f172a;
-      border-radius: 10px;
-      margin: 10px 0;
-      display: none;
+
+    .official-link {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
     }
-    .result-box {
-      margin-top: 12px;
-      background: #f8fafc;
+
+    .official-link:hover {
+      text-decoration: underline;
+    }
+
+    .price-box {
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .price-twd {
+      font-size: 0.85rem;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    dialog {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.9rem;
-      white-space: pre-wrap;
-      line-height: 1.5;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 420px;
+      width: 92%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
     }
-    @media (max-width: 600px) {
-      .collage { grid-template-columns: 1fr; height: auto; }
-      .hero-box { height: 180px; }
-      .sub-grid { height: 150px; }
+
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .media-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-box {
+        max-height: 240px;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-top">
+    <div class="header-inner">
       <div class="brand">
-        <span class="brand-tag">1KUJI</span>
+        <span class="brand-badge">1KUJI</span>
         <span>一番賞日本情報雷達</span>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <span id="dataStatus" class="meta">初始化中...</span>
-        <button id="btnApi" type="button" class="btn">設定 Gemini Key</button>
+      <div class="header-right">
+        <span id="statsLabel" class="stats-text">載入中...</span>
+        <button id="openKeyBtn" class="btn" type="button">設定 Gemini Key</button>
       </div>
-    </div>
-    <div class="controls">
-      <div class="tabs">
-        <button id="tabUpcoming" type="button" class="tab-btn active">即將上市</button>
-        <button id="tabReleased" type="button" class="tab-btn">已上市</button>
-      </div>
-      <input id="searchInput" type="search" placeholder="搜尋作品、一番賞名稱或介紹..." />
     </div>
   </header>
 
-  <main id="kujiList"></main>
-
-  <button id="btnScan" type="button" class="fab-scan">拍照辨識 / AI 鑑定</button>
-
-  <div id="detailModal" class="modal-backdrop">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <span id="detailTitle">一番賞詳情</span>
-        <button type="button" class="btn" data-close="detailModal">✕</button>
+  <main>
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-status="upcoming" type="button">即將上市</button>
+        <button class="tab-btn" data-status="released" type="button">已上市</button>
       </div>
-      <div class="modal-body" id="detailBody"></div>
+
+      <select id="monthFilter" class="select-input" aria-label="選擇發售月份">
+        <option value="all">全部月份</option>
+      </select>
+
+      <select id="ipFilter" class="select-input" aria-label="選擇作品">
+        <option value="all">全部作品</option>
+      </select>
+
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="搜尋作品、一番賞名稱或介紹..."
+      />
     </div>
-  </div>
 
-  <div id="scanModal" class="modal-backdrop">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <span>一番賞拍照 / 上傳辨識（支援歷史/過往套組）</span>
-        <button type="button" class="btn" data-close="scanModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="meta" style="margin-top:0;">支援現有與過往／歷史一番賞辨識。</p>
-        <input id="photoInput" type="file" accept="image/*" capture="environment" />
-        <img id="photoPreview" class="preview-img" alt="預覽圖片" />
-        <div style="margin-top:10px;">
-          <button id="analyzeBtn" type="button" class="btn btn-primary">開始 AI 辨識</button>
-        </div>
-        <div id="scanResult" class="result-box" style="display:none;"></div>
-      </div>
-    </div>
-  </div>
+    <div id="cardList" class="card-list"></div>
+  </main>
 
-  <div id="apiModal" class="modal-backdrop">
-    <div class="modal-panel">
-      <div class="modal-head">
-        <span>設定 Gemini API Key</span>
-        <button type="button" class="btn" data-close="apiModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="meta" style="margin-top:0;">Key 只保存在瀏覽器 localStorage 中。</p>
-        <input id="apiKeyInput" type="password" style="width:100%;" placeholder="貼上 Gemini API Key" />
-        <div style="margin-top:12px;text-align:right;">
-          <button id="saveApiBtn" type="button" class="btn btn-primary">儲存設定</button>
-        </div>
-      </div>
+  <dialog id="keyDialog">
+    <h3 style="margin: 0 0 8px;">設定 Gemini API Key</h3>
+    <p style="margin: 0 0 10px; font-size: 0.88rem; color: #6b7280;">
+      金鑰僅儲存在你的瀏覽器本機（localStorage）。
+    </p>
+    <input
+      id="geminiKeyInput"
+      class="search-input"
+      style="width: 100%;"
+      type="password"
+      placeholder="貼上 Gemini API Key..."
+    />
+    <div class="dialog-actions">
+      <button id="closeKeyBtn" class="btn" type="button">取消</button>
+      <button id="saveKeyBtn" class="btn btn-primary" type="button">儲存</button>
     </div>
-  </div>
+  </dialog>
 
   <script>
-    const FALLBACK = [
-      {
-        title_zh: "一番賞 寶鐘瑪琳 收藏系列（範例）",
-        description: "Hololive 寶鐘瑪琳主題一番賞，含模型、立牌與小物。",
-        release_date: "2099-12-01",
-        price_jpy: 850,
-        url: "https://1kuji.com/",
-        hero_image: "",
-        prizes: [
-          { rank: "A賞", name: "寶鐘瑪琳 模型", image: "" },
-          { rank: "B賞", name: "壓克力立牌", image: "" },
-          { rank: "C賞", name: "迷你毛巾", image: "" },
-          { rank: "Last One", name: "特別版模型", image: "" }
-        ]
-      },
-      {
-        title_zh: "一番賞 鬼滅之刃 〜柱訓練〜（範例）",
-        description: "鬼殺隊柱級角色一番賞，主打角色模型與收藏品。",
-        release_date: "2024-06-07",
-        price_jpy: 790,
-        url: "https://1kuji.com/",
-        hero_image: "",
-        prizes: [
-          { rank: "A賞", name: "不死川實彌 模型", image: "" },
-          { rank: "B賞", name: "伊黑小芭內 模型", image: "" },
-          { rank: "C賞", name: "視覺板", image: "" },
-          { rank: "Last One", name: "悲鳴嶼行冥 模型", image: "" }
-        ]
+    const JPY_TO_TWD = 0.21;
+    let allItems = [];
+    let currentStatus = "upcoming";
+
+    function getItemYearMonth(item) {
+      if (item.year_month && /^\d{4}-\d{2}$/.test(item.year_month)) {
+        return item.year_month;
       }
-    ];
-
-    let allItems = FALLBACK.slice();
-    let visibleItems = [];
-    let currentTab = "upcoming";
-    let base64Image = "";
-    let mimeType = "image/jpeg";
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, function(m) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
-      });
+      if (item.sort_date && /^\d{4}-\d{2}/.test(item.sort_date)) {
+        return item.sort_date.slice(0, 7);
+      }
+      const m = (item.release_date || "").match(/(202\d)年(\d{1,2})月/);
+      if (m) {
+        return `${m[1]}-${String(Number(m[2])).padStart(2, "0")}`;
+      }
+      return "";
     }
 
-    function blankImg(label) {
-      try {
-        const c = document.createElement("canvas");
-        c.width = 320;
-        c.height = 240;
-        const ctx = c.getContext("2d");
-        if (ctx) {
-          ctx.fillStyle = "#e2e8f0";
-          ctx.fillRect(0, 0, 320, 240);
-          ctx.fillStyle = "#475569";
-          ctx.font = "bold 20px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(String(label || "1KUJI").slice(0, 10), 160, 120);
-        }
-        return c.toDataURL("image/png");
-      } catch (e) {
+    function updateStats() {
+      const upCount = allItems.filter(x => x.status === "upcoming").length;
+      const relCount = allItems.filter(x => x.status === "released").length;
+      document.getElementById("statsLabel").textContent =
+        `共 ${allItems.length} 套（即將 ${upCount} / 已上市 ${relCount}）`;
+    }
+
+    function populateFilters() {
+      const monthSelect = document.getElementById("monthFilter");
+      const prevMonth = monthSelect.value || "all";
+
+      const statusScoped = allItems.filter(x => x.status === currentStatus);
+      const monthSource = statusScoped.length ? statusScoped : allItems;
+      const months = [...new Set(monthSource.map(getItemYearMonth).filter(Boolean))].sort().reverse();
+
+      monthSelect.innerHTML = `<option value="all">全部月份</option>` + months.map(ym => {
+        const [y, m] = ym.split("-");
+        return `<option value="${ym}">${y}年${Number(m)}月</option>`;
+      }).join("");
+
+      if ([...monthSelect.options].some(opt => opt.value === prevMonth)) {
+        monthSelect.value = prevMonth;
+      } else {
+        monthSelect.value = "all";
+      }
+
+      const ipSelect = document.getElementById("ipFilter");
+      const prevIp = ipSelect.value || "all";
+      const ips = [...new Set(allItems.map(x => x.ip).filter(Boolean))];
+      ipSelect.innerHTML = `<option value="all">全部作品</option>` + ips.map(ip =>
+        `<option value="${escapeHtml(ip)}">${escapeHtml(ip)}</option>`
+      ).join("");
+
+      if ([...ipSelect.options].some(opt => opt.value === prevIp)) {
+        ipSelect.value = prevIp;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPrizes(prizes) {
+      if (!Array.isArray(prizes) || prizes.length === 0) {
         return "";
       }
+      const topFour = prizes.slice(0, 4);
+      const tiles = topFour.map((p, idx) => {
+        const label = p.short || p.rank || `賞品 ${idx + 1}`;
+        const imgHtml = p.image
+          ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name || label)}" loading="lazy" onerror="this.parentElement.style.display='none'" />`
+          : `<span class="placeholder-box">${escapeHtml(label)}</span>`;
+        return `
+          <div class="prize-tile" title="${escapeHtml(p.name || label)}">
+            <span class="prize-badge">${escapeHtml(label)}</span>
+            ${imgHtml}
+          </div>
+        `;
+      }).join("");
+
+      return `<div class="prizes-grid">${tiles}</div>`;
     }
 
-    function getTitle(it) {
-      if (!it) return "一番賞";
-      return String(it.title_zh || it.title_jp || it.title || it.name || "一番賞").trim();
-    }
+    function renderCards() {
+      const monthVal = document.getElementById("monthFilter").value;
+      const ipVal = document.getElementById("ipFilter").value;
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const listEl = document.getElementById("cardList");
 
-    function getDateStr(it) {
-      if (!it) return "官網公告";
-      const d = String(it.release_date || it.date || it.release || "").trim();
-      if (d) return d;
-      const t = getTitle(it);
-      const nums = t.match(/\d+/g);
-      if (nums && nums.length >= 2 && Number(nums[0]) >= 2020) {
-        return nums[0] + "年" + nums[1] + "月" + (nums[2] ? nums[2] + "日" : "");
-      }
-      return "官網公告";
-    }
+      const filtered = allItems.filter(item => {
+        if (item.status !== currentStatus) return false;
+        if (monthVal !== "all" && getItemYearMonth(item) !== monthVal) return false;
+        if (ipVal !== "all" && item.ip !== ipVal) return false;
 
-    function getDesc(it) {
-      if (!it) return "";
-      const direct = String(it.description || it.desc || it.summary || it.intro || "").trim();
-      if (direct) return direct;
-      const dt = getDateStr(it);
-      const pr = Number(it.price_jpy || it.price) || 750;
-      const prizeArr = Array.isArray(it.prizes) ? it.prizes : [];
-      const names = [];
-      for (let i = 0; i < Math.min(prizeArr.length, 4); i++) {
-        const nm = String((prizeArr[i] && (prizeArr[i].name || prizeArr[i].title)) || "").trim();
-        if (nm && nm.toLowerCase().indexOf("img") !== 0) names.push(nm);
-      }
-      return "發售：" + dt + " · 參考：" + pr + "円/抽" + (names.length ? " · 賞品：" + names.join("、") : "");
-    }
-
-    function classifyTab(it) {
-      const all = [getDateStr(it), getTitle(it), (it && it.status) || ""].join(" ").toLowerCase();
-      if (
-        all.indexOf("好評発売中") !== -1 ||
-        all.indexOf("発売中") !== -1 ||
-        all.indexOf("已發售") !== -1 ||
-        all.indexOf("已上市") !== -1 ||
-        all.indexOf("released") !== -1
-      ) {
-        return "released";
-      }
-
-      const nums = all.match(/\d+/g) || [];
-      let y = 0, m = 0, d = 0;
-      for (let i = 0; i < nums.length; i++) {
-        const n = Number(nums[i]);
-        if (n >= 2015 && n <= 2035 && !y) {
-          y = n;
-          if (nums[i + 1]) m = Number(nums[i + 1]);
-          if (nums[i + 2]) d = Number(nums[i + 2]);
-          break;
+        if (keyword) {
+          const haystack = [
+            item.title_jp,
+            item.title_zh,
+            item.description,
+            item.ip,
+            item.release_date,
+          ].join(" ").toLowerCase();
+          if (!haystack.includes(keyword)) return false;
         }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">目前篩選條件下沒有符合的一番賞資料。</div>`;
+        return;
       }
 
-      if (y > 0 && m >= 1 && m <= 12) {
-        const target = d >= 1 && d <= 31 ? new Date(y, m - 1, d) : new Date(y, m, 0);
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        return target.getTime() > today.getTime() ? "upcoming" : "released";
-      }
+      listEl.innerHTML = filtered.map(item => {
+        const title = item.title_jp || item.title_zh || "未命名一番賞";
+        const desc = item.description || `${title}（發售：${item.release_date || "官網公告"}）`;
+        const priceJpy = Number(item.price_jpy) || 750;
+        const priceTwd = Math.round(priceJpy * JPY_TO_TWD);
+        const prizesHtml = renderPrizes(item.prizes);
+        const hasPrizes = Boolean(prizesHtml);
 
-      return "upcoming";
+        const heroHtml = item.hero_image
+          ? `<img src="${escapeHtml(item.hero_image)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder-box',textContent:'主圖無法載入，可點下方官方連結查看'}))" />`
+          : `<div class="placeholder-box">尚無主圖，可點下方官方連結查看</div>`;
+
+        return `
+          <article class="kuji-card">
+            <h2 class="card-title">${escapeHtml(title)}</h2>
+            <p class="card-desc">${escapeHtml(desc)}</p>
+
+            <div class="media-grid ${hasPrizes ? "" : "no-prizes"}">
+              <div class="hero-box">${heroHtml}</div>
+              ${prizesHtml}
+            </div>
+
+            <div class="card-footer">
+              <div class="footer-meta">
+                ${item.ip ? `<span class="ip-tag">${escapeHtml(item.ip)}</span>` : ""}
+                <span>發售：${escapeHtml(item.release_date || "官網公告")}</span>
+                ${item.url ? `<span>·</span><a class="official-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">前往官網查看賞項</a>` : ""}
+              </div>
+              <div class="price-box">
+                ${priceJpy}円/抽 <span class="price-twd">(約 NT$${priceTwd})</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    function renderList() {
+    async function loadKujiData() {
       try {
-        const upBtn = document.getElementById("tabUpcoming");
-        const relBtn = document.getElementById("tabReleased");
-        if (upBtn) upBtn.className = "tab-btn" + (currentTab === "upcoming" ? " active" : "");
-        if (relBtn) relBtn.className = "tab-btn" + (currentTab === "released" ? " active" : "");
-
-        const q = String((document.getElementById("searchInput") && document.getElementById("searchInput").value) || "").trim().toLowerCase();
-        const box = document.getElementById("kujiList");
-        if (!box) return;
-
-        visibleItems = allItems.filter(function(it) {
-          if (!it) return false;
-          if (classifyTab(it) !== currentTab) return false;
-          if (!q) return true;
-          return (getTitle(it) + " " + getDesc(it)).toLowerCase().indexOf(q) !== -1;
-        });
-
-        if (!visibleItems.length) {
-          box.innerHTML = '<div class="kuji-card"><p class="meta">目前「' + (currentTab === "upcoming" ? "即將上市" : "已上市") + '」沒有符合的資料。</p></div>';
-          return;
-        }
-
-        const fb = blankImg("1KUJI");
-        const ranks = ["A賞", "B賞", "C賞", "Last One"];
-
-        box.innerHTML = visibleItems.map(function(it, idx) {
-          const title = getTitle(it);
-          const desc = getDesc(it);
-          const dateStr = getDateStr(it);
-          const jpy = Number(it.price_jpy || it.price) || 750;
-          const twd = Math.round(jpy * 0.21);
-          const hero = it.hero_image || it.image || fb;
-          const prizes = Array.isArray(it.prizes) ? it.prizes.slice(0, 4) : [];
-
-          const gridHtml = [0, 1, 2, 3].map(function(i) {
-            const p = prizes[i] || {};
-            const rk = p.rank || ranks[i];
-            const im = p.image || blankImg(rk);
-            return '<div class="sub-item"><span class="rank-badge">' + esc(rk) + '</span><img src="' + esc(im) + '" alt="' + esc(rk) + '" /></div>';
-          }).join("");
-
-          return [
-            '<article class="kuji-card" data-idx="' + idx + '">',
-            '<h2 class="title">' + esc(title) + '</h2>',
-            '<p class="desc">' + esc(desc) + '</p>',
-            '<div class="collage">',
-            '<div class="hero-box"><img src="' + esc(hero) + '" alt="' + esc(title) + '" /></div>',
-            '<div class="sub-grid">' + gridHtml + '</div>',
-            '</div>',
-            '<div class="card-footer">',
-            '<span class="meta">發售：' + esc(dateStr) + ' · 點擊查看賞項</span>',
-            '<div><span class="price-jpy">' + jpy + '円/抽</span> <span class="meta">(約 NT$' + twd + ')</span></div>',
-            '</div>',
-            '</article>'
-          ].join("");
-        }).join("");
-
-        box.querySelectorAll("img").forEach(function(img) {
-          img.onerror = function() {
-            if (fb && img.src !== fb) img.src = fb;
-          };
-        });
-      } catch (err) {
-        const box = document.getElementById("kujiList");
-        if (box) box.innerHTML = '<div class="kuji-card"><p class="meta">渲染發生錯誤：' + esc(err && err.message) + '</p></div>';
-      }
-    }
-
-    function openDetail(idx) {
-      const it = visibleItems[idx];
-      if (!it) return;
-      const title = getTitle(it);
-      const jpy = Number(it.price_jpy || it.price) || 750;
-      const twd = Math.round(jpy * 0.21);
-      const prizes = Array.isArray(it.prizes) ? it.prizes : [];
-      const fb = blankImg("賞品");
-
-      document.getElementById("detailTitle").textContent = title;
-      const rows = prizes.length
-        ? prizes.map(function(p) {
-            const rk = (p && p.rank) || "賞項";
-            const rawNm = String((p && (p.name || p.title)) || "").trim();
-            const nm = (!rawNm || rawNm.toLowerCase().indexOf("img") === 0) ? (rk + " 賞品明細") : rawNm;
-            const im = (p && p.image) || blankImg(rk);
-            return '<div class="prize-row"><img src="' + esc(im) + '" alt="' + esc(rk) + '" /><div><div style="font-weight:700;">' + esc(rk) + '</div><div class="meta">' + esc(nm) + '</div></div></div>';
-          }).join("")
-        : '<p class="meta">尚未抓到各賞明細。</p>';
-
-      document.getElementById("detailBody").innerHTML = [
-        '<p class="desc">' + esc(getDesc(it)) + '</p>',
-        '<p class="meta">發售：' + esc(getDateStr(it)) + '<br/>價格：' + jpy + '円/抽（約 NT$' + twd + '）</p>',
-        (it.url ? '<div style="margin-bottom:12px;"><a class="btn btn-primary" href="' + esc(it.url) + '" target="_blank" rel="noopener">前往官網 ↗</a></div>' : ''),
-        '<div style="font-weight:700;margin-bottom:6px;">賞項列表</div>',
-        rows
-      ].join("");
-
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    async function analyzePhoto() {
-      const apiKey = localStorage.getItem("GEMINI_API_KEY");
-      const out = document.getElementById("scanResult");
-      out.style.display = "block";
-      if (!apiKey) { out.textContent = "請先點右上角「設定 Gemini Key」。"; return; }
-      if (!base64Image) { out.textContent = "請先選擇圖片。"; return; }
-      out.textContent = "AI 鑑定中（含過往/歷史一番賞比對）...";
-      try {
-        const prompt = "你是熟悉日本一番賞歷史與現有套組的專家。請辨識這張圖片，即使它不是目前官網或近期發售的一番賞，也請依過往/歷史套組記憶與視覺特徵推論：1. 作品與一番賞名稱（含日文/中文及大概年份）2. 角色、物品與可能賞別 3. 套組特色與單抽參考價（日圓），若不確定請列最可能候選與依據。";
-        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: mimeType, data: base64Image } }] }]
-          })
-        });
+        const res = await fetch(`./kuji_data.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const txt = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
-        out.textContent = txt || "未取得辨識結果。";
-      } catch (e) {
-        out.textContent = "辨識失敗：" + (e && e.message);
+        allItems = Array.isArray(data) ? data : [];
+      } catch (err) {
+        console.error("載入 kuji_data.json 失敗：", err);
+        allItems = [];
       }
+      updateStats();
+      populateFilters();
+      renderCards();
     }
 
-    document.addEventListener("click", function(e) {
-      const t = e.target;
-      if (!t || !t.closest) return;
-      if (t.closest("#tabUpcoming")) { currentTab = "upcoming"; renderList(); return; }
-      if (t.closest("#tabReleased")) { currentTab = "released"; renderList(); return; }
-      if (t.closest("#btnApi")) {
-        document.getElementById("apiKeyInput").value = localStorage.getItem("GEMINI_API_KEY") || "";
-        document.getElementById("apiModal").classList.add("open");
-        return;
-      }
-      if (t.closest("#saveApiBtn")) {
-        const v = document.getElementById("apiKeyInput").value.trim();
-        if (v) localStorage.setItem("GEMINI_API_KEY", v);
-        else localStorage.removeItem("GEMINI_API_KEY");
-        document.getElementById("apiModal").classList.remove("open");
-        return;
-      }
-      if (t.closest("#btnScan")) { document.getElementById("scanModal").classList.add("open"); return; }
-      if (t.closest("#analyzeBtn")) { analyzePhoto(); return; }
-      const cls = t.closest("[data-close]");
-      if (cls) { document.getElementById(cls.getAttribute("data-close")).classList.remove("open"); return; }
-      if (t.classList && t.classList.contains("modal-backdrop")) { t.classList.remove("open"); return; }
-      const card = t.closest(".kuji-card");
-      if (card && card.dataset && card.dataset.idx !== undefined) openDetail(Number(card.dataset.idx));
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentStatus = btn.dataset.status;
+        populateFilters();
+        renderCards();
+      });
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderList);
-    document.getElementById("photoInput").addEventListener("change", function(e) {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      mimeType = f.type || "image/jpeg";
-      const r = new FileReader();
-      r.onload = function() {
-        const url = String(r.result || "");
-        const pv = document.getElementById("photoPreview");
-        pv.src = url;
-        pv.style.display = "block";
-        base64Image = url.split(",")[1] || "";
-      };
-      r.readAsDataURL(f);
+    document.getElementById("monthFilter").addEventListener("change", renderCards);
+    document.getElementById("ipFilter").addEventListener("change", renderCards);
+    document.getElementById("searchInput").addEventListener("input", renderCards);
+
+    const dialog = document.getElementById("keyDialog");
+    const keyInput = document.getElementById("geminiKeyInput");
+    document.getElementById("openKeyBtn").addEventListener("click", () => {
+      keyInput.value = localStorage.getItem("GEMINI_API_KEY") || "";
+      dialog.showModal();
+    });
+    document.getElementById("closeKeyBtn").addEventListener("click", () => dialog.close());
+    document.getElementById("saveKeyBtn").addEventListener("click", () => {
+      localStorage.setItem("GEMINI_API_KEY", keyInput.value.trim());
+      dialog.close();
     });
 
-    (async function init() {
-      renderList();
-      const st = document.getElementById("dataStatus");
-      try {
-        const res = await fetch("./kuji_data.json?t=" + Date.now());
-        if (!res.ok) throw new Error("status " + res.status);
-        const json = await res.json();
-        const arr = Array.isArray(json) ? json : (json && Array.isArray(json.items) ? json.items : []);
-        if (arr.length) {
-          allItems = arr;
-          const up = arr.filter(function(x) { return classifyTab(x) === "upcoming"; }).length;
-          const rel = arr.filter(function(x) { return classifyTab(x) === "released"; }).length;
-          if (st) st.textContent = "共 " + arr.length + " 套（即將 " + up + " / 已上市 " + rel + "）";
-          renderList();
-          return;
-        }
-      } catch (e) {}
-      if (st) st.textContent = "使用範例資料";
-      renderList();
-    })();
+    loadKujiData();
   </script>
 </body>
 </html>
