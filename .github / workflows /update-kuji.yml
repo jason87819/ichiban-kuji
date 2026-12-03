@@ -1,4 +1,4 @@
-name: Update Ichiban Kuji Data
+ name: Update Ichiban Kuji Data
 
 on:
   schedule:
