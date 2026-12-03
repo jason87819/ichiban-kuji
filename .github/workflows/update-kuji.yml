@@ -1,0 +1,40 @@
+name: Update Ichiban Kuji Data
+
+on:
+  schedule:
+    # 每天 00:00 UTC = 台灣時間早上 08:00
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Run scraper
+        run: python scraper.py
+
+      - name: Commit and push updated kuji_data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kuji_data.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update kuji_data.json"
+            git push
+          else
+            echo "No changes to kuji_data.json"
+          fi
