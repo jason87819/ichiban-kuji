@@ -800,12 +800,11 @@
       const raw = `${prize?.short || ""} ${prize?.rank || ""} ${prize?.name || ""}`.trim().toUpperCase();
       if (/LAST|ラスト|最後|FINAL/.test(raw)) return 9000;
 
-      // 匹配「A賞」「A 賞」「A-1」「A」等開頭或獨立賞級
       const letterMatch =
         raw.match(/(?:^|[\s【\[(])([A-Z])\s*(?:賞|-|\b)/) ||
         raw.match(/^([A-Z])賞?$/);
       if (letterMatch) {
-        const code = letterMatch[1].charCodeAt(0) - 65; // A -> 0, B -> 1, C -> 2...
+        const code = letterMatch[1].charCodeAt(0) - 65;
         if (code >= 0 && code < 26) {
           const subMatch = raw.match(/(?:-|_)?(\d+)/);
           const subNum = subMatch ? Number(subMatch[1]) : 0;
@@ -820,7 +819,18 @@
 
     function sortPrizesFromA(prizes) {
       if (!Array.isArray(prizes) || prizes.length === 0) return [];
-      return prizes
+      const seenImages = new Set();
+      const deduped = prizes.filter(p => {
+        if (!p || (!p.image && !p.short && !p.rank && !p.name)) return false;
+        const imgKey = String(p.image || "").trim();
+        if (imgKey) {
+          if (seenImages.has(imgKey)) return false;
+          seenImages.add(imgKey);
+        }
+        return true;
+      });
+
+      return deduped
         .map((p, idx) => ({ item: p, idx, score: getPrizeRankScore(p) }))
         .sort((a, b) => (a.score !== b.score ? a.score - b.score : a.idx - b.idx))
         .map(x => x.item);
