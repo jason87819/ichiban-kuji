@@ -16,6 +16,7 @@
       --chip-text: #3730a3;
       --slot-bg: #eef2f6;
       --accent: #2563eb;
+      --emerald: #059669;
     }
 
     * { box-sizing: border-box; }
@@ -88,7 +89,8 @@
       cursor: pointer;
     }
 
-    .btn:hover { background: #f9fafb; }
+    .btn:hover:not(:disabled) { background: #f9fafb; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--primary);
@@ -96,7 +98,15 @@
       color: #fff;
     }
 
-    .btn-primary:hover { background: #be123c; }
+    .btn-primary:hover:not(:disabled) { background: #be123c; }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-emerald:hover:not(:disabled) { background: #047857; }
 
     .btn-accent {
       background: var(--accent);
@@ -104,7 +114,7 @@
       color: #fff;
     }
 
-    .btn-accent:hover { background: #1d4ed8; }
+    .btn-accent:hover:not(:disabled) { background: #1d4ed8; }
 
     main {
       max-width: 1120px;
@@ -442,8 +452,16 @@
     <div id="cardList" class="card-list"></div>
   </main>
 
+  <!-- 獨立的拍照與選照片輸入框 -->
   <input
-    id="photoInput"
+    id="cameraInput"
+    class="sr-file-input"
+    type="file"
+    accept="image/*"
+    capture="environment"
+  />
+  <input
+    id="galleryInput"
     class="sr-file-input"
     type="file"
     accept="image/jpeg,image/png,image/webp,image/*"
@@ -452,11 +470,12 @@
   <dialog id="visionDialog">
     <h3 style="margin: 0 0 6px;">拍照辨識一番賞</h3>
     <p style="margin: 0 0 12px; font-size: 0.88rem; color: #6b7280;">
-      可直接拍照或選照片；送出 AI 辨識前若尚未設定 Key，系統會提醒你先設定。
+      可分開點選「拍照」開啟相機或「選照片」挑選圖檔；送出前需先設定 Gemini Key。
     </p>
 
     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <button id="pickPhotoBtn" class="btn btn-primary" type="button">拍照 / 選照片</button>
+      <button id="takePhotoBtn" class="btn btn-primary" type="button">拍照</button>
+      <button id="pickGalleryBtn" class="btn btn-emerald" type="button">選照片</button>
       <button id="runVisionBtn" class="btn btn-accent" type="button" disabled>開始辨識</button>
     </div>
 
@@ -491,6 +510,7 @@
 
   <script>
     const JPY_TO_TWD = 0.21;
+    const VISION_MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite"];
     let allItems = [];
     let currentStatus = "upcoming";
     let capturedBase64 = "";
@@ -663,6 +683,21 @@
       });
     }
 
+    async function handleSelectedPhotoFile(file) {
+      if (!file) return;
+      try {
+        const compressed = await fileToCompressedBase64(file);
+        capturedBase64 = compressed.base64;
+        capturedMimeType = compressed.mimeType;
+        document.getElementById("photoPreviewBox").innerHTML = `<img src="${compressed.dataUrl}" alt="預覽照片" />`;
+        document.getElementById("visionResultBox").style.display = "none";
+        document.getElementById("runVisionBtn").disabled = false;
+      } catch (err) {
+        console.error("讀取照片失敗：", err);
+        document.getElementById("photoPreviewBox").innerHTML = `<span class="placeholder-box">無法讀取這張照片，請換一張試試</span>`;
+      }
+    }
+
     function findMatchingItem(guessedTitle) {
       if (!guessedTitle || !allItems.length) return null;
       const norm = s => String(s || "")
@@ -703,6 +738,36 @@
       }
     };
 
+    async function callGeminiVisionWithFallback(apiKey, prompt) {
+      let lastError = null;
+      for (const modelName of VISION_MODELS) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inlineData: { mimeType: capturedMimeType, data: capturedBase64 } }
+                ]
+              }]
+            })
+          });
+          const json = await resp.json();
+          if (!resp.ok) {
+            throw new Error(json.error?.message || `API 錯誤 (${resp.status})`);
+          }
+          const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          if (rawText) return { rawText, modelName };
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError || new Error("無法連線至 Gemini Vision API");
+    }
+
     async function recognizeKujiPhoto() {
       const apiKey = (localStorage.getItem("GEMINI_API_KEY") || "").trim();
       const resultBox = document.getElementById("visionResultBox");
@@ -724,12 +789,12 @@
       resultBox.innerHTML = `<div class="result-sub">正在分析照片內容並比對一番賞資料庫...</div>`;
 
       const catalogSample = allItems
-        .slice(0, 80)
+        .slice(0, 100)
         .map(x => `- [${x.id}] ${x.title_jp || x.title_zh} (${x.release_date || ""})`)
         .join("\n");
 
       const prompt = `
-你是一番賞（一番くじ）辨識助手。請根據照片辨識一番賞系列名稱、可能的賞項或角色／商品特徵，並從下方現有清單中找出最接近的套組（若不在清單中也可給出辨識出的日文一番賞名稱）。
+你是一番賞（一番くじ）辨識助手。請仔細觀察照片中的角色、外盒字樣（例如 MASTERLISE、A賞、Last One、一番くじ等）、商品款式或背景資訊，辨識一番賞系列名稱與可能的賞項，並從下方現有清單中找出最接近的套組（若不在清單中也可給出辨識出的日文一番賞名稱）。
 
 現有清單參考：
 ${catalogSample}
@@ -744,24 +809,7 @@ ${catalogSample}
       `.trim();
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const resp = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inlineData: { mimeType: capturedMimeType, data: capturedBase64 } }
-              ]
-            }]
-          })
-        });
-
-        const json = await resp.json();
-        if (!resp.ok) throw new Error(json.error?.message || `API 錯誤 (${resp.status})`);
-
-        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const { rawText, modelName } = await callGeminiVisionWithFallback(apiKey, prompt);
         const cleanedJson = rawText.replace(/```json|```/gi, "").trim();
         let parsed = null;
         try {
@@ -785,6 +833,7 @@ ${catalogSample}
           <div class="result-title">辨識結果：${escapeHtml(displayTitle)}</div>
           ${parsed.prize_guess ? `<div class="result-sub">賞項／特徵：${escapeHtml(parsed.prize_guess)}</div>` : ""}
           ${parsed.reason ? `<div class="result-sub">${escapeHtml(parsed.reason)}</div>` : ""}
+          <div class="result-sub" style="font-size: 0.78rem; color: #6b7280;">使用模型：${escapeHtml(modelName)}</div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
             ${matchedItem
               ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('${escapeHtml(jumpId)}', '')">定位到這套一番賞</button>`
@@ -819,34 +868,25 @@ ${catalogSample}
     document.getElementById("searchInput").addEventListener("input", () => { highlightedId = ""; renderCards(); });
 
     const visionDialog = document.getElementById("visionDialog");
-    const photoInput = document.getElementById("photoInput");
-    const pickPhotoBtn = document.getElementById("pickPhotoBtn");
+    const cameraInput = document.getElementById("cameraInput");
+    const galleryInput = document.getElementById("galleryInput");
     const runVisionBtn = document.getElementById("runVisionBtn");
 
     document.getElementById("openVisionBtn").addEventListener("click", () => visionDialog.showModal());
     document.getElementById("closeVisionBtn").addEventListener("click", () => visionDialog.close());
 
-    pickPhotoBtn.addEventListener("click", () => {
-      photoInput.value = "";
-      photoInput.click();
+    document.getElementById("takePhotoBtn").addEventListener("click", () => {
+      cameraInput.value = "";
+      cameraInput.click();
     });
 
-    photoInput.addEventListener("change", async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const compressed = await fileToCompressedBase64(file);
-        capturedBase64 = compressed.base64;
-        capturedMimeType = compressed.mimeType;
-        document.getElementById("photoPreviewBox").innerHTML = `<img src="${compressed.dataUrl}" alt="預覽照片" />`;
-        document.getElementById("visionResultBox").style.display = "none";
-        runVisionBtn.disabled = false;
-      } catch (err) {
-        console.error("讀取照片失敗：", err);
-        document.getElementById("photoPreviewBox").innerHTML = `<span class="placeholder-box">無法讀取這張照片，請換一張試試</span>`;
-      }
+    document.getElementById("pickGalleryBtn").addEventListener("click", () => {
+      galleryInput.value = "";
+      galleryInput.click();
     });
 
+    cameraInput.addEventListener("change", e => handleSelectedPhotoFile(e.target.files?.[0]));
+    galleryInput.addEventListener("change", e => handleSelectedPhotoFile(e.target.files?.[0]));
     runVisionBtn.addEventListener("click", recognizeKujiPhoto);
 
     const keyDialog = document.getElementById("keyDialog");
