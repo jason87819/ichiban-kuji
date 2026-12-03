@@ -108,6 +108,8 @@
       ctx.restore();
 
       const pngUrl = canvas.toDataURL("image/png");
+      window.__ICHIBANSHO_LOGO_URL__ = pngUrl;
+
       const fav = document.getElementById("faviconLink");
       const apple = document.getElementById("appleIconLink");
       if (fav) fav.href = pngUrl;
@@ -190,28 +192,25 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-weight: 700;
       font-size: 0.98rem;
       letter-spacing: 0.01em;
       min-width: 0;
     }
 
+    .brand-logo-img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
     .brand-title {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .brand-badge {
-      background: var(--primary);
-      color: #fffdf9;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      letter-spacing: 0.4px;
-      flex-shrink: 0;
     }
 
     .header-right {
@@ -607,8 +606,9 @@
 
     @media (max-width: 768px) {
       .header-inner { padding: 6px 10px; gap: 6px; }
-      .brand { font-size: 0.9rem; gap: 5px; }
-      .brand-title { max-width: 112px; }
+      .brand { font-size: 0.9rem; gap: 6px; }
+      .brand-logo-img { width: 25px; height: 25px; }
+      .brand-title { max-width: 132px; }
       .stats-text { display: none; }
       .btn { padding: 5px 8px; font-size: 0.78rem; }
       .media-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -625,7 +625,7 @@
   <header id="mainHeader">
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-badge">1KUJI</span>
+        <img id="headerLogoImg" class="brand-logo-img" alt="一番賞 Logo" />
         <span class="brand-title">一番賞情報雷達</span>
       </div>
       <div class="header-right">
@@ -635,6 +635,15 @@
       </div>
     </div>
   </header>
+
+  <script>
+    (function applyHeaderLogo() {
+      const logoImg = document.getElementById("headerLogoImg");
+      if (logoImg && window.__ICHIBANSHO_LOGO_URL__) {
+        logoImg.src = window.__ICHIBANSHO_LOGO_URL__;
+      }
+    })();
+  </script>
 
   <main>
     <div class="sticky-toolbar-wrap">
@@ -787,9 +796,40 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getPrizeRankScore(prize) {
+      const raw = `${prize?.short || ""} ${prize?.rank || ""} ${prize?.name || ""}`.trim().toUpperCase();
+      if (/LAST|ラスト|最後|FINAL/.test(raw)) return 9000;
+
+      // 匹配「A賞」「A 賞」「A-1」「A」等開頭或獨立賞級
+      const letterMatch =
+        raw.match(/(?:^|[\s【\[(])([A-Z])\s*(?:賞|-|\b)/) ||
+        raw.match(/^([A-Z])賞?$/);
+      if (letterMatch) {
+        const code = letterMatch[1].charCodeAt(0) - 65; // A -> 0, B -> 1, C -> 2...
+        if (code >= 0 && code < 26) {
+          const subMatch = raw.match(/(?:-|_)?(\d+)/);
+          const subNum = subMatch ? Number(subMatch[1]) : 0;
+          return code * 100 + subNum;
+        }
+      }
+
+      const numMatch = raw.match(/(\d+)/);
+      if (numMatch) return 1000 + Number(numMatch[1]);
+      return 5000;
+    }
+
+    function sortPrizesFromA(prizes) {
+      if (!Array.isArray(prizes) || prizes.length === 0) return [];
+      return prizes
+        .map((p, idx) => ({ item: p, idx, score: getPrizeRankScore(p) }))
+        .sort((a, b) => (a.score !== b.score ? a.score - b.score : a.idx - b.idx))
+        .map(x => x.item);
+    }
+
     function renderPrizes(prizes) {
-      if (!Array.isArray(prizes) || prizes.length === 0) return "";
-      const tiles = prizes.slice(0, 4).map((p, idx) => {
+      const ordered = sortPrizesFromA(prizes);
+      if (ordered.length === 0) return "";
+      const tiles = ordered.slice(0, 4).map((p, idx) => {
         const label = p.short || p.rank || `賞品 ${idx + 1}`;
         const imgHtml = p.image
           ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name || label)}" loading="lazy" onerror="this.parentElement.style.display='none'" />`
