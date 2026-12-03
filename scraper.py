@@ -2,7 +2,7 @@ import difflib
 import json
 import re
 import time
-from datetime import date, datetime
+from datetime import date
 from urllib.parse import urljoin
 import requests
 from bs4 import BeautifulSoup
@@ -37,6 +37,11 @@ IP_RULES = [
     ("塔麻可吉", ["たまごっち"]),
 ]
 
+RANK_PATTERN = re.compile(
+    r"(?:ラストワン賞|ラストワン|LAST\s*ONE|最後賞|([A-Za-z])\s*賞)",
+    re.IGNORECASE,
+)
+
 
 def is_junk_image(url_or_src: str, alt_text: str = "") -> bool:
     s = (url_or_src or "").lower()
@@ -48,6 +53,31 @@ def is_junk_image(url_or_src: str, alt_text: str = "") -> bool:
     if any(k in a for k in ["x", "twitter", "line", "instagram", "facebook", "youtube", "倶楽部", "ロゴ"]):
         return True
     return False
+
+
+def extract_img_src(img_tag, base_url: str) -> str:
+    raw_src = (
+        img_tag.get("data-src")
+        or img_tag.get("data-lazy-src")
+        or img_tag.get("data-original")
+        or img_tag.get("src")
+        or ""
+    ).strip()
+    if not raw_src:
+        return ""
+    return urljoin(base_url, raw_src)
+
+
+def normalize_rank_label(text: str) -> str:
+    t = " ".join((text or "").split()).strip()
+    if not t:
+        return ""
+    if re.search(r"ラストワン|LAST\s*ONE|最後賞", t, re.IGNORECASE):
+        return "Last One"
+    m = re.search(r"(?:^|[\s【\[(（・\-])([A-Za-z])\s*賞?(?:$|[\s】\])）・\-:：])", t)
+    if m:
+        return f"{m.group(1).upper()}賞"
+    return ""
 
 
 def clean_title(raw_text: str) -> str:
@@ -143,17 +173,10 @@ def shift_ym(base_year: int, base_month: int, offset: int):
 
 
 def build_month_targets():
-    """
-    優先順序：
-    1. 最近已上市月份：當月（12月已開賣）、11月、10月、9月、8月、7月
-    2. 往前 6 個月內剩餘月份（例如 6月）
-    3. 未來月份（+1 ~ +3 個月）
-    """
     today = date.today()
     targets = []
     seen_ym = set()
 
-    # 優先抓取：當月及最近 5 個月（以 2026/12 為例即 12, 11, 10, 9, 8, 7 月）
     priority_offsets = [0, -1, -2, -3, -4, -5]
     for offset in priority_offsets:
         y, m = shift_ym(today.year, today.month, offset)
@@ -161,7 +184,6 @@ def build_month_targets():
             seen_ym.add((y, m))
             targets.append((y, m, "released"))
 
-    # 補齊往前 6 個月（-6）與往後 3 個月（+1 ~ +3）
     remaining_offsets = [-6, 1, 2, 3]
     for offset in remaining_offsets:
         y, m = shift_ym(today.year, today.month, offset)
@@ -171,6 +193,83 @@ def build_month_targets():
             targets.append((y, m, default_status))
 
     return targets
+
+
+def extract_prizes_from_soup(soup: BeautifulSoup, product_url: str, hero_image: str):
+    """
+    優先從包含賞級（A賞、B賞、Last One 等）的區塊或標籤提取對應圖片，
+    避免把無賞級的雜圖硬套成 A/B/C 賞。
+    """
+    prizes = []
+    seen_ranks = set()
+    seen_imgs = {hero_image} if hero_image else set()
+
+    # 1. 尋找賞項相關卡片/區塊（class/id 含 prize / lineup / reward，或包含賞級文字的容器）
+    candidate_blocks = []
+    for el in soup.select("[class*='prize'], [class*='lineup'], [id*='prize'], [id*='lineup'], section, li, article, div"):
+        imgs = el.find_all("img")
+        if not imgs or len(imgs) > 6:
+            continue
+        txt = " ".join(el.get_text(" ", strip=True).split())
+        if len(txt) > 220:
+            continue
+        if RANK_PATTERN.search(txt) or any(RANK_PATTERN.search((im.get("alt") or "")) for im in imgs):
+            candidate_blocks.append(el)
+
+    # 由最內層區塊優先處理
+    candidate_blocks.sort(key=lambda el: len(el.find_all("img")))
+
+    for blk in candidate_blocks:
+        blk_text = " ".join(blk.get_text(" ", strip=True).split())
+        blk_rank = normalize_rank_label(blk_text)
+
+        for img in blk.find_all("img"):
+            alt = " ".join((img.get("alt") or "").split())
+            full_src = extract_img_src(img, product_url)
+            if not full_src or full_src in seen_imgs or is_junk_image(full_src, alt):
+                continue
+
+            rank_label = normalize_rank_label(alt) or blk_rank
+            if not rank_label or rank_label in seen_ranks:
+                continue
+
+            seen_ranks.add(rank_label)
+            seen_imgs.add(full_src)
+            clean_name = alt if alt and not alt.lower().startswith(("img", "image", "賞品")) else (blk_text[:45] or f"{rank_label} 賞品")
+            prizes.append({
+                "rank": rank_label,
+                "short": rank_label,
+                "name": clean_name,
+                "image": full_src,
+            })
+
+    # 2. 若結構較扁平，退一步從全頁 img 的 alt 或父層文字找明確賞級
+    if not prizes:
+        for img in soup.select("img"):
+            alt = " ".join((img.get("alt") or "").split())
+            full_src = extract_img_src(img, product_url)
+            if not full_src or full_src in seen_imgs or is_junk_image(full_src, alt):
+                continue
+
+            parent_txt = ""
+            if img.parent:
+                parent_txt = " ".join(img.parent.get_text(" ", strip=True).split())[:80]
+
+            rank_label = normalize_rank_label(alt) or normalize_rank_label(parent_txt)
+            if not rank_label or rank_label in seen_ranks:
+                continue
+
+            seen_ranks.add(rank_label)
+            seen_imgs.add(full_src)
+            clean_name = alt if alt and not alt.lower().startswith(("img", "image", "賞品")) else f"{rank_label} 賞品"
+            prizes.append({
+                "rank": rank_label,
+                "short": rank_label,
+                "name": clean_name,
+                "image": full_src,
+            })
+
+    return prizes
 
 
 def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default_status: str = "released", fallback_ym=None):
@@ -199,56 +298,22 @@ def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default
     release_date, sort_date, year_month, status = parse_release_info(page_text, default_status, fallback_ym=fallback_ym)
     price_jpy = parse_price(page_text)
 
-    valid_imgs = []
-    seen_img = set()
-
+    hero_image = ""
     og_img = soup.select_one("meta[property='og:image']")
     if og_img and og_img.get("content"):
         og_url = urljoin(product_url, og_img["content"].strip())
         if not is_junk_image(og_url):
-            valid_imgs.append((og_url, ""))
-            seen_img.add(og_url)
+            hero_image = og_url
 
-    for img in soup.select("img"):
-        raw_src = (
-            img.get("data-src")
-            or img.get("data-lazy-src")
-            or img.get("data-original")
-            or img.get("src")
-            or ""
-        ).strip()
-        alt = " ".join((img.get("alt") or "").split())
-        if is_junk_image(raw_src, alt):
-            continue
+    if not hero_image:
+        for img in soup.select("img"):
+            alt = " ".join((img.get("alt") or "").split())
+            full_src = extract_img_src(img, product_url)
+            if full_src and not is_junk_image(full_src, alt):
+                hero_image = full_src
+                break
 
-        full_src = urljoin(product_url, raw_src)
-        if is_junk_image(full_src, alt) or full_src in seen_img:
-            continue
-
-        lower_full = full_src.lower()
-        if not any(k in lower_full for k in ["/products/", "/prize", "/item", "/goods", "/upload", "kuji"]):
-            continue
-
-        seen_img.add(full_src)
-        valid_imgs.append((full_src, alt))
-        if len(valid_imgs) >= 10:
-            break
-
-    hero_image = valid_imgs[0][0] if valid_imgs else ""
-    prize_imgs = valid_imgs[1:9] if len(valid_imgs) > 1 else []
-
-    ranks = ["A賞", "B賞", "C賞", "Last One"]
-    prizes = []
-    for idx, (img_url, alt) in enumerate(prize_imgs):
-        rank_label = ranks[idx] if idx < len(ranks) else f"{chr(65 + idx)}賞"
-        clean_alt = alt if alt and not alt.lower().startswith(("img", "image", "賞品")) else f"{rank_label} 賞品"
-        prizes.append({
-            "rank": rank_label,
-            "short": rank_label,
-            "name": clean_alt,
-            "image": img_url,
-        })
-
+    prizes = extract_prizes_from_soup(soup, product_url, hero_image)
     slug = re.sub(r"[^a-zA-Z0-9_-]", "", product_url.rstrip("/").split("/")[-1].split("?")[0]) or "item"
 
     return {
