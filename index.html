@@ -14,23 +14,18 @@
       canvas.height = 512;
       const ctx = canvas.getContext("2d");
 
-      // 白底安全畫布，避免透明底在不同桌面主題下變黑或裁切尖角
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, 512, 512);
 
-      // 菱形頂點座標（留出安全邊距）
       const top = { x: 256, y: 46 };
       const right = { x: 466, y: 256 };
       const bottom = { x: 256, y: 466 };
       const left = { x: 46, y: 256 };
 
-      // 橫向分割線高度（黑底與白底交界）
       const splitY = 278;
-      // 菱形左右邊在 splitY 的 x 座標
       const leftSplitX = left.x + ((splitY - left.y) / (bottom.y - left.y)) * (bottom.x - left.x);
       const rightSplitX = right.x - ((splitY - right.y) / (bottom.y - right.y)) * (right.x - bottom.x);
 
-      // 1. 菱形上半部（黑色區塊）
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(top.x, top.y);
@@ -43,7 +38,6 @@
       ctx.fill();
       ctx.restore();
 
-      // 2. 菱形下半部（白色底區）
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(leftSplitX, splitY);
@@ -54,7 +48,6 @@
       ctx.fill();
       ctx.restore();
 
-      // 3. 抽獎券掀開的淺灰背面與紅色內側
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(leftSplitX + 22, splitY + 12);
@@ -80,7 +73,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // 4. 菱形外框與橫線粗黑邊
       ctx.save();
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
@@ -102,7 +94,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // 5. 「一番賞」白字與「ICHIBANSHO」黑字
       ctx.save();
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -162,6 +153,7 @@
       --accent-hover: #1a2e4b;
       --emerald: #2f6f5e;
       --emerald-hover: #24584a;
+      --header-h: 58px;
     }
 
     * { box-sizing: border-box; }
@@ -179,8 +171,8 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(255, 253, 249, 0.94);
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -188,12 +180,13 @@
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 16px;
+      min-height: var(--header-h);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -218,12 +211,12 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .stats-text {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
@@ -231,9 +224,9 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -286,15 +279,25 @@
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 20px 16px 52px;
+      padding: 0 16px 52px;
+    }
+
+    .sticky-toolbar-wrap {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 20;
+      background: rgba(247, 244, 238, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 12px 0 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(229, 223, 211, 0.75);
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
     }
 
     .tabs {
@@ -309,9 +312,9 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -326,20 +329,20 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 7px 10px;
       border-radius: 9px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
     .select-input {
-      min-width: 145px;
+      min-width: 125px;
       cursor: pointer;
     }
 
     .search-input {
       flex: 1;
-      min-width: 220px;
+      min-width: 180px;
     }
 
     .select-input:focus,
@@ -359,6 +362,7 @@
       border-radius: 14px;
       padding: 18px 20px;
       box-shadow: 0 3px 10px rgba(74, 62, 44, 0.05);
+      scroll-margin-top: 165px;
     }
 
     .kuji-card.highlight {
@@ -594,8 +598,12 @@
     }
 
     @media (max-width: 768px) {
+      :root { --header-h: 92px; }
       .media-grid { grid-template-columns: 1fr; }
       .hero-box { max-height: 240px; }
+      .select-input { flex: 1 1 calc(50% - 4px); min-width: 0; }
+      .search-input { flex: 1 1 100%; }
+      .kuji-card { scroll-margin-top: 235px; }
     }
   </style>
 </head>
@@ -615,26 +623,28 @@
   </header>
 
   <main>
-    <div class="toolbar">
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-status="upcoming" type="button">即將上市</button>
-        <button class="tab-btn" data-status="released" type="button">已上市</button>
+    <div class="sticky-toolbar-wrap">
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-status="upcoming" type="button">即將上市</button>
+          <button class="tab-btn" data-status="released" type="button">已上市</button>
+        </div>
+
+        <select id="monthFilter" class="select-input" aria-label="選擇發售月份">
+          <option value="all">全部月份</option>
+        </select>
+
+        <select id="ipFilter" class="select-input" aria-label="選擇作品">
+          <option value="all">全部作品</option>
+        </select>
+
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="搜尋作品、一番賞名稱或介紹..."
+        />
       </div>
-
-      <select id="monthFilter" class="select-input" aria-label="選擇發售月份">
-        <option value="all">全部月份</option>
-      </select>
-
-      <select id="ipFilter" class="select-input" aria-label="選擇作品">
-        <option value="all">全部作品</option>
-      </select>
-
-      <input
-        id="searchInput"
-        class="search-input"
-        type="search"
-        placeholder="搜尋作品、一番賞名稱或介紹..."
-      />
     </div>
 
     <div id="cardList" class="card-list"></div>
