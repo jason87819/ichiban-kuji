@@ -153,7 +153,7 @@
       --accent-hover: #1a2e4b;
       --emerald: #2f6f5e;
       --emerald-hover: #24584a;
-      --header-h: 58px;
+      --header-h: 52px;
     }
 
     * { box-sizing: border-box; }
@@ -165,7 +165,7 @@
       background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
       background-size: 18px 18px;
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     header {
@@ -180,59 +180,67 @@
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 16px;
-      min-height: var(--header-h);
+      padding: 8px 12px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.02em;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+      min-width: 0;
+    }
+
+    .brand-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-badge {
       background: var(--primary);
       color: #fffdf9;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 5px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .stats-text {
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .btn {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.86rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -279,7 +287,7 @@
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 16px 52px;
+      padding: 0 12px 48px;
     }
 
     .sticky-toolbar-wrap {
@@ -288,23 +296,23 @@
       z-index: 20;
       background: rgba(247, 244, 238, 0.96);
       backdrop-filter: blur(8px);
-      padding: 12px 0 10px;
-      margin-bottom: 10px;
-      border-bottom: 1px solid rgba(229, 223, 211, 0.75);
+      padding: 8px 0 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(229, 223, 211, 0.8);
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .tabs {
       display: inline-flex;
       background: #ebe5d9;
-      padding: 3px;
-      border-radius: 10px;
+      padding: 2px;
+      border-radius: 8px;
       border: 1px solid var(--border);
     }
 
@@ -312,9 +320,9 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -329,20 +337,20 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 10px;
-      border-radius: 9px;
-      font-size: 0.88rem;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.84rem;
       outline: none;
     }
 
     .select-input {
-      min-width: 125px;
+      min-width: 115px;
       cursor: pointer;
     }
 
     .search-input {
       flex: 1;
-      min-width: 180px;
+      min-width: 160px;
     }
 
     .select-input:focus,
@@ -353,16 +361,16 @@
     .card-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .kuji-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 16px;
       box-shadow: 0 3px 10px rgba(74, 62, 44, 0.05);
-      scroll-margin-top: 165px;
+      scroll-margin-top: 150px;
     }
 
     .kuji-card.highlight {
@@ -372,14 +380,14 @@
 
     .card-title {
       margin: 0 0 6px;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .card-desc {
-      margin: 0 0 14px;
-      font-size: 0.92rem;
+      margin: 0 0 12px;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
@@ -388,7 +396,7 @@
       grid-template-columns: 1.15fr 1fr;
       gap: 14px;
       align-items: stretch;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .media-grid.no-prizes { grid-template-columns: 1fr; }
@@ -464,17 +472,17 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding-top: 10px;
       border-top: 1px solid #efeae0;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .footer-meta {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       color: var(--muted);
     }
 
@@ -482,8 +490,8 @@
       background: var(--chip-bg);
       color: var(--chip-text);
       font-weight: 600;
-      font-size: 0.78rem;
-      padding: 2px 8px;
+      font-size: 0.76rem;
+      padding: 2px 7px;
       border-radius: 6px;
     }
 
@@ -501,11 +509,11 @@
       text-align: right;
       font-weight: 700;
       color: var(--primary);
-      font-size: 1rem;
+      font-size: 0.96rem;
     }
 
     .price-twd {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
       font-weight: 500;
     }
@@ -598,26 +606,32 @@
     }
 
     @media (max-width: 768px) {
-      :root { --header-h: 92px; }
-      .media-grid { grid-template-columns: 1fr; }
-      .hero-box { max-height: 240px; }
-      .select-input { flex: 1 1 calc(50% - 4px); min-width: 0; }
-      .search-input { flex: 1 1 100%; }
-      .kuji-card { scroll-margin-top: 235px; }
+      .header-inner { padding: 6px 10px; gap: 6px; }
+      .brand { font-size: 0.9rem; gap: 5px; }
+      .brand-title { max-width: 112px; }
+      .stats-text { display: none; }
+      .btn { padding: 5px 8px; font-size: 0.78rem; }
+      .media-grid { grid-template-columns: 1fr; gap: 10px; }
+      .hero-box { min-height: 190px; max-height: 230px; }
+      .sticky-toolbar-wrap { padding: 6px 0 6px; }
+      .tab-btn { padding: 4px 8px; font-size: 0.78rem; }
+      .select-input { flex: 1 1 calc(50% - 3px); min-width: 0; padding: 5px 7px; font-size: 0.8rem; }
+      .search-input { flex: 1 1 100%; padding: 5px 8px; font-size: 0.82rem; }
+      .kuji-card { padding: 14px; scroll-margin-top: 175px; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header id="mainHeader">
     <div class="header-inner">
       <div class="brand">
         <span class="brand-badge">1KUJI</span>
-        <span>一番賞日本情報雷達</span>
+        <span class="brand-title">一番賞情報雷達</span>
       </div>
       <div class="header-right">
         <span id="statsLabel" class="stats-text">載入中...</span>
         <button id="openVisionBtn" class="btn btn-accent" type="button">拍照辨識</button>
-        <button id="openKeyBtn" class="btn" type="button">設定 Gemini Key</button>
+        <button id="openKeyBtn" class="btn" type="button">Key</button>
       </div>
     </div>
   </header>
@@ -714,6 +728,16 @@
     let capturedMimeType = "image/jpeg";
     let highlightedId = "";
 
+    function syncStickyHeaderHeight() {
+      const headerEl = document.getElementById("mainHeader");
+      if (!headerEl) return;
+      const h = Math.ceil(headerEl.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--header-h", `${h}px`);
+    }
+
+    window.addEventListener("resize", syncStickyHeaderHeight);
+    document.addEventListener("DOMContentLoaded", syncStickyHeaderHeight);
+
     function getItemYearMonth(item) {
       if (item.year_month && /^\d{4}-\d{2}$/.test(item.year_month)) return item.year_month;
       if (item.sort_date && /^\d{4}-\d{2}/.test(item.sort_date)) return item.sort_date.slice(0, 7);
@@ -726,7 +750,8 @@
       const upCount = allItems.filter(x => x.status === "upcoming").length;
       const relCount = allItems.filter(x => x.status === "released").length;
       document.getElementById("statsLabel").textContent =
-        `共 ${allItems.length} 套（即將 ${upCount} / 已上市 ${relCount}）`;
+        `${allItems.length}套（預${upCount}/上${relCount}）`;
+      syncStickyHeaderHeight();
     }
 
     function populateFilters() {
@@ -751,6 +776,7 @@
       ).join("");
 
       if ([...ipSelect.options].some(opt => opt.value === prevIp)) ipSelect.value = prevIp;
+      syncStickyHeaderHeight();
     }
 
     function escapeHtml(str) {
@@ -975,7 +1001,7 @@
       if (!apiKey) {
         resultBox.innerHTML = `
           <div class="result-title">尚未設定 Gemini API Key</div>
-          <div class="result-sub">請先點右上角「設定 Gemini Key」填入你的金鑰再按「開始辨識」。</div>
+          <div class="result-sub">請先點右上角「Key」填入你的金鑰再按「開始辨識」。</div>
         `;
         return;
       }
