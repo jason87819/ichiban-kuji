@@ -12,16 +12,13 @@
       --muted: #6b7280;
       --border: #e5e7eb;
       --primary: #e11d48;
-      --primary-soft: #ffe4e6;
       --chip-bg: #eef2ff;
       --chip-text: #3730a3;
       --slot-bg: #eef2f6;
       --accent: #2563eb;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -35,7 +32,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -66,7 +63,6 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 6px;
-      letter-spacing: 0.5px;
     }
 
     .header-right {
@@ -85,17 +81,14 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .btn:hover {
-      background: #f9fafb;
-    }
+    .btn:hover { background: #f9fafb; }
 
     .btn-primary {
       background: var(--primary);
@@ -103,9 +96,7 @@
       color: #fff;
     }
 
-    .btn-primary:hover {
-      background: #be123c;
-    }
+    .btn-primary:hover { background: #be123c; }
 
     .btn-accent {
       background: var(--accent);
@@ -113,9 +104,7 @@
       color: #fff;
     }
 
-    .btn-accent:hover {
-      background: #1d4ed8;
-    }
+    .btn-accent:hover { background: #1d4ed8; }
 
     main {
       max-width: 1120px;
@@ -192,7 +181,6 @@
       border-radius: 14px;
       padding: 18px 20px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .kuji-card.highlight {
@@ -221,9 +209,7 @@
       margin-bottom: 14px;
     }
 
-    .media-grid.no-prizes {
-      grid-template-columns: 1fr;
-    }
+    .media-grid.no-prizes { grid-template-columns: 1fr; }
 
     .hero-box {
       background: var(--slot-bg);
@@ -234,7 +220,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
     .hero-box img {
@@ -324,10 +309,6 @@
       font-weight: 600;
     }
 
-    .official-link:hover {
-      text-decoration: underline;
-    }
-
     .price-box {
       text-align: right;
       font-weight: 700;
@@ -359,16 +340,13 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
     }
 
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.45);
-    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
 
     .dialog-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
       margin-top: 14px;
-      flex-wrap: wrap;
     }
 
     .photo-preview-box {
@@ -410,13 +388,16 @@
       margin-bottom: 8px;
     }
 
+    .sr-file-input {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      opacity: 0;
+    }
+
     @media (max-width: 768px) {
-      .media-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-box {
-        max-height: 240px;
-      }
+      .media-grid { grid-template-columns: 1fr; }
+      .hero-box { max-height: 240px; }
     }
   </style>
 </head>
@@ -461,24 +442,21 @@
     <div id="cardList" class="card-list"></div>
   </main>
 
-  <!-- 拍照辨識 Dialog -->
+  <input
+    id="photoInput"
+    class="sr-file-input"
+    type="file"
+    accept="image/jpeg,image/png,image/webp,image/*"
+  />
+
   <dialog id="visionDialog">
     <h3 style="margin: 0 0 6px;">拍照辨識一番賞</h3>
     <p style="margin: 0 0 12px; font-size: 0.88rem; color: #6b7280;">
-      拍攝或選擇一番賞海報、賞品、公仔或包裝照片，自動辨識套組與賞項資訊。
+      可直接拍照或選照片；送出 AI 辨識前若尚未設定 Key，系統會提醒你先設定。
     </p>
 
     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <label class="btn btn-primary" style="display: inline-flex; align-items: center;">
-        拍照 / 選照片
-        <input
-          id="photoInput"
-          type="file"
-          accept="image/*"
-          capture="environment"
-          style="display: none;"
-        />
-      </label>
+      <button id="pickPhotoBtn" class="btn btn-primary" type="button">拍照 / 選照片</button>
       <button id="runVisionBtn" class="btn btn-accent" type="button" disabled>開始辨識</button>
     </div>
 
@@ -493,7 +471,6 @@
     </div>
   </dialog>
 
-  <!-- 設定 Gemini Key Dialog -->
   <dialog id="keyDialog">
     <h3 style="margin: 0 0 8px;">設定 Gemini API Key</h3>
     <p style="margin: 0 0 10px; font-size: 0.88rem; color: #6b7280;">
@@ -521,16 +498,10 @@
     let highlightedId = "";
 
     function getItemYearMonth(item) {
-      if (item.year_month && /^\d{4}-\d{2}$/.test(item.year_month)) {
-        return item.year_month;
-      }
-      if (item.sort_date && /^\d{4}-\d{2}/.test(item.sort_date)) {
-        return item.sort_date.slice(0, 7);
-      }
+      if (item.year_month && /^\d{4}-\d{2}$/.test(item.year_month)) return item.year_month;
+      if (item.sort_date && /^\d{4}-\d{2}/.test(item.sort_date)) return item.sort_date.slice(0, 7);
       const m = (item.release_date || "").match(/(202\d)年(\d{1,2})月/);
-      if (m) {
-        return `${m[1]}-${String(Number(m[2])).padStart(2, "0")}`;
-      }
+      if (m) return `${m[1]}-${String(Number(m[2])).padStart(2, "0")}`;
       return "";
     }
 
@@ -544,7 +515,6 @@
     function populateFilters() {
       const monthSelect = document.getElementById("monthFilter");
       const prevMonth = monthSelect.value || "all";
-
       const statusScoped = allItems.filter(x => x.status === currentStatus);
       const monthSource = statusScoped.length ? statusScoped : allItems;
       const months = [...new Set(monthSource.map(getItemYearMonth).filter(Boolean))].sort().reverse();
@@ -554,11 +524,7 @@
         return `<option value="${ym}">${y}年${Number(m)}月</option>`;
       }).join("");
 
-      if ([...monthSelect.options].some(opt => opt.value === prevMonth)) {
-        monthSelect.value = prevMonth;
-      } else {
-        monthSelect.value = "all";
-      }
+      monthSelect.value = [...monthSelect.options].some(opt => opt.value === prevMonth) ? prevMonth : "all";
 
       const ipSelect = document.getElementById("ipFilter");
       const prevIp = ipSelect.value || "all";
@@ -567,9 +533,7 @@
         `<option value="${escapeHtml(ip)}">${escapeHtml(ip)}</option>`
       ).join("");
 
-      if ([...ipSelect.options].some(opt => opt.value === prevIp)) {
-        ipSelect.value = prevIp;
-      }
+      if ([...ipSelect.options].some(opt => opt.value === prevIp)) ipSelect.value = prevIp;
     }
 
     function escapeHtml(str) {
@@ -581,11 +545,8 @@
     }
 
     function renderPrizes(prizes) {
-      if (!Array.isArray(prizes) || prizes.length === 0) {
-        return "";
-      }
-      const topFour = prizes.slice(0, 4);
-      const tiles = topFour.map((p, idx) => {
+      if (!Array.isArray(prizes) || prizes.length === 0) return "";
+      const tiles = prizes.slice(0, 4).map((p, idx) => {
         const label = p.short || p.rank || `賞品 ${idx + 1}`;
         const imgHtml = p.image
           ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name || label)}" loading="lazy" onerror="this.parentElement.style.display='none'" />`
@@ -597,7 +558,6 @@
           </div>
         `;
       }).join("");
-
       return `<div class="prizes-grid">${tiles}</div>`;
     }
 
@@ -611,15 +571,8 @@
         if (item.status !== currentStatus) return false;
         if (monthVal !== "all" && getItemYearMonth(item) !== monthVal) return false;
         if (ipVal !== "all" && item.ip !== ipVal) return false;
-
         if (keyword) {
-          const haystack = [
-            item.title_jp,
-            item.title_zh,
-            item.description,
-            item.ip,
-            item.release_date,
-          ].join(" ").toLowerCase();
+          const haystack = [item.title_jp, item.title_zh, item.description, item.ip, item.release_date].join(" ").toLowerCase();
           if (!haystack.includes(keyword)) return false;
         }
         return true;
@@ -683,7 +636,6 @@
       renderCards();
     }
 
-    // 圖片壓縮轉 Base64
     function fileToCompressedBase64(file, maxWidth = 1024, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -701,8 +653,7 @@
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, width, height);
             const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            const base64 = dataUrl.split(",")[1] || "";
-            resolve({ dataUrl, base64, mimeType: "image/jpeg" });
+            resolve({ dataUrl, base64: dataUrl.split(",")[1] || "", mimeType: "image/jpeg" });
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -718,10 +669,8 @@
         .replace(/一番くじ\s*/g, "")
         .replace(/[（(].*?[）)]|【.*?】|「|」|『|』|\s+/g, "")
         .toLowerCase();
-
       const target = norm(guessedTitle);
       if (!target) return null;
-
       return allItems.find(item => {
         const cand = norm(item.title_jp || item.title_zh || "");
         return cand && (cand.includes(target) || target.includes(cand));
@@ -762,7 +711,7 @@
       if (!apiKey) {
         resultBox.innerHTML = `
           <div class="result-title">尚未設定 Gemini API Key</div>
-          <div class="result-sub">請先點右上角「設定 Gemini Key」填入你的金鑰再進行辨識。</div>
+          <div class="result-sub">請先點右上角「設定 Gemini Key」填入你的金鑰再按「開始辨識」。</div>
         `;
         return;
       }
@@ -803,21 +752,14 @@ ${catalogSample}
             contents: [{
               parts: [
                 { text: prompt },
-                {
-                  inlineData: {
-                    mimeType: capturedMimeType,
-                    data: capturedBase64
-                  }
-                }
+                { inlineData: { mimeType: capturedMimeType, data: capturedBase64 } }
               ]
             }]
           })
         });
 
         const json = await resp.json();
-        if (!resp.ok) {
-          throw new Error(json.error?.message || `API 錯誤 (${resp.status})`);
-        }
+        if (!resp.ok) throw new Error(json.error?.message || `API 錯誤 (${resp.status})`);
 
         const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "";
         const cleanedJson = rawText.replace(/```json|```/gi, "").trim();
@@ -825,12 +767,7 @@ ${catalogSample}
         try {
           parsed = JSON.parse(cleanedJson);
         } catch (_) {
-          parsed = {
-            matched_id: "",
-            set_name: cleanedJson.slice(0, 80),
-            prize_guess: "",
-            reason: rawText
-          };
+          parsed = { matched_id: "", set_name: cleanedJson.slice(0, 80), prize_guess: "", reason: rawText };
         }
 
         const matchedItem =
@@ -851,9 +788,7 @@ ${catalogSample}
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
             ${matchedItem
               ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('${escapeHtml(jumpId)}', '')">定位到這套一番賞</button>`
-              : (jumpQuery
-                ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('', '${escapeHtml(jumpQuery)}')">用名稱搜尋清單</button>`
-                : "")
+              : (jumpQuery ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('', '${escapeHtml(jumpQuery)}')">用名稱搜尋清單</button>` : "")
             }
           </div>
         `;
@@ -868,7 +803,6 @@ ${catalogSample}
       }
     }
 
-    // 狀態頁籤與篩選事件
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -880,30 +814,21 @@ ${catalogSample}
       });
     });
 
-    document.getElementById("monthFilter").addEventListener("change", () => {
-      highlightedId = "";
-      renderCards();
-    });
-    document.getElementById("ipFilter").addEventListener("change", () => {
-      highlightedId = "";
-      renderCards();
-    });
-    document.getElementById("searchInput").addEventListener("input", () => {
-      highlightedId = "";
-      renderCards();
-    });
+    document.getElementById("monthFilter").addEventListener("change", () => { highlightedId = ""; renderCards(); });
+    document.getElementById("ipFilter").addEventListener("change", () => { highlightedId = ""; renderCards(); });
+    document.getElementById("searchInput").addEventListener("input", () => { highlightedId = ""; renderCards(); });
 
-    // 拍照辨識 Dialog 控制
     const visionDialog = document.getElementById("visionDialog");
     const photoInput = document.getElementById("photoInput");
+    const pickPhotoBtn = document.getElementById("pickPhotoBtn");
     const runVisionBtn = document.getElementById("runVisionBtn");
 
-    document.getElementById("openVisionBtn").addEventListener("click", () => {
-      visionDialog.showModal();
-    });
+    document.getElementById("openVisionBtn").addEventListener("click", () => visionDialog.showModal());
+    document.getElementById("closeVisionBtn").addEventListener("click", () => visionDialog.close());
 
-    document.getElementById("closeVisionBtn").addEventListener("click", () => {
-      visionDialog.close();
+    pickPhotoBtn.addEventListener("click", () => {
+      photoInput.value = "";
+      photoInput.click();
     });
 
     photoInput.addEventListener("change", async e => {
@@ -913,18 +838,17 @@ ${catalogSample}
         const compressed = await fileToCompressedBase64(file);
         capturedBase64 = compressed.base64;
         capturedMimeType = compressed.mimeType;
-        document.getElementById("photoPreviewBox").innerHTML =
-          `<img src="${compressed.dataUrl}" alt="預覽照片" />`;
+        document.getElementById("photoPreviewBox").innerHTML = `<img src="${compressed.dataUrl}" alt="預覽照片" />`;
         document.getElementById("visionResultBox").style.display = "none";
         runVisionBtn.disabled = false;
       } catch (err) {
         console.error("讀取照片失敗：", err);
+        document.getElementById("photoPreviewBox").innerHTML = `<span class="placeholder-box">無法讀取這張照片，請換一張試試</span>`;
       }
     });
 
     runVisionBtn.addEventListener("click", recognizeKujiPhoto);
 
-    // Gemini Key Dialog 控制
     const keyDialog = document.getElementById("keyDialog");
     const keyInput = document.getElementById("geminiKeyInput");
     document.getElementById("openKeyBtn").addEventListener("click", () => {
