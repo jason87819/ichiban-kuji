@@ -797,22 +797,28 @@
     }
 
     function getPrizeRankScore(prize) {
-      const raw = `${prize?.short || ""} ${prize?.rank || ""} ${prize?.name || ""}`.trim().toUpperCase();
-      if (/LAST|ラスト|最後|FINAL/.test(raw)) return 9000;
+      const rankText = String(prize?.short || prize?.rank || "").trim().toUpperCase();
+      const nameText = String(prize?.name || "").trim().toUpperCase();
+      const combined = `${rankText} ${nameText}`;
 
-      const letterMatch =
-        raw.match(/(?:^|[\s【\[(])([A-Z])\s*(?:賞|-|\b)/) ||
-        raw.match(/^([A-Z])賞?$/);
-      if (letterMatch) {
-        const code = letterMatch[1].charCodeAt(0) - 65;
+      if (/LAST\s*ONE|ラストワン|最後賞|FINAL/.test(combined)) return 9000;
+
+      // 優先從 rank / short 擷取「A賞」「A」等賞級
+      const rankMatch =
+        rankText.match(/^([A-Z])\s*賞?$/) ||
+        rankText.match(/(?:^|[\s【\[(])([A-Z])\s*(?:賞|-|\b)/) ||
+        nameText.match(/^(?:[【\[]?([A-Z])\s*賞)/);
+
+      if (rankMatch) {
+        const code = rankMatch[1].charCodeAt(0) - 65;
         if (code >= 0 && code < 26) {
-          const subMatch = raw.match(/(?:-|_)?(\d+)/);
+          const subMatch = combined.match(/(?:-|_)?(\d+)/);
           const subNum = subMatch ? Number(subMatch[1]) : 0;
           return code * 100 + subNum;
         }
       }
 
-      const numMatch = raw.match(/(\d+)/);
+      const numMatch = combined.match(/(\d+)/);
       if (numMatch) return 1000 + Number(numMatch[1]);
       return 5000;
     }
@@ -820,13 +826,14 @@
     function sortPrizesFromA(prizes) {
       if (!Array.isArray(prizes) || prizes.length === 0) return [];
       const seenImages = new Set();
+
       const deduped = prizes.filter(p => {
-        if (!p || (!p.image && !p.short && !p.rank && !p.name)) return false;
-        const imgKey = String(p.image || "").trim();
-        if (imgKey) {
-          if (seenImages.has(imgKey)) return false;
-          seenImages.add(imgKey);
-        }
+        if (!p || !p.image) return false;
+        const imgUrl = String(p.image).trim();
+        if (!imgUrl.startsWith("http://") && !imgUrl.startsWith("https://")) return false;
+        if (/\/copyright\//i.test(imgUrl)) return false;
+        if (seenImages.has(imgUrl)) return false;
+        seenImages.add(imgUrl);
         return true;
       });
 
@@ -841,13 +848,15 @@
       if (ordered.length === 0) return "";
       const tiles = ordered.slice(0, 4).map((p, idx) => {
         const label = p.short || p.rank || `賞品 ${idx + 1}`;
-        const imgHtml = p.image
-          ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name || label)}" loading="lazy" onerror="this.parentElement.style.display='none'" />`
-          : `<span class="placeholder-box">${escapeHtml(label)}</span>`;
         return `
           <div class="prize-tile" title="${escapeHtml(p.name || label)}">
             <span class="prize-badge">${escapeHtml(label)}</span>
-            ${imgHtml}
+            <img
+              src="${escapeHtml(p.image)}"
+              alt="${escapeHtml(p.name || label)}"
+              loading="lazy"
+              onerror="this.closest('.prize-tile').remove(); const grid = this.closest('.prizes-grid'); if (grid && !grid.querySelector('.prize-tile')) grid.remove();"
+            />
           </div>
         `;
       }).join("");
