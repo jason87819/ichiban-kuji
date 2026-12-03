@@ -87,6 +87,10 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn:hover:not(:disabled) { background: #f9fafb; }
@@ -395,7 +399,18 @@
 
     .result-sub {
       color: #4b5563;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    .out-of-range-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
     }
 
     .sr-file-input {
@@ -452,7 +467,6 @@
     <div id="cardList" class="card-list"></div>
   </main>
 
-  <!-- 獨立的拍照與選照片輸入框 -->
   <input
     id="cameraInput"
     class="sr-file-input"
@@ -470,7 +484,7 @@
   <dialog id="visionDialog">
     <h3 style="margin: 0 0 6px;">拍照辨識一番賞</h3>
     <p style="margin: 0 0 12px; font-size: 0.88rem; color: #6b7280;">
-      可分開點選「拍照」開啟相機或「選照片」挑選圖檔；送出前需先設定 Gemini Key。
+      可分開點選「拍照」開啟相機或「選照片」挑選圖檔；即使不在近 6 個月清單內，也會嘗試提供套組資訊與官網查詢連結。
     </p>
 
     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -731,6 +745,8 @@
           if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
         }, 80);
       } else if (fallbackQuery) {
+        document.getElementById("monthFilter").value = "all";
+        document.getElementById("ipFilter").value = "all";
         document.getElementById("searchInput").value = fallbackQuery;
         highlightedId = "";
         renderCards();
@@ -789,12 +805,12 @@
       resultBox.innerHTML = `<div class="result-sub">正在分析照片內容並比對一番賞資料庫...</div>`;
 
       const catalogSample = allItems
-        .slice(0, 100)
+        .slice(0, 120)
         .map(x => `- [${x.id}] ${x.title_jp || x.title_zh} (${x.release_date || ""})`)
         .join("\n");
 
       const prompt = `
-你是一番賞（一番くじ）辨識助手。請仔細觀察照片中的角色、外盒字樣（例如 MASTERLISE、A賞、Last One、一番くじ等）、商品款式或背景資訊，辨識一番賞系列名稱與可能的賞項，並從下方現有清單中找出最接近的套組（若不在清單中也可給出辨識出的日文一番賞名稱）。
+你是一番賞（一番くじ）辨識助手。請根據照片辨識一番賞系列名稱、可能的賞項或角色／商品特徵，並從下方現有清單中找出最接近的套組；即使不在下方清單中（例如較早發售或超出近6個月範圍），也請根據你的知識提供該套一番賞的發售年份/日期、參考價格與重點賞項資訊。
 
 現有清單參考：
 ${catalogSample}
@@ -802,8 +818,11 @@ ${catalogSample}
 請只以純 JSON 格式回覆（不要加 markdown 程式碼框），欄位如下：
 {
   "matched_id": "最接近的清單 id 或空字串",
-  "set_name": "辨識出的一番賞名稱",
-  "prize_guess": "推測的賞項或商品特徵（例如：A賞 公仔、Last One、毛巾等）",
+  "set_name": "辨識出的一番賞完整日文名稱",
+  "prize_guess": "推測的賞項或商品特徵",
+  "release_info": "推測或已知的發售時間（例如：2025年或更早 / 2026年06月）",
+  "price_info": "推測或已知的單抽價格（例如：約 750〜850 円）",
+  "highlights": "該套一番賞的主要賞項或特色簡述（繁體中文）",
   "reason": "簡短說明辨識依據（繁體中文）"
 }
       `.trim();
@@ -828,16 +847,29 @@ ${catalogSample}
 
         const jumpId = matchedItem ? matchedItem.id : "";
         const jumpQuery = (parsed.set_name || "").replace(/一番くじ\s*/g, "").trim();
+        const searchKeyword = encodeURIComponent(parsed.set_name || "一番くじ");
+        const kujiSearchUrl = `https://1kuji.com/products?search=${searchKeyword}`;
+
+        const extraInfoHtml = !matchedItem ? `
+          <div class="out-of-range-badge">不在目前抓取的近幾個月清單內（AI 補充資訊）</div>
+          ${parsed.release_info ? `<div class="result-sub">發售資訊：${escapeHtml(parsed.release_info)}</div>` : ""}
+          ${parsed.price_info ? `<div class="result-sub">單抽價格：${escapeHtml(parsed.price_info)}</div>` : ""}
+          ${parsed.highlights ? `<div class="result-sub">賞項重點：${escapeHtml(parsed.highlights)}</div>` : ""}
+        ` : "";
 
         resultBox.innerHTML = `
           <div class="result-title">辨識結果：${escapeHtml(displayTitle)}</div>
           ${parsed.prize_guess ? `<div class="result-sub">賞項／特徵：${escapeHtml(parsed.prize_guess)}</div>` : ""}
-          ${parsed.reason ? `<div class="result-sub">${escapeHtml(parsed.reason)}</div>` : ""}
+          ${extraInfoHtml}
+          ${parsed.reason ? `<div class="result-sub">辨識依據：${escapeHtml(parsed.reason)}</div>` : ""}
           <div class="result-sub" style="font-size: 0.78rem; color: #6b7280;">使用模型：${escapeHtml(modelName)}</div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
             ${matchedItem
               ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('${escapeHtml(jumpId)}', '')">定位到這套一番賞</button>`
-              : (jumpQuery ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('', '${escapeHtml(jumpQuery)}')">用名稱搜尋清單</button>` : "")
+              : `
+                ${jumpQuery ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('', '${escapeHtml(jumpQuery)}')">搜尋本地清單</button>` : ""}
+                <a class="btn btn-accent" href="${escapeHtml(kujiSearchUrl)}" target="_blank" rel="noopener noreferrer">到 1kuji 官網搜尋</a>
+              `
             }
           </div>
         `;
