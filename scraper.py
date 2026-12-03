@@ -137,16 +137,39 @@ def parse_release_info(text: str, default_status: str, fallback_ym=None):
     return "官網公告", today_str, current_ym, default_status
 
 
+def shift_ym(base_year: int, base_month: int, offset: int):
+    total_months = (base_year * 12 + (base_month - 1)) + offset
+    return total_months // 12, (total_months % 12) + 1
+
+
 def build_month_targets():
-    """往前抓 6 個月（-6 ~ -1）、當月（0）、往後抓 3 個月（+1 ~ +3）"""
+    """
+    優先順序：
+    1. 最近已上市月份：當月（12月已開賣）、11月、10月、9月、8月、7月
+    2. 往前 6 個月內剩餘月份（例如 6月）
+    3. 未來月份（+1 ~ +3 個月）
+    """
     today = date.today()
     targets = []
-    for offset in range(-6, 4):
-        total_months = (today.year * 12 + (today.month - 1)) + offset
-        y = total_months // 12
-        m = (total_months % 12) + 1
-        default_status = "released" if offset <= 0 else "upcoming"
-        targets.append((y, m, default_status))
+    seen_ym = set()
+
+    # 優先抓取：當月及最近 5 個月（以 2026/12 為例即 12, 11, 10, 9, 8, 7 月）
+    priority_offsets = [0, -1, -2, -3, -4, -5]
+    for offset in priority_offsets:
+        y, m = shift_ym(today.year, today.month, offset)
+        if (y, m) not in seen_ym:
+            seen_ym.add((y, m))
+            targets.append((y, m, "released"))
+
+    # 補齊往前 6 個月（-6）與往後 3 個月（+1 ~ +3）
+    remaining_offsets = [-6, 1, 2, 3]
+    for offset in remaining_offsets:
+        y, m = shift_ym(today.year, today.month, offset)
+        if (y, m) not in seen_ym:
+            seen_ym.add((y, m))
+            default_status = "released" if offset <= 0 else "upcoming"
+            targets.append((y, m, default_status))
+
     return targets
 
 
@@ -246,7 +269,7 @@ def fetch_1kuji_product_page(product_url: str, fallback_title: str = "", default
     }
 
 
-def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, seen_titles: list, fallback_ym=None, max_items: int = 20):
+def scrape_1kuji_list(list_url: str, default_status: str, seen_urls: set, seen_titles: list, fallback_ym=None, max_items: int = 25):
     items = []
     try:
         res = requests.get(list_url, headers=HEADERS, timeout=15)
@@ -291,7 +314,7 @@ if __name__ == "__main__":
     seen_urls = set()
     seen_titles = []
     all_items = []
-    max_total_items = 120
+    max_total_items = 200
 
     for url in MANUAL_RELEASED_URLS:
         clean_u = url.split("?")[0].rstrip("/")
@@ -317,7 +340,7 @@ if __name__ == "__main__":
             seen_urls=seen_urls,
             seen_titles=seen_titles,
             fallback_ym=(y, m),
-            max_items=min(20, remain),
+            max_items=min(25, remain),
         )
         all_items.extend(fetched)
         time.sleep(0.25)
