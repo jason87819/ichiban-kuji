@@ -324,6 +324,53 @@
     ]
   },
   {
+    "id": "1kuji-toloveru_d-2",
+    "title_jp": "一番くじ To LOVEる-とらぶる-ダークネス（再販売）",
+    "title_zh": "一番くじ To LOVEる-とらぶる-ダークネス（再販売）",
+    "description": "一番くじ To LOVEる-とらぶる-ダークネス（再販売）（發售：2026年12月08日｜980円／抽）",
+    "ip": "其他",
+    "status": "upcoming",
+    "release_date": "2026年12月08日",
+    "sort_date": "2026-12-08",
+    "year_month": "2026-12",
+    "price_jpy": 980,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/toloveru_d-2",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3941/59c299dd-5d88-4a7c-abcd-9604e069a8a3.webp",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 マルチクロス ■全1種 ■サイズ：約170cm 矢吹健太朗先生描きおろし！金色の闇が",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107733/0f844a04-c0e8-4940-ada8-874963f09240.webp"
+      },
+      {
+        "rank": "D賞",
+        "short": "D賞",
+        "name": "D賞 デスクマット ■全2種（選べる） ■サイズ：約60cm 美麗なイラストを机に敷いて使",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107736/a8f62c64-a4cb-414a-ba8a-598890ce3e2d.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 金色の闇 フィギュア ■全1種 ■サイズ：約17cm 一番くじオリジナル衣装がDyn",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107734/c78a31c8-f3e3-4efd-a9ba-75447f5a4b74.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 ビッグアクリルスタンド ■全4種（選べる） ■サイズ：約17.5～20cm 矢吹健太",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107735/5a730892-39fa-4108-888c-99ef45a1cde3.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 モモ・ベリア・デビルーク フィギュア ■サイズ：約24cm 一番くじオリジナ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107740/6cd7e48d-b839-4a21-8245-3c6e247bc1fc.webp"
+      }
+    ]
+  },
+  {
     "id": "1kuji-aikatsu8",
     "title_jp": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
     "title_zh": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
@@ -1377,53 +1424,6 @@
         "short": "E賞",
         "name": "E賞 ネフェルピトー MASTERLISE ■全1種 ■サイズ：約24cm 「HUNTER",
         "image": "https://assets.1kuji.com/uploads/product_item/image/106881/e8f605e5-4047-423f-945f-6409f0ad7850.webp"
-      }
-    ]
-  },
-  {
-    "id": "1kuji-toloveru_d",
-    "title_jp": "一番くじ To LOVEる-とらぶる-ダークネス",
-    "title_zh": "一番くじ To LOVEる-とらぶる-ダークネス",
-    "description": "一番くじ To LOVEる-とらぶる-ダークネス（發售：2026年11月18日｜980円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年11月18日",
-    "sort_date": "2026-11-18",
-    "year_month": "2026-11",
-    "price_jpy": 980,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/toloveru_d",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3693/65ce3966-9412-405d-bc7f-48db2a27b290.webp",
-    "prizes": [
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 マルチクロス ■全1種 ■サイズ：約170cm 矢吹健太朗先生描きおろし！金色の闇が",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107471/3d2613d4-20de-4c7e-b349-6ec7ae2bae95.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "モモ・ベリア・デビルーク フィギュア 一番くじオリジナル衣装がDynagrandeとして立",
-        "image": "https://assets.1kuji.com/uploads/campaign/image/11676/1e086b7c-7ebd-4cd5-9c36-cd2d606b6065.webp"
-      },
-      {
-        "rank": "D賞",
-        "short": "D賞",
-        "name": "D賞 デスクマット ■全2種（選べる） ■サイズ：約60cm 美麗なイラストを机に敷いて使",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107562/4506471a-b3a2-4c44-8dfd-a7abcdb29473.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 金色の闇 フィギュア ■全1種 ■サイズ：約17cm 一番くじオリジナル衣装がDyn",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106803/0eb108ac-ab04-48b3-8df2-9f4c1566a63d.webp"
-      },
-      {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 ビッグアクリルスタンド ■全4種（選べる） ■サイズ：約17.5～20cm 矢吹健太",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107549/c1109955-ea6d-4b9a-8a47-54f4b21f053d.webp"
       }
     ]
   },
