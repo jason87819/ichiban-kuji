@@ -5,21 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#c83e37" />
   <title>1KUJI 一番賞日本情報雷達</title>
-  <link
-    id="faviconLink"
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23c83e37'/%3E%3Crect x='10' y='10' width='108' height='108' rx='20' fill='none' stroke='%23fffdf9' stroke-opacity='0.35' stroke-width='3'/%3E%3Ctext x='64' y='56' text-anchor='middle' fill='%23fffdf9' font-family='sans-serif' font-size='30' font-weight='900' letter-spacing='2'%3E1KUJI%3C/text%3E%3Cline x1='28' y1='68' x2='100' y2='68' stroke='%23fffdf9' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='64' y='96' text-anchor='middle' fill='%23fffdf9' font-family='sans-serif' font-size='22' font-weight='700'%3E一番賞%3C/text%3E%3C/svg%3E"
-  />
-  <link
-    id="appleIconLink"
-    rel="apple-touch-icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23c83e37'/%3E%3Crect x='10' y='10' width='108' height='108' rx='20' fill='none' stroke='%23fffdf9' stroke-opacity='0.35' stroke-width='3'/%3E%3Ctext x='64' y='56' text-anchor='middle' fill='%23fffdf9' font-family='sans-serif' font-size='30' font-weight='900' letter-spacing='2'%3E1KUJI%3C/text%3E%3Cline x1='28' y1='68' x2='100' y2='68' stroke='%23fffdf9' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='64' y='96' text-anchor='middle' fill='%23fffdf9' font-family='sans-serif' font-size='22' font-weight='700'%3E一番賞%3C/text%3E%3C/svg%3E"
-  />
+  <link id="faviconLink" rel="icon" type="image/png" />
+  <link id="appleIconLink" rel="apple-touch-icon" />
   <script>
-    (function setupAppIconManifest() {
-      const svgIcon = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23c83e37'/><rect x='36' y='36' width='440' height='440' rx='80' fill='none' stroke='%23fffdf9' stroke-opacity='0.35' stroke-width='10'/><text x='256' y='224' text-anchor='middle' fill='%23fffdf9' font-family='sans-serif' font-size='116' font-weight='900' letter-spacing='8'>1KUJI</text><line x1='104' y1='272' x2='408' y2='272' stroke='%23fffdf9' stroke-opacity='0.5' stroke-width='8'/><text x='256' y='384' text-anchor='middle' fill='%23fffdf9' font-family='sans-serif' font-size='88' font-weight='700'>一番賞</text></svg>`;
-      const iconDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+    (function setupPngAppIcons() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      // 日系朱紅底色
+      ctx.fillStyle = "#c83e37";
+      ctx.fillRect(0, 0, 512, 512);
+
+      // 內框線
+      ctx.strokeStyle = "rgba(255, 253, 249, 0.42)";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(34, 34, 444, 444);
+
+      // 1KUJI 字樣
+      ctx.fillStyle = "#fffdf9";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = "900 112px sans-serif";
+      ctx.fillText("1KUJI", 256, 205);
+
+      // 分隔線
+      ctx.strokeStyle = "rgba(255, 253, 249, 0.5)";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(104, 268);
+      ctx.lineTo(408, 268);
+      ctx.stroke();
+
+      // 一番賞字樣
+      ctx.font = "700 84px sans-serif";
+      ctx.fillText("一番賞", 256, 355);
+
+      const pngUrl = canvas.toDataURL("image/png");
+      const fav = document.getElementById("faviconLink");
+      const apple = document.getElementById("appleIconLink");
+      if (fav) fav.href = pngUrl;
+      if (apple) apple.href = pngUrl;
+
       const manifest = {
         name: "1KUJI 一番賞日本情報雷達",
         short_name: "一番賞雷達",
@@ -29,19 +57,18 @@
         theme_color: "#c83e37",
         icons: [
           {
-            src: iconDataUrl,
+            src: pngUrl,
             sizes: "512x512",
-            type: "image/svg+xml",
+            type: "image/png",
             purpose: "any"
           }
         ]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const manifestUrl = URL.createObjectURL(blob);
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = manifestUrl;
-      document.head.appendChild(link);
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(blob);
+      document.head.appendChild(manifestLink);
     })();
   </script>
   <style>
