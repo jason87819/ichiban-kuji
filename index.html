@@ -16,6 +16,7 @@
       --chip-bg: #eef2ff;
       --chip-text: #3730a3;
       --slot-bg: #eef2f6;
+      --accent: #2563eb;
     }
 
     * {
@@ -87,6 +88,7 @@
       padding: 6px 12px;
       border-radius: 8px;
       font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -99,11 +101,20 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
-      font-weight: 600;
     }
 
     .btn-primary:hover {
       background: #be123c;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #1d4ed8;
     }
 
     main {
@@ -181,6 +192,12 @@
       border-radius: 14px;
       padding: 18px 20px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kuji-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
     }
 
     .card-title {
@@ -335,15 +352,15 @@
 
     dialog {
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 20px;
-      max-width: 420px;
-      width: 92%;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+      max-width: 480px;
+      width: 94%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
     }
 
     dialog::backdrop {
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.45);
     }
 
     .dialog-actions {
@@ -351,6 +368,46 @@
       justify-content: flex-end;
       gap: 8px;
       margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .photo-preview-box {
+      margin-top: 12px;
+      background: var(--slot-bg);
+      border-radius: 10px;
+      min-height: 180px;
+      max-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-preview-box img {
+      max-width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .result-title {
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .result-sub {
+      color: #4b5563;
+      margin-bottom: 8px;
     }
 
     @media (max-width: 768px) {
@@ -372,6 +429,7 @@
       </div>
       <div class="header-right">
         <span id="statsLabel" class="stats-text">載入中...</span>
+        <button id="openVisionBtn" class="btn btn-accent" type="button">拍照辨識</button>
         <button id="openKeyBtn" class="btn" type="button">設定 Gemini Key</button>
       </div>
     </div>
@@ -403,6 +461,39 @@
     <div id="cardList" class="card-list"></div>
   </main>
 
+  <!-- 拍照辨識 Dialog -->
+  <dialog id="visionDialog">
+    <h3 style="margin: 0 0 6px;">拍照辨識一番賞</h3>
+    <p style="margin: 0 0 12px; font-size: 0.88rem; color: #6b7280;">
+      拍攝或選擇一番賞海報、賞品、公仔或包裝照片，自動辨識套組與賞項資訊。
+    </p>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <label class="btn btn-primary" style="display: inline-flex; align-items: center;">
+        拍照 / 選照片
+        <input
+          id="photoInput"
+          type="file"
+          accept="image/*"
+          capture="environment"
+          style="display: none;"
+        />
+      </label>
+      <button id="runVisionBtn" class="btn btn-accent" type="button" disabled>開始辨識</button>
+    </div>
+
+    <div id="photoPreviewBox" class="photo-preview-box">
+      <span class="placeholder-box">尚未選擇照片</span>
+    </div>
+
+    <div id="visionResultBox" class="result-box" style="display: none;"></div>
+
+    <div class="dialog-actions">
+      <button id="closeVisionBtn" class="btn" type="button">關閉</button>
+    </div>
+  </dialog>
+
+  <!-- 設定 Gemini Key Dialog -->
   <dialog id="keyDialog">
     <h3 style="margin: 0 0 8px;">設定 Gemini API Key</h3>
     <p style="margin: 0 0 10px; font-size: 0.88rem; color: #6b7280;">
@@ -425,6 +516,9 @@
     const JPY_TO_TWD = 0.21;
     let allItems = [];
     let currentStatus = "upcoming";
+    let capturedBase64 = "";
+    let capturedMimeType = "image/jpeg";
+    let highlightedId = "";
 
     function getItemYearMonth(item) {
       if (item.year_month && /^\d{4}-\d{2}$/.test(item.year_month)) {
@@ -543,13 +637,14 @@
         const priceTwd = Math.round(priceJpy * JPY_TO_TWD);
         const prizesHtml = renderPrizes(item.prizes);
         const hasPrizes = Boolean(prizesHtml);
+        const isHi = highlightedId && item.id === highlightedId;
 
         const heroHtml = item.hero_image
           ? `<img src="${escapeHtml(item.hero_image)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'placeholder-box',textContent:'主圖無法載入，可點下方官方連結查看'}))" />`
           : `<div class="placeholder-box">尚無主圖，可點下方官方連結查看</div>`;
 
         return `
-          <article class="kuji-card">
+          <article class="kuji-card ${isHi ? "highlight" : ""}" data-id="${escapeHtml(item.id || "")}">
             <h2 class="card-title">${escapeHtml(title)}</h2>
             <p class="card-desc">${escapeHtml(desc)}</p>
 
@@ -588,30 +683,258 @@
       renderCards();
     }
 
+    // 圖片壓縮轉 Base64
+    function fileToCompressedBase64(file, maxWidth = 1024, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const base64 = dataUrl.split(",")[1] || "";
+            resolve({ dataUrl, base64, mimeType: "image/jpeg" });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function findMatchingItem(guessedTitle) {
+      if (!guessedTitle || !allItems.length) return null;
+      const norm = s => String(s || "")
+        .replace(/一番くじ\s*/g, "")
+        .replace(/[（(].*?[）)]|【.*?】|「|」|『|』|\s+/g, "")
+        .toLowerCase();
+
+      const target = norm(guessedTitle);
+      if (!target) return null;
+
+      return allItems.find(item => {
+        const cand = norm(item.title_jp || item.title_zh || "");
+        return cand && (cand.includes(target) || target.includes(cand));
+      }) || null;
+    }
+
+    window.jumpToKujiItem = function(itemId, fallbackQuery) {
+      const targetItem = allItems.find(x => x.id === itemId);
+      if (targetItem) {
+        currentStatus = targetItem.status || "upcoming";
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.status === currentStatus);
+        });
+        populateFilters();
+        document.getElementById("monthFilter").value = "all";
+        document.getElementById("ipFilter").value = "all";
+        document.getElementById("searchInput").value = "";
+        highlightedId = targetItem.id;
+        renderCards();
+        document.getElementById("visionDialog").close();
+        setTimeout(() => {
+          const el = document.querySelector(`.kuji-card[data-id="${CSS.escape(targetItem.id)}"]`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 80);
+      } else if (fallbackQuery) {
+        document.getElementById("searchInput").value = fallbackQuery;
+        highlightedId = "";
+        renderCards();
+        document.getElementById("visionDialog").close();
+      }
+    };
+
+    async function recognizeKujiPhoto() {
+      const apiKey = (localStorage.getItem("GEMINI_API_KEY") || "").trim();
+      const resultBox = document.getElementById("visionResultBox");
+      resultBox.style.display = "block";
+
+      if (!apiKey) {
+        resultBox.innerHTML = `
+          <div class="result-title">尚未設定 Gemini API Key</div>
+          <div class="result-sub">請先點右上角「設定 Gemini Key」填入你的金鑰再進行辨識。</div>
+        `;
+        return;
+      }
+
+      if (!capturedBase64) return;
+
+      const runBtn = document.getElementById("runVisionBtn");
+      runBtn.disabled = true;
+      runBtn.textContent = "辨識中...";
+      resultBox.innerHTML = `<div class="result-sub">正在分析照片內容並比對一番賞資料庫...</div>`;
+
+      const catalogSample = allItems
+        .slice(0, 80)
+        .map(x => `- [${x.id}] ${x.title_jp || x.title_zh} (${x.release_date || ""})`)
+        .join("\n");
+
+      const prompt = `
+你是一番賞（一番くじ）辨識助手。請根據照片辨識一番賞系列名稱、可能的賞項或角色／商品特徵，並從下方現有清單中找出最接近的套組（若不在清單中也可給出辨識出的日文一番賞名稱）。
+
+現有清單參考：
+${catalogSample}
+
+請只以純 JSON 格式回覆（不要加 markdown 程式碼框），欄位如下：
+{
+  "matched_id": "最接近的清單 id 或空字串",
+  "set_name": "辨識出的一番賞名稱",
+  "prize_guess": "推測的賞項或商品特徵（例如：A賞 公仔、Last One、毛巾等）",
+  "reason": "簡短說明辨識依據（繁體中文）"
+}
+      `.trim();
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                {
+                  inlineData: {
+                    mimeType: capturedMimeType,
+                    data: capturedBase64
+                  }
+                }
+              ]
+            }]
+          })
+        });
+
+        const json = await resp.json();
+        if (!resp.ok) {
+          throw new Error(json.error?.message || `API 錯誤 (${resp.status})`);
+        }
+
+        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const cleanedJson = rawText.replace(/```json|```/gi, "").trim();
+        let parsed = null;
+        try {
+          parsed = JSON.parse(cleanedJson);
+        } catch (_) {
+          parsed = {
+            matched_id: "",
+            set_name: cleanedJson.slice(0, 80),
+            prize_guess: "",
+            reason: rawText
+          };
+        }
+
+        const matchedItem =
+          allItems.find(x => x.id && x.id === parsed.matched_id) ||
+          findMatchingItem(parsed.set_name);
+
+        const displayTitle = matchedItem
+          ? (matchedItem.title_jp || matchedItem.title_zh)
+          : (parsed.set_name || "未能確定一番賞名稱");
+
+        const jumpId = matchedItem ? matchedItem.id : "";
+        const jumpQuery = (parsed.set_name || "").replace(/一番くじ\s*/g, "").trim();
+
+        resultBox.innerHTML = `
+          <div class="result-title">辨識結果：${escapeHtml(displayTitle)}</div>
+          ${parsed.prize_guess ? `<div class="result-sub">賞項／特徵：${escapeHtml(parsed.prize_guess)}</div>` : ""}
+          ${parsed.reason ? `<div class="result-sub">${escapeHtml(parsed.reason)}</div>` : ""}
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+            ${matchedItem
+              ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('${escapeHtml(jumpId)}', '')">定位到這套一番賞</button>`
+              : (jumpQuery
+                ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('', '${escapeHtml(jumpQuery)}')">用名稱搜尋清單</button>`
+                : "")
+            }
+          </div>
+        `;
+      } catch (err) {
+        resultBox.innerHTML = `
+          <div class="result-title">辨識失敗</div>
+          <div class="result-sub">${escapeHtml(err.message || "請稍後再試")}</div>
+        `;
+      } finally {
+        runBtn.disabled = !capturedBase64;
+        runBtn.textContent = "開始辨識";
+      }
+    }
+
+    // 狀態頁籤與篩選事件
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentStatus = btn.dataset.status;
+        highlightedId = "";
         populateFilters();
         renderCards();
       });
     });
 
-    document.getElementById("monthFilter").addEventListener("change", renderCards);
-    document.getElementById("ipFilter").addEventListener("change", renderCards);
-    document.getElementById("searchInput").addEventListener("input", renderCards);
+    document.getElementById("monthFilter").addEventListener("change", () => {
+      highlightedId = "";
+      renderCards();
+    });
+    document.getElementById("ipFilter").addEventListener("change", () => {
+      highlightedId = "";
+      renderCards();
+    });
+    document.getElementById("searchInput").addEventListener("input", () => {
+      highlightedId = "";
+      renderCards();
+    });
 
-    const dialog = document.getElementById("keyDialog");
+    // 拍照辨識 Dialog 控制
+    const visionDialog = document.getElementById("visionDialog");
+    const photoInput = document.getElementById("photoInput");
+    const runVisionBtn = document.getElementById("runVisionBtn");
+
+    document.getElementById("openVisionBtn").addEventListener("click", () => {
+      visionDialog.showModal();
+    });
+
+    document.getElementById("closeVisionBtn").addEventListener("click", () => {
+      visionDialog.close();
+    });
+
+    photoInput.addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await fileToCompressedBase64(file);
+        capturedBase64 = compressed.base64;
+        capturedMimeType = compressed.mimeType;
+        document.getElementById("photoPreviewBox").innerHTML =
+          `<img src="${compressed.dataUrl}" alt="預覽照片" />`;
+        document.getElementById("visionResultBox").style.display = "none";
+        runVisionBtn.disabled = false;
+      } catch (err) {
+        console.error("讀取照片失敗：", err);
+      }
+    });
+
+    runVisionBtn.addEventListener("click", recognizeKujiPhoto);
+
+    // Gemini Key Dialog 控制
+    const keyDialog = document.getElementById("keyDialog");
     const keyInput = document.getElementById("geminiKeyInput");
     document.getElementById("openKeyBtn").addEventListener("click", () => {
       keyInput.value = localStorage.getItem("GEMINI_API_KEY") || "";
-      dialog.showModal();
+      keyDialog.showModal();
     });
-    document.getElementById("closeKeyBtn").addEventListener("click", () => dialog.close());
+    document.getElementById("closeKeyBtn").addEventListener("click", () => keyDialog.close());
     document.getElementById("saveKeyBtn").addEventListener("click", () => {
       localStorage.setItem("GEMINI_API_KEY", keyInput.value.trim());
-      dialog.close();
+      keyDialog.close();
     });
 
     loadKujiData();
