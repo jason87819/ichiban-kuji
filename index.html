@@ -484,7 +484,7 @@
   <dialog id="visionDialog">
     <h3 style="margin: 0 0 6px;">拍照辨識一番賞</h3>
     <p style="margin: 0 0 12px; font-size: 0.88rem; color: #6b7280;">
-      可分開點選「拍照」開啟相機或「選照片」挑選圖檔；即使不在近 6 個月清單內，也會嘗試提供套組資訊與官網查詢連結。
+      可分開點選「拍照」開啟相機或「選照片」挑選圖檔；不在清單內的套組也會提供官網與 Google 精準搜尋連結。
     </p>
 
     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -810,7 +810,7 @@
         .join("\n");
 
       const prompt = `
-你是一番賞（一番くじ）辨識助手。請根據照片辨識一番賞系列名稱、可能的賞項或角色／商品特徵，並從下方現有清單中找出最接近的套組；即使不在下方清單中（例如較早發售或超出近6個月範圍），也請根據你的知識提供該套一番賞的發售年份/日期、參考價格與重點賞項資訊。
+你是一番賞（一番くじ）辨識助手。請根據照片辨識一番賞系列名稱、可能的賞項或角色／商品特徵，並從下方現有清單中找出最接近的套組；即使不在下方清單中，也請提供該套一番賞的發售時間、單抽價格與重點賞項資訊。
 
 現有清單參考：
 ${catalogSample}
@@ -820,8 +820,8 @@ ${catalogSample}
   "matched_id": "最接近的清單 id 或空字串",
   "set_name": "辨識出的一番賞完整日文名稱",
   "prize_guess": "推測的賞項或商品特徵",
-  "release_info": "推測或已知的發售時間（例如：2025年或更早 / 2026年06月）",
-  "price_info": "推測或已知的單抽價格（例如：約 750〜850 円）",
+  "release_info": "推測或已知的發售時間",
+  "price_info": "推測或已知的單抽價格",
   "highlights": "該套一番賞的主要賞項或特色簡述（繁體中文）",
   "reason": "簡短說明辨識依據（繁體中文）"
 }
@@ -846,9 +846,11 @@ ${catalogSample}
           : (parsed.set_name || "未能確定一番賞名稱");
 
         const jumpId = matchedItem ? matchedItem.id : "";
-        const jumpQuery = (parsed.set_name || "").replace(/一番くじ\s*/g, "").trim();
-        const searchKeyword = encodeURIComponent(parsed.set_name || "一番くじ");
-        const kujiSearchUrl = `https://1kuji.com/products?search=${searchKeyword}`;
+        const cleanSetName = (parsed.set_name || "一番くじ").trim();
+        const jumpQuery = cleanSetName.replace(/一番くじ\s*/g, "").trim();
+
+        const kujiSearchUrl = `https://1kuji.com/products?search=${encodeURIComponent(cleanSetName)}`;
+        const googleSiteUrl = `https://www.google.com/search?q=${encodeURIComponent(`site:1kuji.com/products ${cleanSetName}`)}`;
 
         const extraInfoHtml = !matchedItem ? `
           <div class="out-of-range-badge">不在目前抓取的近幾個月清單內（AI 補充資訊）</div>
@@ -865,10 +867,14 @@ ${catalogSample}
           <div class="result-sub" style="font-size: 0.78rem; color: #6b7280;">使用模型：${escapeHtml(modelName)}</div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
             ${matchedItem
-              ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('${escapeHtml(jumpId)}', '')">定位到這套一番賞</button>`
+              ? `
+                <button class="btn btn-primary" type="button" onclick="jumpToKujiItem('${escapeHtml(jumpId)}', '')">定位到這套一番賞</button>
+                ${matchedItem.url ? `<a class="btn btn-accent" href="${escapeHtml(matchedItem.url)}" target="_blank" rel="noopener noreferrer">開啟官網商品頁</a>` : ""}
+              `
               : `
                 ${jumpQuery ? `<button class="btn btn-primary" type="button" onclick="jumpToKujiItem('', '${escapeHtml(jumpQuery)}')">搜尋本地清單</button>` : ""}
-                <a class="btn btn-accent" href="${escapeHtml(kujiSearchUrl)}" target="_blank" rel="noopener noreferrer">到 1kuji 官網搜尋</a>
+                <a class="btn btn-accent" href="${escapeHtml(kujiSearchUrl)}" target="_blank" rel="noopener noreferrer">1kuji 站內搜尋</a>
+                <a class="btn btn-emerald" href="${escapeHtml(googleSiteUrl)}" target="_blank" rel="noopener noreferrer">Google 查官網商品頁</a>
               `
             }
           </div>
