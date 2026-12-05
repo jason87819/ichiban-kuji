@@ -106,12 +106,65 @@
     ]
   },
   {
+    "id": "1kuji-naruto11-2",
+    "title_jp": "一番くじ NARUTO-ナルト- 疾風伝 飛段・角都編（再販売）",
+    "title_zh": "一番くじ NARUTO-ナルト- 疾風伝 飛段・角都編（再販売）",
+    "description": "一番くじ NARUTO-ナルト- 疾風伝 飛段・角都編（再販売）（發售：2026年12月03日｜790円／抽）",
+    "ip": "其他",
+    "status": "released",
+    "release_date": "2026年12月03日",
+    "sort_date": "2026-12-03",
+    "year_month": "2026-12",
+    "price_jpy": 790,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/naruto11-2",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3838/d612564d-4b46-469e-9a73-99612f8b06f4.webp",
+    "prizes": [
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 ラグマット ■全1種 ■サイズ：約45cm 「ジャシン教」のラグマットが登場！",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107664/a5c2776b-816e-48e6-9033-b47c29b5b545.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 奈良シカマル MASTERLISE ■全1種 ■サイズ：約25cm TVアニメ「NA",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107660/4f847b72-2be6-4ca6-8b9b-c5aef57e88a2.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 猿飛アスマ MASTERLISE ■全1種 ■サイズ：約27cm TVアニメ「NAR",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107661/4d3274dd-12c7-48ff-9bf6-587f3f2e3931.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 飛段 MASTERLISE ■全1種 ■サイズ：約25cm TVアニメ「NARUTO",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107662/e3cc5bf7-0fa0-48a4-991c-b69b7fa0b613.webp"
+      },
+      {
+        "rank": "D賞",
+        "short": "D賞",
+        "name": "D賞 角都 MASTERLISE ■全1種 ■サイズ：約26cm TVアニメ「NARUTO",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107663/40271a44-6db7-4702-9e48-0fa0ea5546ce.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 うずまきナルト 風遁・螺旋手裏剣 MASTERLISE ■サイズ：約25cm",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107669/f7925ee4-03c8-487d-a4a7-e62113569a1d.webp"
+      }
+    ]
+  },
+  {
     "id": "1kuji-choigosim",
     "title_jp": "一番くじ チェゴシム",
     "title_zh": "一番くじ チェゴシム",
     "description": "一番くじ チェゴシム（發售：2026年12月05日｜750円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月05日",
     "sort_date": "2026-12-05",
     "year_month": "2026-12",
@@ -164,7 +217,7 @@
     "title_zh": "一番くじ 『劇場版 薬屋のひとりごと 亡妃の秘宝』",
     "description": "一番くじ 『劇場版 薬屋のひとりごと 亡妃の秘宝』（發售：2026年12月05日｜800円／抽）",
     "ip": "藥師少女",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月05日",
     "sort_date": "2026-12-05",
     "year_month": "2026-12",
@@ -229,7 +282,7 @@
     "title_zh": "一番くじ ヱヴァンゲリヲン新劇場版：破",
     "description": "一番くじ ヱヴァンゲリヲン新劇場版：破（發售：2026年12月05日｜790円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月05日",
     "sort_date": "2026-12-05",
     "year_month": "2026-12",
@@ -739,10 +792,22 @@
     "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107677/62355635-2b81-4097-9464-04d40f664726.webp",
     "prizes": [
       {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 キズナ フィギュア ■サイズ：約17cm ラストワン賞には第80回東京優駿（",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107752/61ff034b-5178-42ed-a5fb-d1a01f5c309a.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 優勝レイタオル ■全2種（選べる） ■サイズ：約260cm B賞は優勝レイを再現した",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107746/c936029b-1e4c-4dfe-9852-3a225a55c65b.webp"
+      },
+      {
         "rank": "C賞",
         "short": "C賞",
-        "name": "C賞 賞品",
-        "image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png"
+        "name": "C賞 エフェクトーン ■全3種（選べる） ■サイズ：約6cm C賞は関東ＧＩファンファーレ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107747/53423e26-9d11-40d1-a55b-526677e9d8d4.webp"
       }
     ]
   },
@@ -2621,59 +2686,6 @@
         "short": "F賞",
         "name": "F賞 きららいずマスコット ■全2種（選べる） ■サイズ：約10cm 『進撃の巨人』では初",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107244/472e0469-13b9-498f-b6f5-278c9a89d988.webp"
-      }
-    ]
-  },
-  {
-    "id": "1kuji-naruto11",
-    "title_jp": "一番くじ NARUTO-ナルト- 疾風伝 飛段・角都編",
-    "title_zh": "一番くじ NARUTO-ナルト- 疾風伝 飛段・角都編",
-    "description": "一番くじ NARUTO-ナルト- 疾風伝 飛段・角都編（發售：2026年10月26日｜790円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年10月26日",
-    "sort_date": "2026-10-26",
-    "year_month": "2026-10",
-    "price_jpy": 790,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/naruto11",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3641/9489cbe5-af0b-4eb3-9acc-70a7fe3fdaaa.webp",
-    "prizes": [
-      {
-        "rank": "E賞",
-        "short": "E賞",
-        "name": "E賞 ラグマット ■全1種 ■サイズ：約45cm 「ジャシン教」のラグマットが登場！",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107288/82425f96-240a-4d93-ae20-fa4f29f6d4fc.webp"
-      },
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 奈良シカマル MASTERLISE ■全1種 ■サイズ：約25cm TVアニメ「NA",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106726/e9d29dd7-4011-4f5f-95db-2b44abb9f5ac.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 猿飛アスマ MASTERLISE ■全1種 ■サイズ：約27cm TVアニメ「NAR",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106727/a14e79f7-ba25-4aea-98f7-eba50c114ce2.webp"
-      },
-      {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 飛段 MASTERLISE ■全1種 ■サイズ：約25cm TVアニメ「NARUTO",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106728/86003c63-796a-43e4-a83f-687fa4f2ea50.webp"
-      },
-      {
-        "rank": "D賞",
-        "short": "D賞",
-        "name": "D賞 角都 MASTERLISE ■全1種 ■サイズ：約26cm TVアニメ「NARUTO",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106729/8fe1928a-62af-43f3-8d62-c638b5b0959e.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 うずまきナルト 風遁・螺旋手裏剣 MASTERLISE ■サイズ：約25cm",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106730/824acb8a-14b4-4a57-8552-77df6b31232c.webp"
       }
     ]
   },
@@ -6338,28 +6350,46 @@
     "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107427/5e82bd15-84de-4f48-bb11-1e02b4e5245a.webp",
     "prizes": [
       {
+        "rank": "D賞",
+        "short": "D賞",
+        "name": "D賞 描きおろしポスター ■全1種 ■サイズ：A1 A1サイズの大きな新規描きおろしポスタ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107741/3ed2cceb-06d8-428c-b454-c61d2b6d8b5e.webp"
+      },
+      {
         "rank": "B賞",
         "short": "B賞",
-        "name": "B賞 ルナマリア・ホーク MASTERLISE ■全1種 ■サイズ：約23cm",
+        "name": "B賞 ルナマリア・ホーク MASTERLISE ■全1種 ■サイズ：約23cm B賞には、",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107428/0bcc1053-1e9f-4b69-a20c-c5c6279838d1.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
-        "name": "C賞 レオナード・バルウェイ MASTERLISE ■全1種 ■サイズ：約25cm",
+        "name": "C賞 レオナード・バルウェイ MASTERLISE ■全1種 ■サイズ：約25cm 『機動",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107429/ec13a6ab-4053-48eb-9101-ff5e5b0d9c45.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
-        "name": "ラストワン賞 ラクス・クライン MASTERLISE ■サイズ：約22cm 最後の1個を引",
+        "name": "ラストワン賞 ラクス・クライン MASTERLISE ■サイズ：約22cm 前作『機動戦士",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107431/33449d26-4013-40d5-baa3-b069523c2a49.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
-        "name": "E賞 MSヘッドマグネット ■全2種（選べない） ■サイズ：約5.5cm",
+        "name": "E賞 MSヘッドマグネット ■全2種（選べない） ■サイズ：約5.5cm 『機動戦士ガンダ",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107430/39ba4082-d08b-4d1d-a79f-5973e360d185.webp"
+      },
+      {
+        "rank": "H賞",
+        "short": "H賞",
+        "name": "H賞 半立体ラバーマスコット ■全4種（選べる） ■サイズ：約5cm 『機動戦士ガンダムS",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107744/06ab5ebc-9954-4270-ac51-38331903e013.webp"
+      },
+      {
+        "rank": "I賞",
+        "short": "I賞",
+        "name": "I賞 ツレッツ！ マスコットフィギュア ■全3種（選べる） ■サイズ：約5cm 『機動戦士",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107745/4b27d8b2-66a3-4395-b07e-46bed8c8cdae.webp"
       }
     ]
   },
