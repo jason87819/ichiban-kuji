@@ -6419,6 +6419,12 @@
         "short": "Last One",
         "name": "ラストワン賞 L フィギュア ■サイズ：約15cm 最後の1個を引くと手に入る！ ※くじの",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107544/d596e75e-aa3d-4159-a06a-b76d44aa43ba.webp"
+      },
+      {
+        "rank": "I賞",
+        "short": "I賞",
+        "name": "I賞 クリアファイル＆ステッカーセット ■全13種 ■サイズ：クリアファイル A4、ステッ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107757/dd3ec735-dffd-46af-8f24-1ca8b3ab33fd.webp"
       }
     ]
   },
@@ -7048,6 +7054,29 @@
         "short": "Last One",
         "name": "ラストワン賞 戦慄のタツマキ MASTERLISE ■サイズ：約20cm 最後の1個を引く",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107615/21984a0a-89f8-4f9b-bb07-e8a27e2aaea6.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-mojojojo2",
+    "title_jp": "一番くじ mojojojo ～Get Ready With Me～",
+    "title_zh": "一番くじ mojojojo ～Get Ready With Me～",
+    "description": "一番くじ mojojojo ～Get Ready With Me～（發售：2027年03月12日｜750円／抽）",
+    "ip": "其他",
+    "status": "upcoming",
+    "release_date": "2027年03月12日",
+    "sort_date": "2027-03-12",
+    "year_month": "2027-03",
+    "price_jpy": 750,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/mojojojo2",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107714/dab4fbd1-0e51-4ed3-ae29-927dec605aad.webp",
+    "prizes": [
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 おめかしぬいぐるみマスコット ■全3種（選べる） ■サイズ：約12cm",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107715/af809b47-f2d0-4d34-8eb9-b9f14bb576d8.webp"
       }
     ]
   },
