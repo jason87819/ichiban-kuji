@@ -429,14 +429,14 @@
     "title_zh": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
     "description": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～（發售：2026年12月10日｜550円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月10日",
     "sort_date": "2026-12-10",
     "year_month": "2026-12",
     "price_jpy": 550,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/aikatsu8",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3836/b4e4aeca-da02-4cd9-b463-2d088f0f8c0f.gif",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3968/1d03f065-3097-462f-a0c1-4a6f1837827b.webp",
     "prizes": [
       {
         "rank": "Last One",
@@ -449,12 +449,6 @@
         "short": "A賞",
         "name": "A賞 オリジナルマルチバインダー ■全1種 ■サイズ：約20cm 「アイカツ！カード」や小",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107397/705c9b61-da78-494e-8b95-d8b7897d9da9.webp"
-      },
-      {
-        "rank": "E賞",
-        "short": "E賞",
-        "name": "E賞 ステッカーセット ■全6種（選べる） ■サイズ：約5cm（3枚セット） 各アイドルの",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107398/9cd1fcc3-5778-467e-8d64-c530ca6f3be1.webp"
       }
     ]
   },
@@ -6267,8 +6261,33 @@
     "price_jpy": 550,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/minimoni",
-    "hero_image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png",
-    "prizes": []
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3958/d237234a-6b7b-43f1-bc97-799367304e8a.webp",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 あの頃のミニモニ。テレフォンパスケース ■全1種 ■サイズ：パスケース 約14cm、",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107760/0c72d58d-740f-4a12-8123-29a72dd4b0ab.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 じゃんっぽーズゆびぐるみ ミニモちゃん ■全1種 ■サイズ：約7cm ミニモちゃんの",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107761/2b2f4e34-59ff-4766-90c0-b60a0f093742.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 ぺたぺたシール帳だぴょん！ ■全1種 ■サイズ：シール帳 約14cm、リフィル 約1",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107762/0b3ea9a9-8560-4738-b396-2c5dd8838ca8.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 衣装風ワンハンドトートバッグ ■サイズ：約28cm ミニモニ。が身につけてい",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107765/0e514da2-8eda-40bf-9acf-4a532eecaef5.webp"
+      }
+    ]
   },
   {
     "id": "1kuji-natsume49",
@@ -6406,8 +6425,14 @@
     "price_jpy": 850,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/deathnote2",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107110/f1a203e3-fa7e-49c2-98aa-fe0c130872f3.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107758/eec485e9-86c2-404a-8946-c664afaab339.webp",
     "prizes": [
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 ニア フィギュア ■全1種 ■サイズ：約16cm",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107110/f1a203e3-fa7e-49c2-98aa-fe0c130872f3.webp"
+      },
       {
         "rank": "D賞",
         "short": "D賞",
