@@ -630,7 +630,7 @@
     "price_jpy": 700,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/seitokainoana",
-    "hero_image": "http://sf.1kuji.com/page/seitokainoana/seitokainoana/1116/img_story_2.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3994/b6bc84e4-a8aa-4a09-b1bb-675aeaee6b09.gif",
     "prizes": [
       {
         "rank": "A賞",
@@ -695,7 +695,7 @@
     "price_jpy": 3000,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/5Hanayome22",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3595/83594834-1067-45d0-9a71-a0b372b95522.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/4002/b49dc0d1-8960-4b39-a9c2-93cfb986fdf5.webp",
     "prizes": [
       {
         "rank": "F賞",
@@ -818,7 +818,7 @@
     "price_jpy": 781,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/disney_toy9",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3680/630ad92b-0e3d-4ca3-80bf-a53a1e1d95f5.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3984/7a0932be-8ae1-4208-b40d-fc23af34e5c3.webp",
     "prizes": [
       {
         "rank": "B賞",
@@ -1047,8 +1047,26 @@
     "price_jpy": 850,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/bluearchive4",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107112/c43be07e-1104-444a-944d-965873439ecf.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3974/ef122095-67ab-48a1-a9e5-eea514d99f32.webp",
     "prizes": [
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 ハイパーメガクッション（ドレスイラスト） ■全1種 ■サイズ：約80cm 一番くじオ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107766/b5afdac3-96f5-41b4-bb98-2c5c1e441811.webp"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 アクリルボード（ドレスイラスト） ■全3種（選べる） ■サイズ：B5 一番くじオリジ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107767/35a3815d-b637-446a-8db9-3bc4571eeb76.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 アル（ドレス） フィギュア 1/7 Gracemaster ■全1種 ■サイズ：約2",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107112/c43be07e-1104-444a-944d-965873439ecf.webp"
+      },
       {
         "rank": "B賞",
         "short": "B賞",
@@ -6438,6 +6456,12 @@
         "short": "D賞",
         "name": "D賞 メロ フィギュア ■全1種 ■サイズ：約13cm",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107111/f10e757f-2a9e-40ca-bf0e-7cb7e7101fd0.webp"
+      },
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 レム すり抜けマグネット ■全1種 ■サイズ：約14cm",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107759/add5ba63-faf0-4fc4-ba89-34eb2e5f40c2.webp"
       },
       {
         "rank": "Last One",
