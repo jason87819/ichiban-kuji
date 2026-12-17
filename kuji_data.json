@@ -783,8 +783,14 @@
     "price_jpy": 850,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/jra",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107677/62355635-2b81-4097-9464-04d40f664726.webp",
+    "hero_image": "http://sf.1kuji.com/page/jra/jra/1216/img_cp.jpg",
     "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 ディープインパクト フィギュア ■全1種 ■サイズ：約17cm A賞には第72回東京",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107677/62355635-2b81-4097-9464-04d40f664726.webp"
+      },
       {
         "rank": "Last One",
         "short": "Last One",
@@ -6443,8 +6449,14 @@
     "price_jpy": 850,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/deathnote2",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107758/eec485e9-86c2-404a-8946-c664afaab339.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107772/9b7fefb6-6947-4cb2-8f05-d7c3ca78d2a1.webp",
     "prizes": [
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 弥海砂 フィギュア ■全1種 ■サイズ：約19cm",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107758/eec485e9-86c2-404a-8946-c664afaab339.webp"
+      },
       {
         "rank": "C賞",
         "short": "C賞",
@@ -6490,13 +6502,49 @@
     "price_jpy": 900,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/db_ac-2",
-    "hero_image": "https://sf.1kuji.com/page/db/db_ac/1106/img_brand_03.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/4026/c10829e0-f78b-4282-b531-bbf370147b88.webp",
     "prizes": [
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 天津飯・餃子 ASSEMBLEフィギュア ■全2種（選べる） ■サイズ：約4.5～8",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107785/a987d270-2349-46bc-9167-b27a8e073117.webp"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 ピラフ・シュウ・マイ ASSEMBLEフィギュア ■全3種（選べる） ■サイズ：約5",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107786/ba3fd3e0-a2b0-447f-a530-4a0052ff264b.webp"
+      },
+      {
+        "rank": "G賞",
+        "short": "G賞",
+        "name": "G賞 カリン・ヤジロベー・ウパ ASSEMBLEフィギュア ■全3種（選べる） ■サイズ：",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107787/2b524dcd-9fd8-4927-aaed-6755d0d7f65a.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 THE GIGANT NAME ドラゴンボール ■サイズ：約43cm（マーク",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107789/5e855a0d-ae59-4e0e-983f-6055c02cd762.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 孫悟空・占いババ・孫悟飯 ASSEMBLEフィギュア ■全4種（選べる） ■サイズ：",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107781/c07a89bb-981d-4646-97bb-7994ddf34d9b.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 亀仙人・ウミガメ・牛魔王 ASSEMBLEフィギュア ■全4種（選べる） ■サイズ：",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107782/e27657cb-a353-4d6d-b470-d79f4791e0b3.webp"
+      },
       {
         "rank": "C賞",
         "short": "C賞",
-        "name": "C賞 賞品",
-        "image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png"
+        "name": "C賞 ブルマ・チチ・ランチ ASSEMBLEフィギュア ■全4種（選べる） ■サイズ：約6",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107783/bbcbea8a-e8eb-422d-95be-8bce14819e2a.webp"
       }
     ]
   },
@@ -6624,37 +6672,37 @@
     "price_jpy": 800,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/db_do",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107250/c4ed2ac0-2b95-4680-8f0e-902d304d206a.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107250/46c4d0f9-7e4c-4dda-a5e7-db41cbd05722.webp",
     "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 超サイヤ人ゴッド孫悟空 MASTERLISE ■全1種 ■サイズ：約25cm 「超サ",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12943/900c7417-5f1a-4a34-ab72-833fa051e55e.webp"
+      },
       {
         "rank": "B賞",
         "short": "B賞",
-        "name": "B賞 破壊神ビルス MASTERLISE ■全1種 ■サイズ：約22cm",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107251/006553e3-78c1-4dac-8d89-20534604a675.webp"
+        "name": "B賞 破壊神ビルス MASTERLISE ■全1種 ■サイズ：約22cm 新たに立ちはだか",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107251/f1303d66-0b50-4b4a-92b8-1568b667f12a.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
-        "name": "C賞 ウイス MASTERLISE ■全1種 ■サイズ：約25cm",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107252/b8f71004-925d-4ec5-a041-9ad00ba9cbe1.webp"
+        "name": "C賞 ウイス MASTERLISE ■全1種 ■サイズ：約25cm 「ウイス」がMASTE",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107252/e0ea2ea5-9912-4c60-8359-e5e832884fe0.webp"
       },
       {
         "rank": "D賞",
         "short": "D賞",
-        "name": "D賞 アルティメット悟飯 MASTERLISE ■全1種 ■サイズ：約25cm",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107253/2e12ce10-2fdb-432b-ac7f-b95587519425.webp"
+        "name": "D賞 アルティメット悟飯 MASTERLISE ■全1種 ■サイズ：約25cm 「アルティ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107253/1c0ba61d-4077-41d5-b007-23d0be7a9940.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
-        "name": "E賞 超サイヤ人3ゴテンクス MASTERLISE ■全1種 ■サイズ：約17cm",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107254/083432e6-6b0c-4805-bddd-8c8e759dc186.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 親子かめはめ波 MASTERLISE PLUS ■サイズ：孫悟空 約17cm",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107255/a9919993-2574-47dd-b268-8d19adf78c33.webp"
+        "name": "E賞 超サイヤ人3ゴテンクス MASTERLISE ■全1種 ■サイズ：約17cm 「超サ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107254/28038f3e-85e1-4189-933a-66b20e901dda.webp"
       }
     ]
   },
