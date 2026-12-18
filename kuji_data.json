@@ -717,7 +717,7 @@
     "title_zh": "一番くじ TVアニメ「らんま1/2」 ～中華コレクション～",
     "description": "一番くじ TVアニメ「らんま1/2」 ～中華コレクション～（發售：2026年12月18日｜790円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月18日",
     "sort_date": "2026-12-18",
     "year_month": "2026-12",
@@ -776,14 +776,14 @@
     "title_zh": "一番くじ サラブレッド 第1R",
     "description": "一番くじ サラブレッド 第1R（發售：2026年12月18日｜850円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月18日",
     "sort_date": "2026-12-18",
     "year_month": "2026-12",
     "price_jpy": 850,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/jra",
-    "hero_image": "http://sf.1kuji.com/page/jra/jra/1216/img_cp.jpg",
+    "hero_image": "http://sf.1kuji.com/page/jra/jra/1216/target20age-2.png",
     "prizes": [
       {
         "rank": "A賞",
@@ -1012,7 +1012,7 @@
     "price_jpy": 800,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/tenipuri4",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107035/aef35f7e-edbd-4a2a-a5d0-bccaaa56428f.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/4052/900a74b3-8f5c-4542-ba17-221fe5feb217.webp",
     "prizes": [
       {
         "rank": "E賞",
@@ -1030,7 +1030,7 @@
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 越前リョーマ フィギュア MASTERLISE EXPIECE ■全1種 ■サイズ：",
-        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/9718/618ecbeb-90c9-42f0-b324-286f5d5764f5.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107035/aef35f7e-edbd-4a2a-a5d0-bccaaa56428f.webp"
       },
       {
         "rank": "B賞",
@@ -6326,13 +6326,43 @@
     "price_jpy": 760,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/natsume49",
-    "hero_image": "http://sf.1kuji.com/page/natsume/natsume49/1020/img.jpg",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/4069/d90ae49a-3910-4788-ace7-eeee0ad052b4.webp",
     "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 ニャンコ先生 猫鍋まったり陶磁器製加湿器 ■全1種 ■サイズ：約14cm 一番くじ初",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107794/a4c081fc-d13d-4fde-a808-167b71b3c555.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 斑のもこもこルームシューズ ■全1種 ■サイズ：約25cm 斑のフェイスデザインのル",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107795/df0f450c-f723-442f-b847-1ab89caeff6f.webp"
+      },
+      {
+        "rank": "D賞",
+        "short": "D賞",
+        "name": "D賞 ニャンコ先生 ほっこりマグカップ ■全1種 ■サイズ：約8.5cm ニャンコ先生がマ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107797/a8650626-503b-4511-91e2-14e366f2a585.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 ぽかぽか土鍋 ■サイズ：約19cm 冬をたのしむニャンコ先生デザインの土鍋。",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107802/78d0d23d-5009-4358-9bfc-cc85ffe59015.webp"
+      },
       {
         "rank": "C賞",
         "short": "C賞",
-        "name": "C賞 賞品",
-        "image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png"
+        "name": "C賞 冬の日ぬいぐるみマスコット ■全2種（選べる） ■サイズ：約12cm 冬の日をテーマ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107796/c3f61a72-fbd8-42f1-a1c4-4aad49858bad.webp"
+      },
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 陶磁器アソート ■全3種（選べる） ■サイズ：ボウル 約10cm、れんげ 約14cm",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107798/ea2861d2-5142-441a-a70b-11d59b74b66b.webp"
       }
     ]
   },
@@ -6449,43 +6479,43 @@
     "price_jpy": 850,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/deathnote2",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107772/9b7fefb6-6947-4cb2-8f05-d7c3ca78d2a1.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/4038/9668abb3-95f3-4c5d-8147-ab9d78b76472.webp",
     "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 夜神月 フィギュア ■全1種 ■サイズ：約22cm コミックス6巻表紙イラストをイメ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107772/9b7fefb6-6947-4cb2-8f05-d7c3ca78d2a1.webp"
+      },
       {
         "rank": "B賞",
         "short": "B賞",
-        "name": "B賞 弥海砂 フィギュア ■全1種 ■サイズ：約19cm",
+        "name": "B賞 弥海砂 フィギュア ■全1種 ■サイズ：約19cm コミックス4巻表紙イラストをイメ",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107758/eec485e9-86c2-404a-8946-c664afaab339.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
-        "name": "C賞 ニア フィギュア ■全1種 ■サイズ：約16cm",
+        "name": "C賞 ニア フィギュア ■全1種 ■サイズ：約16cm コミックス9巻表紙イラストをイメー",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107110/f1a203e3-fa7e-49c2-98aa-fe0c130872f3.webp"
       },
       {
         "rank": "D賞",
         "short": "D賞",
-        "name": "D賞 メロ フィギュア ■全1種 ■サイズ：約13cm",
+        "name": "D賞 メロ フィギュア ■全1種 ■サイズ：約13cm コミックス8巻表紙イラストをイメー",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107111/f10e757f-2a9e-40ca-bf0e-7cb7e7101fd0.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
-        "name": "E賞 レム すり抜けマグネット ■全1種 ■サイズ：約14cm",
+        "name": "E賞 レム すり抜けマグネット ■全1種 ■サイズ：約14cm 壁からすり抜けるレムを再現",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107759/add5ba63-faf0-4fc4-ba89-34eb2e5f40c2.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
-        "name": "ラストワン賞 L フィギュア ■サイズ：約15cm 最後の1個を引くと手に入る！ ※くじの",
+        "name": "ラストワン賞 L フィギュア ■サイズ：約15cm コミックス7巻表紙イラストをイメージし",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107544/d596e75e-aa3d-4159-a06a-b76d44aa43ba.webp"
-      },
-      {
-        "rank": "I賞",
-        "short": "I賞",
-        "name": "I賞 クリアファイル＆ステッカーセット ■全13種 ■サイズ：クリアファイル A4、ステッ",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107757/dd3ec735-dffd-46af-8f24-1ca8b3ab33fd.webp"
       }
     ]
   },
@@ -6781,31 +6811,37 @@
       {
         "rank": "B賞",
         "short": "B賞",
-        "name": "B賞 常闇踏陰 MASTERLISE ■全1種 ■サイズ：約22cm",
+        "name": "B賞 常闇踏陰 MASTERLISE ■全1種 ■サイズ：約22cm 体育祭1年ステージ第",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107315/e743f98d-f3bb-4ffd-aa93-584273115bc5.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
-        "name": "C賞 緑谷出久 MASTERLISE ■全1種 ■サイズ：約16cm",
+        "name": "C賞 緑谷出久 MASTERLISE ■全1種 ■サイズ：約16cm 「君の力じゃないか！",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107316/b188154b-8e73-40ab-b866-39d404b34cf0.webp"
       },
       {
         "rank": "D賞",
         "short": "D賞",
-        "name": "D賞 エンデヴァー MASTERLISE EXTRA ■全1種 ■サイズ：約29cm",
+        "name": "D賞 エンデヴァー MASTERLISE EXTRA ■全1種 ■サイズ：約29cm 轟焦",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107373/faeb2451-167e-43db-bbe8-3a531f8039a0.webp"
       },
       {
         "rank": "E賞",
         "short": "E賞",
-        "name": "E賞 しょうと：オリジン MASTERLISE ■全1種 ■サイズ：約11cm",
+        "name": "E賞 しょうと：オリジン MASTERLISE ■全1種 ■サイズ：約11cm 轟焦凍のオ",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107374/332198b6-52dd-4f58-9ded-ff2c61793350.webp"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 雄英体育祭メダル MASTERELIVE COLLECTION ■全1種 ■サイズ：",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107803/97e5befa-c38a-4594-904c-7ce5992a6fea.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
-        "name": "ラストワン賞 轟焦凍 MASTERLISE ■サイズ：頭頂まで 約18cm 最後の1個を引",
+        "name": "ラストワン賞 轟焦凍 MASTERLISE ■サイズ：頭頂まで 約18cm 「俺だってヒー",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107317/5d09b5bd-ee55-40fa-8ffd-cb1ebcae0ac5.webp"
       }
     ]
@@ -6894,8 +6930,15 @@
     "price_jpy": 790,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/rilakkuma32",
-    "hero_image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png",
-    "prizes": []
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107793/9ecaea06-e8c0-4f0d-b045-212844913e98.webp",
+    "prizes": [
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 賞品",
+        "image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png"
+      }
+    ]
   },
   {
     "id": "1kuji-gundam_gwx",
