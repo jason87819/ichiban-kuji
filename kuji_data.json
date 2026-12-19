@@ -817,7 +817,7 @@
     "title_zh": "一番くじ 〈トイ・ストーリー〉Toys' Glorious Memories",
     "description": "一番くじ 〈トイ・ストーリー〉Toys' Glorious Memories（發售：2026年12月19日｜781円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月19日",
     "sort_date": "2026-12-19",
     "year_month": "2026-12",
@@ -882,7 +882,7 @@
     "title_zh": "一番くじ Mrs. GREEN APPLE ～SCENT OF WINTER～",
     "description": "一番くじ Mrs. GREEN APPLE ～SCENT OF WINTER～（發售：2026年12月19日｜750円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月19日",
     "sort_date": "2026-12-19",
     "year_month": "2026-12",
@@ -6379,8 +6379,14 @@
     "price_jpy": 790,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/onep106",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107202/0a26ce3e-931a-4d9d-91c4-c508c2be978f.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/4089/e90922b6-76fe-4e2d-8dcd-da6cb57b36f2.webp",
     "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 モンキー・D・ルフィVSチャルロス聖 Revible Moment ■全1種 ■サイ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107202/0a26ce3e-931a-4d9d-91c4-c508c2be978f.webp"
+      },
       {
         "rank": "B賞",
         "short": "B賞",
@@ -6394,16 +6400,22 @@
         "image": "https://assets.1kuji.com/uploads/product_item/image/107204/ab60228e-3eee-4c29-b351-32314f944c15.webp"
       },
       {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 ONE PIECE THE GIGANT NAME ■サイズ：約45cm ご",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107206/71fcca9b-4e35-4924-b570-2030c27dcf34.webp"
+      },
+      {
         "rank": "D賞",
         "short": "D賞",
         "name": "D賞 ペローナVSウソップ Revible Moment ■全1種 ■サイズ：ペローナ 約",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107205/c2d18867-9d1d-4205-a993-d7982c78a853.webp"
       },
       {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 ONE PIECE THE GIGANT NAME ■サイズ：約45cm 最",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107206/71fcca9b-4e35-4924-b570-2030c27dcf34.webp"
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 ハンドタオル ■全5種（選べる） ■サイズ：約23cm ルフィの刺繍がワンポイントに",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107808/3dbc579c-9610-4d7f-8f37-e761f73aa4f1.webp"
       }
     ]
   },
@@ -6594,16 +6606,40 @@
     "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107194/690a52e1-539c-4f9e-adb3-23465fb0890e.webp",
     "prizes": [
       {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 霧嶋董香 MASTERLISE ■全1種 ■サイズ：頭部まで約23cm（全高 約30",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107195/adca9b48-dfb8-4eee-8e3f-805c57b06e59.webp"
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 “あんていく”のティーカップ ■全1種 ■サイズ：カップ 約8cm、ソーサー 約14",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107815/7bdd6de5-ddaf-4e78-87c6-9d55ded7f335.webp"
+      },
+      {
+        "rank": "D賞",
+        "short": "D賞",
+        "name": "D賞 フォルテッシモ！なハンカチ ■全1種 ■サイズ：約30cm 月山 習のハンカチをイメ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107816/2ec64f28-a36d-4207-9fa0-7709fd1125a8.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
-        "name": "ラストワン賞 梟 MASTERLISE EXTRA ■サイズ：約30cm 最後の1個を引く",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107196/1f5edc93-0826-484c-adda-f9c02bf6c54e.webp"
+        "name": "梟 MASTERLISE EXTRA TVアニメ「東京喰種トーキョーグール」の梟がMAST",
+        "image": "https://assets.1kuji.com/uploads/campaign/image/11749/a1094f2a-9477-4ee2-b578-6fe9c1cfe6ab.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 金木 研 MASTERLISE ■全1種 ■サイズ：頭部まで 約24.5cm（全高 ",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/13290/01d95c0c-a1a2-4641-8225-e3ddea471d59.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 霧嶋董香 MASTERLISE ■全1種 ■サイズ：頭部まで 約23cm（全高 約3",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107195/adca9b48-dfb8-4eee-8e3f-805c57b06e59.webp"
+      },
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 きららいずマスコット ■全2種（選べる） ■サイズ：約10cm 目元のキラキラのラメ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107817/f0d490d1-b879-47dd-a02d-05c7e1f6fd79.webp"
       }
     ]
   },
@@ -6625,7 +6661,7 @@
       {
         "rank": "B賞",
         "short": "B賞",
-        "name": "B賞 レベッカ MASTERLISE EXPIECE ■全1種 ■サイズ：約21cm",
+        "name": "B賞 レベッカ MASTERLISE EXPIECE ■全1種 ■サイズ：約21cm ドレ",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107346/a71b5098-5f62-420a-9132-05ac7b6bdf16.webp"
       },
       {
@@ -6641,9 +6677,15 @@
         "image": "https://assets.1kuji.com/uploads/product_item/image/107348/330a560c-237a-4bda-9c2d-4c8d90e54209.webp"
       },
       {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 メロメロ甘風マグカップ ■全1種 ■サイズ：約9cm ハンコックが「メロメロ甘風」を",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107811/acad9a5b-12bb-4452-8745-143572694576.webp"
+      },
+      {
         "rank": "Last One",
         "short": "Last One",
-        "name": "ラストワン賞 しらほし MASTERLISE EXTRA ■サイズ：約22cm 最後の1個",
+        "name": "ラストワン賞 しらほし MASTERLISE EXTRA ■サイズ：約22cm リュウグウ",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107349/b5bd40a4-c756-4733-a856-05a96623baa1.webp"
       }
     ]
@@ -7057,8 +7099,57 @@
     "price_jpy": 900,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/haikyu33",
-    "hero_image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png",
-    "prizes": []
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107844/3f0a9ab4-95b8-4a28-91de-52413fa4dfa0.webp",
+    "prizes": [
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 月島 蛍・山口 忠 ASSEMBLEフィギュア ■全2種（選べる） ■サイズ：約8c",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107845/66d2d220-ffec-489b-99ec-983639db5418.webp"
+      },
+      {
+        "rank": "D賞",
+        "short": "D賞",
+        "name": "D賞 西谷 夕・田中龍之介 ASSEMBLEフィギュア ■全2種（選べる） ■サイズ：約6",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107847/78d9689b-ea68-43f6-8a3d-401c59bbcc4e.webp"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 金田一勇太郎・国見 英 ASSEMBLEフィギュア ■全2種（選べる） ■サイズ：約",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107849/4895bf51-3e80-42d5-aedb-f2f03eda8e4b.webp"
+      },
+      {
+        "rank": "G賞",
+        "short": "G賞",
+        "name": "G賞 青根高伸・二口堅治 ASSEMBLEフィギュア ■全2種（選べる） ■サイズ：約8c",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107850/650128b2-85d6-46d4-a677-b577ef5b1492.webp"
+      },
+      {
+        "rank": "H賞",
+        "short": "H賞",
+        "name": "H賞 牛島若利・天童 覚 ASSEMBLEフィギュア ■全2種（選べる） ■サイズ：約7c",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107851/4dfe63ff-c2d7-4009-b71e-2df6a4e0529b.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 澤村大地・菅原孝支・東峰 旭 ASSEMBLEフィギュア ■全3種（選べる） サイズ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107846/5887b29e-633e-42a4-8a7b-c590f62ec573.webp"
+      },
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 及川 徹・岩泉 一 ASSEMBLEフィギュア ■全3種（選べる） ■サイズ：約8c",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107848/0c3f1a84-bb84-4f4d-beab-a1c86be332c5.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 日向翔陽・影山飛雄 ASSEMBLEフィギュア ■全4種（選べる） ■サイズ：約7c",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/13251/9ae4e3e9-08aa-4f24-b71a-bf4a3a626500.webp"
+      }
+    ]
   },
   {
     "id": "1kuji-okaasan",
