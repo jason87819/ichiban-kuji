@@ -824,7 +824,7 @@
     "price_jpy": 781,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/disney_toy9",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3984/7a0932be-8ae1-4208-b40d-fc23af34e5c3.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/4022/e88a0466-bbec-4e67-9742-65cd2ad85509.webp",
     "prizes": [
       {
         "rank": "B賞",
@@ -996,6 +996,18 @@
         "short": "A賞",
         "name": "A賞 レッドキング 塊獣極致 ■全1種 ■サイズ：約24cm 『ウルトラマン』に登場した、",
         "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/12666/6cd10353-0a1c-437d-b797-acd38fe8aeea.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 キングジョー 塊獣極致 ■全1種 ■サイズ：約25cm 『ウルトラセブン』に登場した",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107860/47591cda-feb2-46de-ba4b-2f013b8c9a5e.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 キングジョー 塊獣極致・匠道 ■全1種 ■サイズ：約25cm 『ウルトラセブン』に登",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107861/3cf62bba-c3d1-42bd-8333-73a8b7cd6d86.webp"
       }
     ]
   },
