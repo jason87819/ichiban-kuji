@@ -1017,7 +1017,7 @@
     "title_zh": "一番くじ 新テニスの王子様 -オレは上に行くよ-",
     "description": "一番くじ 新テニスの王子様 -オレは上に行くよ-（發售：2026年12月24日｜800円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月24日",
     "sort_date": "2026-12-24",
     "year_month": "2026-12",
@@ -6250,37 +6250,79 @@
     "price_jpy": 890,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/bocchitherock5",
-    "hero_image": "http://sf.1kuji.com/page/bocchitherock/bocchitherock5/0803/img_brand.jpg",
+    "hero_image": "http://sf.1kuji.com/page/bocchitherock/bocchitherock5/1211/img_brand.jpg",
     "prizes": [
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 バストアップアクリルボード（後藤ひとり） ■全1種 ■サイズ：約17cm 並べて一緒",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107867/61af5c5a-d5d0-4c93-9667-e4857beedf25.webp"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 バストアップアクリルボード（伊地知虹夏） ■全1種 ■サイズ：約17cm 並べて一緒",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107868/486330e3-205d-41f1-88e8-bde12c473fb1.webp"
+      },
+      {
+        "rank": "G賞",
+        "short": "G賞",
+        "name": "G賞 バストアップアクリルボード（山田リョウ） ■全1種 ■サイズ：約17cm 並べて一緒",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107869/41491fc6-7d3d-40bf-ba1b-b6fffe8c50dd.webp"
+      },
+      {
+        "rank": "H賞",
+        "short": "H賞",
+        "name": "H賞 バストアップアクリルボード（喜多郁代） ■全1種 ■サイズ：約17cm 並べて一緒に",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107870/ff5cf0a1-be40-4383-a0e7-7b0900d2324c.webp"
+      },
+      {
+        "rank": "I賞",
+        "short": "I賞",
+        "name": "I賞 バストアップアクリルボード（廣井きくり） ■全1種 ■サイズ：約17cm 並べて一緒",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107871/db45c4fe-4a3f-4bd9-9761-eb9aa140d296.webp"
+      },
       {
         "rank": "A賞",
         "short": "A賞",
         "name": "A賞 後藤ひとり フィギュア 1/7 Gracemaster ■全1種 ■サイズ：約21c",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106997/109dd71d-434d-4074-a8ac-541c3fe771af.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/106997/bf3087af-5cce-45cd-bf2c-b36b17bf0059.webp"
       },
       {
         "rank": "B賞",
         "short": "B賞",
         "name": "B賞 伊地知虹夏 フィギュア 1/7 Gracemaster ■全1種 ■サイズ：約21c",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106998/622987c5-df4c-4fe3-9b47-6f1325cc2e07.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/106998/c8860105-4330-4c19-9796-1d37bd0f24ca.webp"
       },
       {
         "rank": "C賞",
         "short": "C賞",
         "name": "C賞 山田リョウ フィギュア 1/7 Gracemaster ■全1種 ■サイズ：約22c",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106999/1cabb092-ce3e-4319-b2e5-ebf978a755b6.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/106999/ac1dfadf-7212-4533-80b9-18c439c7c7d6.webp"
       },
       {
         "rank": "D賞",
         "short": "D賞",
         "name": "D賞 喜多郁代 フィギュア 1/7 Gracemaster ■全1種 ■サイズ：約21cm",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107000/65670409-510c-49b6-8e58-682f35c5eec7.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107000/2dc35979-57b5-410b-b37c-7bc2c9e000ee.webp"
       },
       {
         "rank": "Last One",
         "short": "Last One",
         "name": "ラストワン賞 廣井きくり フィギュア 1/7 Gracemaster ■サイズ：約22cm",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107001/023b323a-e859-4327-b66a-b9769e9f1308.webp"
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107001/4be6f32a-fe3c-4232-852f-24ead5767ca0.webp"
+      },
+      {
+        "rank": "J賞",
+        "short": "J賞",
+        "name": "J賞 アクリルスタンド ■全5種（選べない） ■サイズ：約11cm 集めて並べたくなること",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107872/f97121b3-8815-4c45-a25e-f9e2ba030d19.webp"
+      },
+      {
+        "rank": "K賞",
+        "short": "K賞",
+        "name": "K賞 おなまえバッジ ■全5種（選べる） ■サイズ：約6cm 名札をイメージしたポップでか",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107873/488ada75-fff4-49b4-8449-f8d37112785c.webp"
       }
     ]
   },
@@ -6844,8 +6886,21 @@
     "price_jpy": 550,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/susanoo-m",
-    "hero_image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png",
-    "prizes": []
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107862/001cefb7-4921-4c35-a5e2-06a6fe8863e6.webp",
+    "prizes": [
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 優勝祈願アクリルボード ■サイズ：B5 B5サイズのアクリルボードとなってお",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107866/efd6a5ab-f54a-48a8-9dc6-d769f7b3c3d4.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 応援タオル ■全4種（選べる） ■サイズ：約30×80cm 島根スサノオマジックデザ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107863/5f1a5b7d-b5d7-4cd3-b560-247aae11d617.webp"
+      }
+    ]
   },
   {
     "id": "1kuji-myhero49",
