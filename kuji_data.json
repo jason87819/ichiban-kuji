@@ -424,35 +424,6 @@
     ]
   },
   {
-    "id": "1kuji-aikatsu8",
-    "title_jp": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
-    "title_zh": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
-    "description": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～（發售：2026年12月10日｜550円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年12月10日",
-    "sort_date": "2026-12-10",
-    "year_month": "2026-12",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/aikatsu8",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3968/1d03f065-3097-462f-a0c1-4a6f1837827b.webp",
-    "prizes": [
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 ドレスポーチ～スターライト学園制服～ ■サイズ：約20cm スターライト学園",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107399/9e97c445-39af-4387-9835-42d8f7bbe94f.webp"
-      },
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 オリジナルマルチバインダー ■全1種 ■サイズ：約20cm 「アイカツ！カード」や小",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107397/705c9b61-da78-494e-8b95-d8b7897d9da9.webp"
-      }
-    ]
-  },
-  {
     "id": "1kuji-gkmas07",
     "title_jp": "一番くじ 学園アイドルマスター Part7",
     "title_zh": "一番くじ 学園アイドルマスター Part7",
@@ -1143,12 +1114,35 @@
         "short": "D賞",
         "name": "D賞 ホグワーツ寮マフラータオル ■全4種（選べない） ■サイズ：約114cm ホグワーツ",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107719/5724b34f-ff79-4107-b5a1-6c9f636ea399.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-aikatsu8",
+    "title_jp": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
+    "title_zh": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～",
+    "description": "一番くじちょこっと アイカツ！アンコール～めざせ☆最高のステージ！～（發售：2026年12月10日｜550円／抽）",
+    "ip": "其他",
+    "status": "released",
+    "release_date": "2026年12月10日",
+    "sort_date": "2026-12-10",
+    "year_month": "2026-12",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/aikatsu8",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3968/1d03f065-3097-462f-a0c1-4a6f1837827b.webp",
+    "prizes": [
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 ドレスポーチ～スターライト学園制服～ ■サイズ：約20cm スターライト学園",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107399/9e97c445-39af-4387-9835-42d8f7bbe94f.webp"
       },
       {
-        "rank": "E賞",
-        "short": "E賞",
-        "name": "E賞 魔法生物＆魔法植物 COCOPOCCH! ■全4種（選べない） ■サイズ：約6.5c",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107720/4d45eeb9-7b94-4367-a9ec-04041148268a.webp"
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 オリジナルマルチバインダー ■全1種 ■サイズ：約20cm 「アイカツ！カード」や小",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107397/705c9b61-da78-494e-8b95-d8b7897d9da9.webp"
       }
     ]
   },
@@ -1523,53 +1517,6 @@
     ]
   },
   {
-    "id": "1kuji-whippi_wrappi",
-    "title_jp": "一番くじちょこっと ホイッピ＆ラッピ",
-    "title_zh": "一番くじちょこっと ホイッピ＆ラッピ",
-    "description": "一番くじちょこっと ホイッピ＆ラッピ（發售：2026年11月19日｜550円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年11月19日",
-    "sort_date": "2026-11-19",
-    "year_month": "2026-11",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/whippi_wrappi",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3621/178b49f9-859c-4e11-8f2f-7848b73d8254.webp",
-    "prizes": [
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 トートバッグ ■サイズ：約30cm ホイッピ＆ラッピのトートバッグです。ワッ",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107501/d921e227-adf6-474b-8b01-34303c935e1f.webp"
-      },
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 ホイッピ COCOPOCCH! ■全1種 ■サイズ：約7cm ホイッピのCOCOPO",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107495/5a8a7ef9-e080-47c5-b15b-fe43b07a3cd2.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 ラッピ COCOPOCCH! ■全1種 ■サイズ：約8cm ラッピのCOCOPOCC",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107496/57c5e314-54c5-4e52-85c2-fd6e287ce21c.webp"
-      },
-      {
-        "rank": "D賞",
-        "short": "D賞",
-        "name": "D賞 巾着ポーチ ■全2種（選べる） ■サイズ：約15cm ホイッピ＆ラッピの巾着ポーチで",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107498/db83c009-416c-481c-9fe8-1d286d84dbf4.webp"
-      },
-      {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 ぷちCOCOPOCCH! ■全2種（選べる） ■サイズ：約4cm ホイッピ＆ラッピの",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107497/977f7483-a60e-44ff-a583-ceb66f0f2902.webp"
-      }
-    ]
-  },
-  {
     "id": "1kuji-battlecats2-2",
     "title_jp": "一番くじ にゃんこ大戦争 ～みんなでペリペリするにゃ～（再販売）",
     "title_zh": "一番くじ にゃんこ大戦争 ～みんなでペリペリするにゃ～（再販売）",
@@ -1894,25 +1841,49 @@
     ]
   },
   {
-    "id": "1kuji-slime23",
-    "title_jp": "一番くじちょこっと 転生したらスライムだった件",
-    "title_zh": "一番くじちょこっと 転生したらスライムだった件",
-    "description": "一番くじちょこっと 転生したらスライムだった件（發售：2026年10月02日｜550円／抽）",
+    "id": "1kuji-whippi_wrappi",
+    "title_jp": "一番くじちょこっと ホイッピ＆ラッピ",
+    "title_zh": "一番くじちょこっと ホイッピ＆ラッピ",
+    "description": "一番くじちょこっと ホイッピ＆ラッピ（發售：2026年11月19日｜550円／抽）",
     "ip": "其他",
     "status": "released",
-    "release_date": "2026年10月02日",
-    "sort_date": "2026-10-02",
-    "year_month": "2026-10",
+    "release_date": "2026年11月19日",
+    "sort_date": "2026-11-19",
+    "year_month": "2026-11",
     "price_jpy": 550,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/slime23",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3208/0f9218cd-20d1-403f-a64b-548b1400f1ca.webp",
+    "url": "https://1kuji.com/products/whippi_wrappi",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3621/178b49f9-859c-4e11-8f2f-7848b73d8254.webp",
     "prizes": [
       {
         "rank": "Last One",
         "short": "Last One",
-        "name": "ラストワン賞 アクリルボード ■サイズ：B5 原初の悪魔たちの、新規描きおろしイラストを使",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107201/5e170159-b270-44e4-9f2a-8843387cbf26.webp"
+        "name": "ラストワン賞 トートバッグ ■サイズ：約30cm ホイッピ＆ラッピのトートバッグです。ワッ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107501/d921e227-adf6-474b-8b01-34303c935e1f.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 ホイッピ COCOPOCCH! ■全1種 ■サイズ：約7cm ホイッピのCOCOPO",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107495/5a8a7ef9-e080-47c5-b15b-fe43b07a3cd2.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 ラッピ COCOPOCCH! ■全1種 ■サイズ：約8cm ラッピのCOCOPOCC",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107496/57c5e314-54c5-4e52-85c2-fd6e287ce21c.webp"
+      },
+      {
+        "rank": "D賞",
+        "short": "D賞",
+        "name": "D賞 巾着ポーチ ■全2種（選べる） ■サイズ：約15cm ホイッピ＆ラッピの巾着ポーチで",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107498/db83c009-416c-481c-9fe8-1d286d84dbf4.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 ぷちCOCOPOCCH! ■全2種（選べる） ■サイズ：約4cm ホイッピ＆ラッピの",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107497/977f7483-a60e-44ff-a583-ceb66f0f2902.webp"
       }
     ]
   },
@@ -2720,53 +2691,6 @@
     ]
   },
   {
-    "id": "1kuji-mojojojo",
-    "title_jp": "一番くじちょこっと mojojojo",
-    "title_zh": "一番くじちょこっと mojojojo",
-    "description": "一番くじちょこっと mojojojo（發售：2026年10月28日｜550円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年10月28日",
-    "sort_date": "2026-10-28",
-    "year_month": "2026-10",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/mojojojo",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3625/0dc55848-b176-4c45-804f-425a259bcbd5.webp",
-    "prizes": [
-      {
-        "rank": "D賞",
-        "short": "D賞",
-        "name": "D賞 Peach 巾着ポーチ ■全1種 ■サイズ：約14cm フワフワ素材のmojojoj",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107280/8f1cc81c-5715-44cf-b802-a7b0d0733d3a.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 Avocado 巾着ポーチ ■サイズ：約14cm フワフワ素材のmojojo",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107283/a1c18053-b876-4c6c-b7be-b53357e2e7c9.webp"
-      },
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 Satsumaimo COCOPOCCH! ■全1種 ■サイズ：約9cm サツマイモ",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107277/3d1c8e92-5da7-47ac-99ac-5083674a310d.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 Cabbage COCOPOCCH! ■全1種 ■サイズ：約9cm キャベツをイメー",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107278/871cdd7a-33fc-4263-b9ff-77cecf945d86.webp"
-      },
-      {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 ぷちCOCOPOCCH! ■全2種（選べる） ■サイズ：約5cm モモとポテトをイメ",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107279/45703cc4-2f72-46d5-8fed-87d737d14084.webp"
-      }
-    ]
-  },
-  {
     "id": "1kuji-onep_o12",
     "title_jp": "一番くじ ONE PIECE -空に奏でる\"島の歌声\"（ラブ・ソング）-",
     "title_zh": "一番くじ ONE PIECE -空に奏でる\"島の歌声\"（ラブ・ソング）-",
@@ -3044,6 +2968,76 @@
     ]
   },
   {
+    "id": "1kuji-mojojojo",
+    "title_jp": "一番くじちょこっと mojojojo",
+    "title_zh": "一番くじちょこっと mojojojo",
+    "description": "一番くじちょこっと mojojojo（發售：2026年10月28日｜550円／抽）",
+    "ip": "其他",
+    "status": "released",
+    "release_date": "2026年10月28日",
+    "sort_date": "2026-10-28",
+    "year_month": "2026-10",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/mojojojo",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3625/0dc55848-b176-4c45-804f-425a259bcbd5.webp",
+    "prizes": [
+      {
+        "rank": "D賞",
+        "short": "D賞",
+        "name": "D賞 Peach 巾着ポーチ ■全1種 ■サイズ：約14cm フワフワ素材のmojojoj",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107280/8f1cc81c-5715-44cf-b802-a7b0d0733d3a.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 Avocado 巾着ポーチ ■サイズ：約14cm フワフワ素材のmojojo",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107283/a1c18053-b876-4c6c-b7be-b53357e2e7c9.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 Satsumaimo COCOPOCCH! ■全1種 ■サイズ：約9cm サツマイモ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107277/3d1c8e92-5da7-47ac-99ac-5083674a310d.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 Cabbage COCOPOCCH! ■全1種 ■サイズ：約9cm キャベツをイメー",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107278/871cdd7a-33fc-4263-b9ff-77cecf945d86.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 ぷちCOCOPOCCH! ■全2種（選べる） ■サイズ：約5cm モモとポテトをイメ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107279/45703cc4-2f72-46d5-8fed-87d737d14084.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-slime23",
+    "title_jp": "一番くじちょこっと 転生したらスライムだった件",
+    "title_zh": "一番くじちょこっと 転生したらスライムだった件",
+    "description": "一番くじちょこっと 転生したらスライムだった件（發售：2026年10月02日｜550円／抽）",
+    "ip": "其他",
+    "status": "released",
+    "release_date": "2026年10月02日",
+    "sort_date": "2026-10-02",
+    "year_month": "2026-10",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/slime23",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3208/0f9218cd-20d1-403f-a64b-548b1400f1ca.webp",
+    "prizes": [
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 アクリルボード ■サイズ：B5 原初の悪魔たちの、新規描きおろしイラストを使",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107201/5e170159-b270-44e4-9f2a-8843387cbf26.webp"
+      }
+    ]
+  },
+  {
     "id": "1kuji-hololive-rpg",
     "title_jp": "一番くじ ホロライブ ～RPG Style～",
     "title_zh": "一番くじ ホロライブ ～RPG Style～",
@@ -3216,47 +3210,6 @@
         "short": "A賞",
         "name": "A賞 POTEPOTTEぬいぐるみ キュレネ ■全1種 ■サイズ：約38cm やさしい表情",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107044/44050dd7-17e2-4fa9-b1a7-d43d34bf151a.webp"
-      }
-    ]
-  },
-  {
-    "id": "1kuji-san-x",
-    "title_jp": "一番くじちょこっと サンエックスユニバース",
-    "title_zh": "一番くじちょこっと サンエックスユニバース",
-    "description": "一番くじちょこっと サンエックスユニバース（發售：2026年09月16日｜550円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年09月16日",
-    "sort_date": "2026-09-16",
-    "year_month": "2026-09",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/san-x",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3295/e11998de-c921-4d5c-8f76-82c176cf091b.webp",
-    "prizes": [
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 メッシュ刺繍ポーチ リラックマ ■全1種 ■サイズ：約11cm 表面は透け感のあるメ",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106948/8fa14a29-3de3-44a5-abc2-6e6e3fa3a105.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 メッシュ刺繍ポーチ たれぱんだ ■全1種 ■サイズ：約11cm 表面は透け感のあるメ",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107137/9c9acdbd-c038-49b7-9e9f-2310b5085851.webp"
-      },
-      {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 メッシュ刺繍ポーチ にゃんにゃんにゃんこ ■全1種 ■サイズ：約11cm 表面は透け",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107138/6fb5c51c-7672-4e2a-81fa-27490e004b1c.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 シール帳＆ぷくぷくシールセット ■サイズ：シール帳 A6、ぷくぷくシール 約",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107142/417c92b9-048d-40ed-ac0d-ade15d6ba589.webp"
       }
     ]
   },
@@ -3732,6 +3685,47 @@
     ]
   },
   {
+    "id": "1kuji-san-x",
+    "title_jp": "一番くじちょこっと サンエックスユニバース",
+    "title_zh": "一番くじちょこっと サンエックスユニバース",
+    "description": "一番くじちょこっと サンエックスユニバース（發售：2026年09月16日｜550円／抽）",
+    "ip": "其他",
+    "status": "released",
+    "release_date": "2026年09月16日",
+    "sort_date": "2026-09-16",
+    "year_month": "2026-09",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/san-x",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3295/e11998de-c921-4d5c-8f76-82c176cf091b.webp",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 メッシュ刺繍ポーチ リラックマ ■全1種 ■サイズ：約11cm 表面は透け感のあるメ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/106948/8fa14a29-3de3-44a5-abc2-6e6e3fa3a105.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 メッシュ刺繍ポーチ たれぱんだ ■全1種 ■サイズ：約11cm 表面は透け感のあるメ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107137/9c9acdbd-c038-49b7-9e9f-2310b5085851.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 メッシュ刺繍ポーチ にゃんにゃんにゃんこ ■全1種 ■サイズ：約11cm 表面は透け",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107138/6fb5c51c-7672-4e2a-81fa-27490e004b1c.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 シール帳＆ぷくぷくシールセット ■サイズ：シール帳 A6、ぷくぷくシール 約",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107142/417c92b9-048d-40ed-ac0d-ade15d6ba589.webp"
+      }
+    ]
+  },
+  {
     "id": "1kuji-josemaru",
     "title_jp": "一番くじちょこっと じょせまる ～ふりふり ぷりてぃ ぉいぬ～",
     "title_zh": "一番くじちょこっと じょせまる ～ふりふり ぷりてぃ ぉいぬ～",
@@ -3993,29 +3987,6 @@
         "short": "J賞",
         "name": "J賞 ホログラムカード～選択と結果～ ■全5種（選べない） ■サイズ：約12cm タロット",
         "image": "https://assets.1kuji.com/uploads/product_item/image/106953/5413e673-9e09-443b-a696-0475eb6f8815.webp"
-      }
-    ]
-  },
-  {
-    "id": "1kuji-cho-kaguyahime",
-    "title_jp": "一番くじちょこっと 超かぐや姫！",
-    "title_zh": "一番くじちょこっと 超かぐや姫！",
-    "description": "一番くじちょこっと 超かぐや姫！（發售：2026年08月06日｜550円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年08月06日",
-    "sort_date": "2026-08-06",
-    "year_month": "2026-08",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/cho-kaguyahime",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/2954/8682e1b6-8274-480c-bb9c-88697695e2bf.webp",
-    "prizes": [
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 アクリルボード ■サイズ：B6 「メモリアルイラスト」を使用したアクリルボー",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/106814/80a4e1fc-b50e-40ed-b7ae-fcfa3fb5293e.webp"
       }
     ]
   },
@@ -4533,29 +4504,6 @@
     ]
   },
   {
-    "id": "1kuji-re-zero17",
-    "title_jp": "一番くじちょこっと Re:ゼロから始める異世界生活",
-    "title_zh": "一番くじちょこっと Re:ゼロから始める異世界生活",
-    "description": "一番くじちょこっと Re:ゼロから始める異世界生活（發售：2026年08月20日｜550円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年08月20日",
-    "sort_date": "2026-08-20",
-    "year_month": "2026-08",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/re-zero17",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3039/3cd4474a-bab9-4e4f-b891-30e5214fe12f.webp",
-    "prizes": [
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 てっぱんアートボード ■サイズ：A4 アクリルマグネットがくっつく「てっぱん",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107043/f5ef6051-8d54-41c0-a538-1e2c40267ec8.webp"
-      }
-    ]
-  },
-  {
     "id": "1kuji-gintama22",
     "title_jp": "一番くじ 銀魂 生誕20周年記念 銀魂展 ～はたちのつどい～ その弐",
     "title_zh": "一番くじ 銀魂 生誕20周年記念 銀魂展 ～はたちのつどい～ その弐",
@@ -4715,41 +4663,6 @@
     ]
   },
   {
-    "id": "1kuji-ppg3",
-    "title_jp": "一番くじちょこっと パワーパフ ガールズ",
-    "title_zh": "一番くじちょこっと パワーパフ ガールズ",
-    "description": "一番くじちょこっと パワーパフ ガールズ（發售：2026年08月28日｜550円／抽）",
-    "ip": "其他",
-    "status": "released",
-    "release_date": "2026年08月28日",
-    "sort_date": "2026-08-28",
-    "year_month": "2026-08",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/ppg3",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/2959/81ea0e9c-537e-4c57-99f6-9d99ae508502.webp",
-    "prizes": [
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 ひみつのシール帳 ■全1種 ■サイズ：約14cm 一番くじでは初のシール帳が登場！ハ",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107007/941145c9-473a-495f-9651-624a3c4f47f6.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 ひみつのシール帳 ティーンエイジャーver. ■サイズ： シール帳 約14c",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107011/cdd41d3d-be24-4088-9042-c7ca5def1681.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 レトロケータイデザインパスケース ■全3種（選べる） ■サイズ：約12cm レトロな",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107008/16b72d19-89fd-4f60-b3c2-3dda667ea53e.webp"
-      }
-    ]
-  },
-  {
     "id": "1kuji-reptiles3",
     "title_jp": "一番くじ 爬虫類＆両生類～Tiny Friends～vol.3",
     "title_zh": "一番くじ 爬虫類＆両生類～Tiny Friends～vol.3",
@@ -4899,6 +4812,87 @@
         "short": "D賞",
         "name": "D賞 ヒソカ MASTERLISE ■全2種（選べない） ■サイズ：約26cm 「HUNT",
         "image": "https://assets.1kuji.com/uploads/product_item/image/106319/a5215f0f-0e6d-491a-ada6-b14e0af036df.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-re-zero17",
+    "title_jp": "一番くじちょこっと Re:ゼロから始める異世界生活",
+    "title_zh": "一番くじちょこっと Re:ゼロから始める異世界生活",
+    "description": "一番くじちょこっと Re:ゼロから始める異世界生活（發售：2026年08月20日｜550円／抽）",
+    "ip": "其他",
+    "status": "released",
+    "release_date": "2026年08月20日",
+    "sort_date": "2026-08-20",
+    "year_month": "2026-08",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/re-zero17",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3039/3cd4474a-bab9-4e4f-b891-30e5214fe12f.webp",
+    "prizes": [
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 てっぱんアートボード ■サイズ：A4 アクリルマグネットがくっつく「てっぱん",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107043/f5ef6051-8d54-41c0-a538-1e2c40267ec8.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-ppg3",
+    "title_jp": "一番くじちょこっと パワーパフ ガールズ",
+    "title_zh": "一番くじちょこっと パワーパフ ガールズ",
+    "description": "一番くじちょこっと パワーパフ ガールズ（發售：2026年08月28日｜550円／抽）",
+    "ip": "其他",
+    "status": "released",
+    "release_date": "2026年08月28日",
+    "sort_date": "2026-08-28",
+    "year_month": "2026-08",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/ppg3",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/2959/81ea0e9c-537e-4c57-99f6-9d99ae508502.webp",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 ひみつのシール帳 ■全1種 ■サイズ：約14cm 一番くじでは初のシール帳が登場！ハ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107007/941145c9-473a-495f-9651-624a3c4f47f6.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 ひみつのシール帳 ティーンエイジャーver. ■サイズ： シール帳 約14c",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107011/cdd41d3d-be24-4088-9042-c7ca5def1681.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 レトロケータイデザインパスケース ■全3種（選べる） ■サイズ：約12cm レトロな",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107008/16b72d19-89fd-4f60-b3c2-3dda667ea53e.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-cho-kaguyahime",
+    "title_jp": "一番くじちょこっと 超かぐや姫！",
+    "title_zh": "一番くじちょこっと 超かぐや姫！",
+    "description": "一番くじちょこっと 超かぐや姫！（發售：2026年08月06日｜550円／抽）",
+    "ip": "其他",
+    "status": "released",
+    "release_date": "2026年08月06日",
+    "sort_date": "2026-08-06",
+    "year_month": "2026-08",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/cho-kaguyahime",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/2954/8682e1b6-8274-480c-bb9c-88697695e2bf.webp",
+    "prizes": [
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 アクリルボード ■サイズ：B6 「メモリアルイラスト」を使用したアクリルボー",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/106814/80a4e1fc-b50e-40ed-b7ae-fcfa3fb5293e.webp"
       }
     ]
   },
@@ -6327,47 +6321,6 @@
     ]
   },
   {
-    "id": "1kuji-minimoni",
-    "title_jp": "一番くじちょこっと ミニモニ。 ～たのしいくじをひくのだぴょん！～",
-    "title_zh": "一番くじちょこっと ミニモニ。 ～たのしいくじをひくのだぴょん！～",
-    "description": "一番くじちょこっと ミニモニ。 ～たのしいくじをひくのだぴょん！～（發售：2027年01月08日｜550円／抽）",
-    "ip": "其他",
-    "status": "upcoming",
-    "release_date": "2027年01月08日",
-    "sort_date": "2027-01-08",
-    "year_month": "2027-01",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/minimoni",
-    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3958/d237234a-6b7b-43f1-bc97-799367304e8a.webp",
-    "prizes": [
-      {
-        "rank": "A賞",
-        "short": "A賞",
-        "name": "A賞 あの頃のミニモニ。テレフォンパスケース ■全1種 ■サイズ：パスケース 約14cm、",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107760/0c72d58d-740f-4a12-8123-29a72dd4b0ab.webp"
-      },
-      {
-        "rank": "B賞",
-        "short": "B賞",
-        "name": "B賞 じゃんっぽーズゆびぐるみ ミニモちゃん ■全1種 ■サイズ：約7cm ミニモちゃんの",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107761/2b2f4e34-59ff-4766-90c0-b60a0f093742.webp"
-      },
-      {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 ぺたぺたシール帳だぴょん！ ■全1種 ■サイズ：シール帳 約14cm、リフィル 約1",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107762/0b3ea9a9-8560-4738-b396-2c5dd8838ca8.webp"
-      },
-      {
-        "rank": "Last One",
-        "short": "Last One",
-        "name": "ラストワン賞 衣装風ワンハンドトートバッグ ■サイズ：約28cm ミニモニ。が身につけてい",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107765/0e514da2-8eda-40bf-9acf-4a532eecaef5.webp"
-      }
-    ]
-  },
-  {
     "id": "1kuji-natsume49",
     "title_jp": "一番くじ 夏目友人帳 ぽかぽか冬のひととき",
     "title_zh": "一番くじ 夏目友人帳 ぽかぽか冬のひととき",
@@ -6645,6 +6598,35 @@
     ]
   },
   {
+    "id": "1kuji-shigureui2",
+    "title_jp": "一番くじ しぐれうい ～Sweet Moments～",
+    "title_zh": "一番くじ しぐれうい ～Sweet Moments～",
+    "description": "一番くじ しぐれうい ～Sweet Moments～（發售：2027年01月23日｜790円／抽）",
+    "ip": "其他",
+    "status": "upcoming",
+    "release_date": "2027年01月23日",
+    "sort_date": "2027-01-23",
+    "year_month": "2027-01",
+    "price_jpy": 790,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/shigureui2",
+    "hero_image": "http://sf.1kuji.com/page/shigureui/shigureui2/1224/img_brand.jpg",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 しぐれうい フィギュア 1/7 Gracemaster ■全1種 ■サイズ：約21c",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107895/bd399d6a-1c81-446a-85d8-87f87502e148.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 しぐれうい フィギュア 1/7 Gracemaster ～あげないが？ver",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107896/f0ee8f51-5313-4f40-9a59-81494989acb1.webp"
+      }
+    ]
+  },
+  {
     "id": "1kuji-tokyoghoul8",
     "title_jp": "一番くじ 東京喰種",
     "title_zh": "一番くじ 東京喰種",
@@ -6694,6 +6676,47 @@
         "short": "E賞",
         "name": "E賞 きららいずマスコット ■全2種（選べる） ■サイズ：約10cm 目元のキラキラのラメ",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107817/f0d490d1-b879-47dd-a02d-05c7e1f6fd79.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-minimoni",
+    "title_jp": "一番くじちょこっと ミニモニ。 ～たのしいくじをひくのだぴょん！～",
+    "title_zh": "一番くじちょこっと ミニモニ。 ～たのしいくじをひくのだぴょん！～",
+    "description": "一番くじちょこっと ミニモニ。 ～たのしいくじをひくのだぴょん！～（發售：2027年01月08日｜550円／抽）",
+    "ip": "其他",
+    "status": "upcoming",
+    "release_date": "2027年01月08日",
+    "sort_date": "2027-01-08",
+    "year_month": "2027-01",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/minimoni",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/3958/d237234a-6b7b-43f1-bc97-799367304e8a.webp",
+    "prizes": [
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 あの頃のミニモニ。テレフォンパスケース ■全1種 ■サイズ：パスケース 約14cm、",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107760/0c72d58d-740f-4a12-8123-29a72dd4b0ab.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 じゃんっぽーズゆびぐるみ ミニモちゃん ■全1種 ■サイズ：約7cm ミニモちゃんの",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107761/2b2f4e34-59ff-4766-90c0-b60a0f093742.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 ぺたぺたシール帳だぴょん！ ■全1種 ■サイズ：シール帳 約14cm、リフィル 約1",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107762/0b3ea9a9-8560-4738-b396-2c5dd8838ca8.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 衣装風ワンハンドトートバッグ ■サイズ：約28cm ミニモニ。が身につけてい",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107765/0e514da2-8eda-40bf-9acf-4a532eecaef5.webp"
       }
     ]
   },
@@ -7219,22 +7242,6 @@
     ]
   },
   {
-    "id": "1kuji-okaasan",
-    "title_jp": "一番くじちょこっと おかあさんといっしょ ーだいすき！お兄さんとお姉さんー",
-    "title_zh": "一番くじちょこっと おかあさんといっしょ ーだいすき！お兄さんとお姉さんー",
-    "description": "一番くじちょこっと おかあさんといっしょ ーだいすき！お兄さんとお姉さんー（發售：2027年03月｜550円／抽）",
-    "ip": "其他",
-    "status": "upcoming",
-    "release_date": "2027年03月",
-    "sort_date": "2027-03-01",
-    "year_month": "2027-03",
-    "price_jpy": 550,
-    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
-    "url": "https://1kuji.com/products/okaasan",
-    "hero_image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png",
-    "prizes": []
-  },
-  {
     "id": "1kuji-bluelock9",
     "title_jp": "一番くじ きららいず -ブルーロック-",
     "title_zh": "一番くじ きららいず -ブルーロック-",
@@ -7279,13 +7286,25 @@
     "price_jpy": 750,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/aikatsu9",
-    "hero_image": "https://assets.1kuji.com/uploads/product/image/10815/24fe4ddc-c7d5-4424-9566-985696f58a8a.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107876/da039aaf-86f7-4e01-a27d-87f06b79c90f.webp",
     "prizes": [
       {
-        "rank": "C賞",
-        "short": "C賞",
-        "name": "C賞 賞品",
-        "image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png"
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 霧矢あおい マスコットフィギュア ■全1種 ■サイズ：約5.5cm",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107877/0c36b936-e70b-447d-959a-b64bddf75f22.webp"
+      },
+      {
+        "rank": "F賞",
+        "short": "F賞",
+        "name": "F賞 紫吹 蘭 マスコットフィギュア ■全1種 ■サイズ：約5.5cm",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107878/7e846567-f828-49f5-a4ce-3c5154a96d71.webp"
+      },
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 データカードダス アイカツ！マシン型貯金箱 ■サイズ：約20cm 最後の1個",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107879/f5b44ab5-7a23-4345-bee6-e89179e9bd29.webp"
       }
     ]
   },
@@ -7559,5 +7578,21 @@
         "image": "https://assets.1kuji.com/uploads/product_item/image/107457/34a34dd9-3bf6-4470-8250-f724ede9f6ef.webp"
       }
     ]
+  },
+  {
+    "id": "1kuji-okaasan",
+    "title_jp": "一番くじちょこっと おかあさんといっしょ ーだいすき！お兄さんとお姉さんー",
+    "title_zh": "一番くじちょこっと おかあさんといっしょ ーだいすき！お兄さんとお姉さんー",
+    "description": "一番くじちょこっと おかあさんといっしょ ーだいすき！お兄さんとお姉さんー（發售：2027年03月｜550円／抽）",
+    "ip": "其他",
+    "status": "upcoming",
+    "release_date": "2027年03月",
+    "sort_date": "2027-03-01",
+    "year_month": "2027-03",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/okaasan",
+    "hero_image": "https://sn.bpnavi.jp/toru/p/miku/copyright/piapro_Ly7Ze6jU.png",
+    "prizes": []
   }
 ]
