@@ -1029,7 +1029,7 @@
     "title_zh": "一番くじ ブルーアーカイブ vol.4",
     "description": "一番くじ ブルーアーカイブ vol.4（發售：2026年12月26日｜850円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月26日",
     "sort_date": "2026-12-26",
     "year_month": "2026-12",
@@ -1088,7 +1088,7 @@
     "title_zh": "一番くじ Harry Potter ～Welcome to Hogwarts～",
     "description": "一番くじ Harry Potter ～Welcome to Hogwarts～（發售：2026年12月26日｜790円／抽）",
     "ip": "其他",
-    "status": "upcoming",
+    "status": "released",
     "release_date": "2026年12月26日",
     "sort_date": "2026-12-26",
     "year_month": "2026-12",
@@ -6439,13 +6439,25 @@
     "price_jpy": 800,
     "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
     "url": "https://1kuji.com/products/gundam-seed",
-    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107427/5e82bd15-84de-4f48-bb11-1e02b4e5245a.webp",
+    "hero_image": "https://assets.1kuji.com/uploads/product_gallery/image/4165/120fd106-ccce-4a90-b171-fb14aca89bd4.webp",
     "prizes": [
       {
         "rank": "D賞",
         "short": "D賞",
         "name": "D賞 描きおろしポスター ■全1種 ■サイズ：A1 A1サイズの大きな新規描きおろしポスタ",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107741/3ed2cceb-06d8-428c-b454-c61d2b6d8b5e.webp"
+      },
+      {
+        "rank": "E賞",
+        "short": "E賞",
+        "name": "E賞 MSヘッドマグネット ■全2種（選べない） ■サイズ：約5.5cm 『機動戦士ガンダ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107430/39ba4082-d08b-4d1d-a79f-5973e360d185.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 シン・アスカ MASTERLISE ■全1種 ■サイズ：約24cm 『機動戦士ガンダ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107427/5e82bd15-84de-4f48-bb11-1e02b4e5245a.webp"
       },
       {
         "rank": "B賞",
@@ -6464,12 +6476,6 @@
         "short": "Last One",
         "name": "ラストワン賞 ラクス・クライン MASTERLISE ■サイズ：約22cm 前作『機動戦士",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107431/33449d26-4013-40d5-baa3-b069523c2a49.webp"
-      },
-      {
-        "rank": "E賞",
-        "short": "E賞",
-        "name": "E賞 MSヘッドマグネット ■全2種（選べない） ■サイズ：約5.5cm 『機動戦士ガンダ",
-        "image": "https://assets.1kuji.com/uploads/product_item/image/107430/39ba4082-d08b-4d1d-a79f-5973e360d185.webp"
       },
       {
         "rank": "H賞",
@@ -6717,6 +6723,47 @@
         "short": "Last One",
         "name": "ラストワン賞 衣装風ワンハンドトートバッグ ■サイズ：約28cm ミニモニ。が身につけてい",
         "image": "https://assets.1kuji.com/uploads/product_item/image/107765/0e514da2-8eda-40bf-9acf-4a532eecaef5.webp"
+      }
+    ]
+  },
+  {
+    "id": "1kuji-koidomo",
+    "title_jp": "一番くじちょこっと 恋せよまやかし天使ども",
+    "title_zh": "一番くじちょこっと 恋せよまやかし天使ども",
+    "description": "一番くじちょこっと 恋せよまやかし天使ども（發售：2027年01月27日｜550円／抽）",
+    "ip": "其他",
+    "status": "upcoming",
+    "release_date": "2027年01月27日",
+    "sort_date": "2027-01-27",
+    "year_month": "2027-01",
+    "price_jpy": 550,
+    "stores": "日本全國便利商店 / 書店 / 模型店 / 一番賞官方通路",
+    "url": "https://1kuji.com/products/koidomo",
+    "hero_image": "https://assets.1kuji.com/uploads/product_item/image/107897/9e1dc307-0368-4c06-a2b2-8168a2f18f02.webp",
+    "prizes": [
+      {
+        "rank": "Last One",
+        "short": "Last One",
+        "name": "ラストワン賞 おめかしアクリル アクセサリースタンド ■サイズ：約15cm 私服姿のおとぎ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107901/0c6a82c8-e0fd-4d49-8773-02fa323076fe.webp"
+      },
+      {
+        "rank": "A賞",
+        "short": "A賞",
+        "name": "A賞 おめかしアクリル リップスタンド ■全2種（選べる） ■サイズ：約12.5～14.5",
+        "image": "https://assets.1kuji.com/uploads/product_item_sub_image/content/13393/227988b6-a2b8-4a78-9c50-e8854a0b3b8f.webp"
+      },
+      {
+        "rank": "B賞",
+        "short": "B賞",
+        "name": "B賞 アクリルチャーム ■全4種（選べない） ■サイズ：約7cm 学生証をイメージしたデザ",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107898/2ae10488-236c-4840-a7c2-4685138153a1.webp"
+      },
+      {
+        "rank": "C賞",
+        "short": "C賞",
+        "name": "C賞 クリアファイル ■全4種（選べる） ■サイズ：A4（2枚セット） A4サイズのクリア",
+        "image": "https://assets.1kuji.com/uploads/product_item/image/107899/d374bc5c-f680-48d0-9341-6ebde447c254.webp"
       }
     ]
   },
